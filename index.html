@@ -78,6 +78,7 @@ footer{border-top:1px solid var(--line);margin-top:26px;padding-top:16px;color:v
 <h2>使い方 <small>QUICK START</small></h2>
 <ol class="steps">
 <li><div><b>exe をダブルクリック</b><span>ブラウザにスタート画面が開きます。</span></div></li>
+<li><div><b>ミッションファイルを選ぶ</b><span>ダウンロードした .blk を、スタート画面の「ミッションファイル」で選びます(参加者全員)。ホストが抜けても、各自の地図・重ね表示・MFDにミッションの表示が残ります。選ばなくても、モードは選べます(ミッションの表示は空になります)。</span></div></li>
 <li><div><b>モードを選ぶ</b><span>自分だけで見るなら「地図を開く」。仲間に見せるなら「公開を始める」を押し、出てきた参加コードを送ります。仲間の地図につなぐときは、もらった参加コードと名前を入れて「つなぐ」。</span></div></li>
 <li><div><b>無線を使う</b><span>「無線を開く」から「無線を開始」(マイクを許可)。同じチャンネル名の人同士で会話できます。無線ページのタブは開いたままにしてください。</span></div></li>
 <li><div><b>終わるとき</b><span>黒いウィンドウを閉じるか、スタート画面の「アプリを終了する」を押します。</span></div></li>
@@ -95,7 +96,7 @@ footer{border-top:1px solid var(--line);margin-top:26px;padding-top:16px;color:v
 <ul>
 <li>地図が出るのは試合中だけです。指定ミッション以外では、地図は表示されません。</li>
 <li>参加コードは、仲間以外に送らないでください。知っている人は、ホストの地図に接続できます。</li>
-<li>ミッションファイル(.blk)は、アプリに入っていません。ミッションと連携した表示(PvE)を使うときは、ミッションファイルを exe と同じフォルダに置くか、スタート画面で選んでください。ミッションがなくても、PvP(訓練用)モードと無線は使えます。</li>
+<li>ミッションファイル(.blk)は、アプリに入っていません。このページからダウンロードして、全員が、スタート画面の「ミッションファイル」で選んでください(exe と同じフォルダに置いても使えます)。選ばなくても、モードの選択、PvP(訓練用)、無線は使えます。</li>
 </ul></div>
 </section>
 
@@ -104,9 +105,10 @@ footer{border-top:1px solid var(--line);margin-top:26px;padding-top:16px;color:v
 <script>
 /* 配布先のURLが決まったら、ここに入れる(空のままだと「準備中」と表示) */
 var BASE="https://github.com/imaima-coop/WT_MapRadio/releases/download/v1.0/";
-var LINKS={exe:BASE+"WT_MapRadio_v1.0.0.exe",readme:BASE+"README.md"};
+var LINKS={exe:BASE+"WT_MapRadio_v1.0.0.exe",mission:BASE+"DCS4YA-style_Coop-mission.blk",readme:BASE+"README.md"};
 var ITEMS=[
  {k:"exe",t:"WT_MapRadio_v1.0.0.exe",d:"アプリ本体(Windows)。ミッションと無線機能が入っています。",b:"exe をダウンロード"},
+ {k:"mission",t:"DCS4YA-style_Coop-mission.blk",d:"ミッションファイル。参加者全員が、自分のアプリで選んでおきます(ホストが抜けても、ミッションの表示が続きます)。",b:"ミッションファイルをダウンロード"},
  {k:"readme",t:"使い方(README)",d:"設定・キー操作・重ね表示などの詳しい説明です。",b:"README を開く"}
 ];
 (function(){
