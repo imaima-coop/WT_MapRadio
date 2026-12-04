@@ -130,7 +130,7 @@ footer{border-top:1px solid var(--line);margin-top:26px;padding-top:16px;color:v
 <label><b>あなたの役割</b><select id="fRole"><option>ホスト(アプリを動かす人)</option><option>参加者(ホストのURLで入る人)</option><option>その他・不明</option></select></label>
 <label><b>モード</b><select id="fMode"><option>PvE(ミッション)</option><option>PvP(訓練用)</option><option>不明</option></select></label>
 </div>
-<label><b>どこで起きましたか</b><select id="fWhere"><option>マップ(オーバーレイ)</option><option>マップ(ブラウザのタブ)</option><option>MFD(オーバーレイ)</option><option>MFD(ブラウザのタブ)</option><option>無線</option><option>スタート画面・接続</option><option>その他</option></select></label>
+<label><b>どこで起きましたか</b><select id="fWhere"><option>マップ(オーバーレイ)</option><option>マップ(ブラウザのタブ)</option><option>MFD(オーバーレイ)</option><option>MFD(ブラウザのタブ)</option><option>無線</option><option>ミッション(ゲーム内)</option><option>その他</option></select></label>
 <label><b>何が起きましたか(必須)</b><textarea id="fWhat" placeholder="例: IFF質問を送ったのに、隣の機体のアイコンが変わった"></textarea></label>
 <label><b>どうすると起きますか</b><textarea id="fSteps" placeholder="例: 2機が近くを飛んでいる状態で、片方を選んで質問する"></textarea></label>
 <label><b>本当はどうなってほしいですか</b><textarea id="fWant"></textarea></label>
@@ -153,8 +153,8 @@ footer{border-top:1px solid var(--line);margin-top:26px;padding-top:16px;color:v
 var VER="1.0.65",TAG="v1.0";
 /* Google フォームの設定。URL は「送信」→リンクの、…/viewform の形(?usp=… は不要)。ENTRY は「事前入力したURLを取得」で出る entry.数字(書かない項目は空のまま)。
    メールアドレスは集めません(フォームの設定で「メールアドレスを収集」はオフ、ファイル添付の質問も作らない) */
-var GFORM="";
-var GENTRY={kind:"",role:"",mode:"",where:"",what:"",steps:"",want:"",env:"",ver:""};
+var GFORM="https://docs.google.com/forms/d/e/1FAIpQLSdYngct9r8FrhxCV4lT8Sosy3zO5ppRzWWJFYu0GLz6m_WmIw/viewform";
+var GENTRY={kind:"entry.1371133371",role:"entry.762483678",mode:"entry.894816735",where:"entry.250444585",what:"entry.1421680029",steps:"entry.1917121406",want:"entry.326128816",env:"entry.926829010",ver:"entry.592079994"};
 var BASE="https://github.com/imaima-coop/WT_MapRadio/releases/download/"+TAG+"/";
 var LINKS={exe:BASE+"WT_MapRadio_v"+VER+".exe",mission:BASE+"DCS4YA-style_Coop-mission.blk",readme:BASE+"README.md"};
 var ITEMS=[
