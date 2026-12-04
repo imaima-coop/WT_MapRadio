@@ -125,11 +125,12 @@ footer{border-top:1px solid var(--line);margin-top:26px;padding-top:16px;color:v
 <label><b>本当はどうなってほしいですか</b><textarea id="fWant"></textarea></label>
 <label><b>画面・環境(わかれば)</b><input id="fEnv" placeholder="例: Windows 11 / ボーダーレス / 画面の拡大率125%"></label>
 <div class="acts">
+<a class="btn" id="fGf" href="#" target="_blank" rel="noopener" style="display:none">フォームで送る</a>
 <a class="btn" id="fGh" href="#" target="_blank" rel="noopener">GitHub で送る</a>
 <button type="button" class="btn ghost" id="fCopy">文章をコピーする</button>
 <span id="fMsg"></span>
 </div>
-<p style="margin:0;color:var(--mute);font-size:12.5px">「GitHub で送る」は、GitHub のアカウントが必要です。アカウントがない人は、「文章をコピーする」で、コミュニティのチャットに貼ってください。アプリのバージョンは、自動で入ります。公開URL・参加コード・パスワードは、書かないでください。</p>
+<p style="margin:0;color:var(--mute);font-size:12.5px">「フォームで送る」は、書いた内容が入った Google フォームが開きます(メールアドレスは集めません)。「GitHub で送る」は、GitHub のアカウントが必要です。アカウントがない人は、「文章をコピーする」で、コミュニティのチャットに貼ってください。アプリのバージョンは、自動で入ります。公開URL・参加コード・パスワードは、書かないでください。</p>
 </form>
 </section>
 
@@ -138,7 +139,11 @@ footer{border-top:1px solid var(--line);margin-top:26px;padding-top:16px;color:v
 <script>
 /* 配布先のURLが決まったら、ここに入れる(空のままだと「準備中」と表示) */
 /* リリースするときは、ここの2つだけ書き換える。VER=アプリの版(大.中.小)、TAG=GitHubのリリースのタグ */
-var VER="1.0.61",TAG="v1.0";
+var VER="1.0.65",TAG="v1.0";
+/* Google フォームの設定。URL は「送信」→リンクの、…/viewform の形(?usp=… は不要)。ENTRY は「事前入力したURLを取得」で出る entry.数字(書かない項目は空のまま)。
+   メールアドレスは集めません(フォームの設定で「メールアドレスを収集」はオフ、ファイル添付の質問も作らない) */
+var GFORM="";
+var GENTRY={kind:"",role:"",mode:"",where:"",what:"",steps:"",want:"",env:"",ver:""};
 var BASE="https://github.com/imaima-coop/WT_MapRadio/releases/download/"+TAG+"/";
 var LINKS={exe:BASE+"WT_MapRadio_v"+VER+".exe",mission:BASE+"DCS4YA-style_Coop-mission.blk",readme:BASE+"README.md"};
 var ITEMS=[
@@ -169,9 +174,16 @@ var ITEMS=[
    "\n- 場所: "+$("fWhere").value+"\n- 環境: "+v("fEnv")+"\n";
  }
  function title(){var w=($("fWhat").value||"").trim().split("\n")[0].slice(0,60);return "["+$("fKind").value+"] "+(w||"(内容を書いてください)")}
- function upd(){$("fGh").href=ISSUE+"?title="+encodeURIComponent(title())+"&body="+encodeURIComponent(body())}
+ function gf(){
+  var m={kind:$("fKind").value,role:$("fRole").value,mode:$("fMode").value,where:$("fWhere").value,what:$("fWhat").value.trim(),steps:$("fSteps").value.trim(),want:$("fWant").value.trim(),env:$("fEnv").value.trim(),ver:"v"+VER};
+  var q=["usp=pp_url"];for(var k in m){if(GENTRY[k]&&m[k])q.push(encodeURIComponent(GENTRY[k])+"="+encodeURIComponent(m[k]))}
+  return GFORM+(GFORM.indexOf("?")<0?"?":"&")+q.join("&");
+ }
+ if(GFORM)$("fGf").style.display="";
+ function upd(){if(GFORM)$("fGf").href=gf();$("fGh").href=ISSUE+"?title="+encodeURIComponent(title())+"&body="+encodeURIComponent(body())}
  ["fKind","fRole","fMode","fWhere","fWhat","fSteps","fWant","fEnv"].forEach(function(i){$(i).addEventListener("input",upd);$(i).addEventListener("change",upd)});
  upd();
+ $("fGf").addEventListener("click",function(e){if(!($("fWhat").value||"").trim()){e.preventDefault();$("fMsg").textContent="「何が起きましたか」を書いてください。";$("fWhat").focus()}});
  $("fGh").addEventListener("click",function(e){if(!($("fWhat").value||"").trim()){e.preventDefault();$("fMsg").textContent="「何が起きましたか」を書いてください。";$("fWhat").focus()}});
  $("fCopy").addEventListener("click",function(){
   if(!($("fWhat").value||"").trim()){$("fMsg").textContent="「何が起きましたか」を書いてください。";$("fWhat").focus();return}
