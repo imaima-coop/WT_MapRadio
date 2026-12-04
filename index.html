@@ -79,9 +79,20 @@ footer{border-top:1px solid var(--line);margin-top:26px;padding-top:16px;color:v
 <div><b>戦闘マップ</b><span>ゲームの地図に、ミッションの飛行場の占領状況、敵の初期配置、SAM の射程円(NATO コード名と射程)を重ねて表示します。</span></div>
 <div><b>無線(ボイスチャット)</b><span>チャンネル名ごとに、聞く・話すを設定。話すキーはゲーム中も有効です(Windows)。</span></div>
 <div><b>ゲーム画面への重ね表示</b><span><kbd>F10</kbd> で作戦マップ、<kbd>F9</kbd> で MFD をゲーム画面に重ねます(Windows のみ)。</span></div>
-<div><b>IFF / スコーク</b><span>トランスポンダー(Mode 3A・Mode 1・Mode 4・IDENT)を設定でき、IFF 質問で相手の応答を調べられます。</span></div>
+<div><b>IFF / スコーク</b><span>トランスポンダー(Mode 3A・Mode 1・Mode 4・IDENT)を設定でき、IFF 質問で相手の応答を調べられます。機体を <kbd>Alt</kbd>+クリックすると質問でき、Alt を離すと結果の表示は消えます(<kbd>I</kbd> キーでも質問できます)。</span></div>
+<div><b>ブリーフィング(マップに重ねる)</b><span>ミッションの目標・占領の順番・敵の迎撃機と攻撃機・SAM の説明を、地図の上に枠なしの半透明で重ねます。ドラッグで移動、角で大きさ変更。左の凡例の下のボタンで開きます。</span></div>
 <div><b>ブルズアイ・ステアポイント</b><span>ホストが基準点を決めると全員の地図に出ます。ステアポイントは、固定分に加えて自分の分も追加できます。</span></div>
 <div><b>スマホ・タブレット・PS5 から参加</b><span>PC のホストが出す「参加コード」を入れるだけで、同じ地図を見られます。</span></div>
+</div>
+</section>
+
+<section>
+<h2>ミッションの内容 <small>MISSION</small></h2>
+<div class="feat">
+<div><b>目標</b><span>赤軍の飛行場を順に占領し、最後の F 飛行場を占領するとミッションコンプリートです。占領の順番は A → B2 / B → C2 / C → D → E → F です。</span></div>
+<div><b>赤軍の迎撃機</b><span>各飛行場の危険エリアに入ると、滑走路から離陸して追ってきます。空母(Su-33 と Yak-141)からも交互に発艦します。全滅しても、1回だけ滑走路から再出撃します。</span></div>
+<div><b>赤軍の攻撃機</b><span>E・F 飛行場から離陸し、占領済みの飛行場の SAM を狙います。</span></div>
+<div><b>リスポーン</b><span>青軍基地から始め、占領した飛行場のエプロンが使えるようになります。</span></div>
 </div>
 </section>
 
@@ -130,7 +141,7 @@ footer{border-top:1px solid var(--line);margin-top:26px;padding-top:16px;color:v
 <button type="button" class="btn ghost" id="fCopy">文章をコピーする</button>
 <span id="fMsg"></span>
 </div>
-<p style="margin:0;color:var(--mute);font-size:12.5px">「フォームで送る」は、書いた内容が入った Google フォームが開きます(メールアドレスは集めません)。「GitHub で送る」は、GitHub のアカウントが必要です。アカウントがない人は、「文章をコピーする」で、コミュニティのチャットに貼ってください。アプリのバージョンは、自動で入ります。公開URL・参加コード・パスワードは、書かないでください。</p>
+<p style="margin:0;color:var(--mute);font-size:12.5px"><span id="fGfNote"></span>「GitHub で送る」は、GitHub のアカウントが必要です。アカウントがない人は、「文章をコピーする」で、コミュニティのチャットに貼ってください。アプリのバージョンは、自動で入ります。公開URL・参加コード・パスワードは、書かないでください。</p>
 </form>
 </section>
 
@@ -148,7 +159,7 @@ var BASE="https://github.com/imaima-coop/WT_MapRadio/releases/download/"+TAG+"/"
 var LINKS={exe:BASE+"WT_MapRadio_v"+VER+".exe",mission:BASE+"DCS4YA-style_Coop-mission.blk",readme:BASE+"README.md"};
 var ITEMS=[
  {k:"exe",t:"WT_MapRadio_v"+VER+".exe",d:"アプリ本体(Windows)。ミッションと無線機能が入っています。",b:"exe をダウンロード"},
- {k:"mission",t:"DCS4YA-style_Coop-mission.blk",d:"ミッションファイル。参加者全員が、自分のアプリで選んでおきます(ホストが抜けても、ミッションの表示が続きます)。",b:"ミッションファイルをダウンロード"},
+ {k:"mission",t:"DCS4YA-style_Coop-mission.blk",d:"ミッションファイル(協力ミッション)。赤軍の迎撃機・攻撃機は滑走路から離陸し、空母からも発進します。参加者全員が、自分のアプリで選んでおきます(ホストが抜けても、ミッションの表示が続きます)。",b:"ミッションファイルをダウンロード"},
  {k:"readme",t:"使い方(README)",d:"設定・キー操作・重ね表示などの詳しい説明です。",b:"README を開く"}
 ];
 (function(){
@@ -179,7 +190,7 @@ var ITEMS=[
   var q=["usp=pp_url"];for(var k in m){if(GENTRY[k]&&m[k])q.push(encodeURIComponent(GENTRY[k])+"="+encodeURIComponent(m[k]))}
   return GFORM+(GFORM.indexOf("?")<0?"?":"&")+q.join("&");
  }
- if(GFORM)$("fGf").style.display="";
+ if(GFORM){$("fGf").style.display="";$("fGfNote").textContent="「フォームで送る」は、書いた内容が入った Google フォームが開きます(メールアドレスは集めません)。"}
  function upd(){if(GFORM)$("fGf").href=gf();$("fGh").href=ISSUE+"?title="+encodeURIComponent(title())+"&body="+encodeURIComponent(body())}
  ["fKind","fRole","fMode","fWhere","fWhat","fSteps","fWant","fEnv"].forEach(function(i){$(i).addEventListener("input",upd);$(i).addEventListener("change",upd)});
  upd();
