@@ -163,7 +163,7 @@ footer{border-top:1px solid var(--line);margin-top:26px;padding-top:16px;color:v
 <script>
 /* 配布先のURLが決まったら、ここに入れる(空のままだと「準備中」と表示) */
 /* リリースするときは、ここの2つだけ書き換える。VER=アプリの版(大.中.小)、TAG=GitHubのリリースのタグ */
-var VER="1.0.66",TAG="v1.0";
+var VER="1.0.67",TAG="v1.0";
 /* ミッションファイルの版。ミッションを更新したら、ここと、ファイル名の末尾、NEWS の先頭に1件足す */
 var MVER="1.1",MFILE="DCS4YA-style_Coop-mission_v"+MVER+".blk";
 /* Google フォームの設定。URL は「送信」→リンクの、…/viewform の形(?usp=… は不要)。ENTRY は「事前入力したURLを取得」で出る entry.数字(書かない項目は空のまま)。
@@ -173,6 +173,12 @@ var GENTRY={kind:"entry.1371133371",role:"entry.762483678",mode:"entry.894816735
 var BASE="https://github.com/imaima-coop/WT_MapRadio/releases/download/"+TAG+"/";
 var LINKS={exe:BASE+"WT_MapRadio_v"+VER+".exe",mission:BASE+MFILE,readme:BASE+"README.md"};
 var NEWS=[
+ {d:"2026-12-05",v:"アプリ v1.0.67",t:"「自分の機体を設定」を直しました",
+  items:[
+   "マウスで機体をクリックしても、「自分の機体を設定」が効かなかった不具合を直しました。機体をクリック(スマホはタップ)してから、ボタンを押します。",
+   "設定した機体が、ほかの参加者の地図にも出るようになりました。ホストの URL(参加コード)で入った画面で設定すると、1秒ごとにホストへ送られます。ボタンの表示で、「ほかの人にも表示中」かどうかが分かります。",
+   "追っている途中で、機体の色(敵味方)が変わっても、見失いにくくしました。"
+  ]},
  {d:"2026-12-05",v:"ミッション v1.1",t:"赤軍の迎撃機・攻撃機の動きを調整しました",
   items:[
    "迎撃機: 出撃後、危険エリアにプレイヤーがいない状態が続くと、飛行場へ戻ります。戻る途中でプレイヤーが来ると、帰還をやめて迎撃に戻ります。(基地の近くで機体が消える処理は、現在調整中です。ゲームのAIが着陸の命令を受け付けないため、実際には着陸しません)",
