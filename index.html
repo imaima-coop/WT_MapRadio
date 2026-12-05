@@ -163,7 +163,7 @@ footer{border-top:1px solid var(--line);margin-top:26px;padding-top:16px;color:v
 <script>
 /* 配布先のURLが決まったら、ここに入れる(空のままだと「準備中」と表示) */
 /* リリースするときは、ここの2つだけ書き換える。VER=アプリの版(大.中.小)、TAG=GitHubのリリースのタグ */
-var VER="1.0.88",TAG="v1.0";
+var VER="1.0.90",TAG="v1.0";
 /* ミッションファイルの版。ミッションを更新したら、ここと、ファイル名の末尾、NEWS の先頭に1件足す */
 var MVER="1.2.11",MFILE="DCS4YA-style_Coop-mission_v"+MVER+".blk";
 /* Google フォームの設定。URL は「送信」→リンクの、…/viewform の形(?usp=… は不要)。ENTRY は「事前入力したURLを取得」で出る entry.数字(書かない項目は空のまま)。
@@ -173,6 +173,10 @@ var GENTRY={kind:"entry.1371133371",role:"entry.762483678",mode:"entry.894816735
 var BASE="https://github.com/imaima-coop/WT_MapRadio/releases/download/"+TAG+"/";
 var LINKS={exe:BASE+"WT_MapRadio_v"+VER+".exe",mission:BASE+MFILE,readme:BASE+"README.md"};
 var NEWS=[
+ {d:"2026-12-06",v:"アプリ 1.0.90",t:"ホストが試合を抜けても、マップの背景が消えないようにしました",
+  items:["マップの背景を、取れたときに、この端末に覚えるようにしました。ホストが試合を抜けてゲームに届かなくなっても、最後に取れた背景を使い続けます。画面を開き直しても、同じです。"]},
+ {d:"2026-12-06",v:"アプリ 1.0.89",t:"データを送れない人が、機体の名前を入れられるようにしました",
+  items:["「自分の機体を設定」をしたとき、乗っている機体の名前(例: F-16C)を入れられるようにしました。入れた名前は、ほかの人の参加者の一覧に出ます。この端末に覚えます。"]},
  {d:"2026-12-06",v:"アプリ 1.0.88",t:"MFDの見出しから、「LINK 16」の名前をなくしました",
   items:["MFDのデータリンクの画面の見出しを、「DATA LINK」にしました。あくまで、それらしい表示です。"]},
  {d:"2026-12-06",v:"アプリ 1.0.87",t:"マップの占領エリアの表示を、飛行場の記号にしました",
