@@ -43,6 +43,14 @@ ol.steps span{color:var(--mute);font-size:13.5px}
 .note b{color:var(--amber)}
 .note ul{margin:6px 0 0;padding-left:1.2em;color:var(--mute);font-size:13.5px}
 kbd{font:400 12px var(--disp);border:1px solid var(--line);border-bottom-width:2px;border-radius:3px;padding:1px 6px;background:var(--panel)}
+.news{display:grid;gap:12px}
+.news article{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--green);border-radius:4px;padding:14px 18px}
+.news .hd{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;margin-bottom:4px}
+.news time{font:400 12.5px var(--disp);color:var(--mute);letter-spacing:.06em}
+.news .vt{font:400 12px var(--disp);color:var(--amber);border:1px solid var(--amber);border-radius:3px;padding:0 6px}
+.news b{font-size:15px}
+.news ul{margin:6px 0 0;padding-left:1.2em;color:var(--mute);font-size:13.5px;line-height:1.7}
+.news details summary{cursor:pointer;color:var(--blue);font-size:13px;margin-top:6px}
 footer{border-top:1px solid var(--line);margin-top:26px;padding-top:16px;color:var(--mute);font-size:12.5px}
 
 .fm{display:grid;gap:12px;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:18px}
@@ -67,6 +75,11 @@ footer{border-top:1px solid var(--line);margin-top:26px;padding-top:16px;color:v
 <p class="lead">War Thunder のカスタムミッション向けの、戦闘マップと仲間との無線のアプリです。Windows 用のexeを起動するだけで使えます(Python などのインストールは不要)。</p>
 </div>
 </header>
+
+<section id="news">
+<h2>ニュース <small>NEWS</small></h2>
+<div class="news" id="newsBox"></div>
+</section>
 
 <section id="download">
 <h2>ダウンロード <small>DOWNLOAD</small></h2>
@@ -150,16 +163,53 @@ footer{border-top:1px solid var(--line);margin-top:26px;padding-top:16px;color:v
 <script>
 /* 配布先のURLが決まったら、ここに入れる(空のままだと「準備中」と表示) */
 /* リリースするときは、ここの2つだけ書き換える。VER=アプリの版(大.中.小)、TAG=GitHubのリリースのタグ */
-var VER="1.0.65",TAG="v1.0";
+var VER="1.0.66",TAG="v1.0";
+/* ミッションファイルの版。ミッションを更新したら、ここと、ファイル名の末尾、NEWS の先頭に1件足す */
+var MVER="1.1",MFILE="DCS4YA-style_Coop-mission_v"+MVER+".blk";
 /* Google フォームの設定。URL は「送信」→リンクの、…/viewform の形(?usp=… は不要)。ENTRY は「事前入力したURLを取得」で出る entry.数字(書かない項目は空のまま)。
    メールアドレスは集めません(フォームの設定で「メールアドレスを収集」はオフ、ファイル添付の質問も作らない) */
 var GFORM="https://docs.google.com/forms/d/e/1FAIpQLSdYngct9r8FrhxCV4lT8Sosy3zO5ppRzWWJFYu0GLz6m_WmIw/viewform";
 var GENTRY={kind:"entry.1371133371",role:"entry.762483678",mode:"entry.894816735",where:"entry.250444585",what:"entry.1421680029",steps:"entry.1917121406",want:"entry.326128816",env:"entry.926829010",ver:"entry.592079994"};
 var BASE="https://github.com/imaima-coop/WT_MapRadio/releases/download/"+TAG+"/";
-var LINKS={exe:BASE+"WT_MapRadio_v"+VER+".exe",mission:BASE+"DCS4YA-style_Coop-mission.blk",readme:BASE+"README.md"};
+var LINKS={exe:BASE+"WT_MapRadio_v"+VER+".exe",mission:BASE+MFILE,readme:BASE+"README.md"};
+var NEWS=[
+ {d:"2026-12-05",v:"ミッション v1.1",t:"赤軍の迎撃機・攻撃機の動きを調整しました",
+  items:[
+   "迎撃機: 出撃後、危険エリアにプレイヤーがいない状態が続くと、飛行場へ戻ります。戻る途中でプレイヤーが来ると、帰還をやめて迎撃に戻ります。(基地の近くで機体が消える処理は、現在調整中です。ゲームのAIが着陸の命令を受け付けないため、実際には着陸しません)",
+   "攻撃機: 目標の飛行場ごとに中継点を設けて、遠い飛行場でも狙いに行くようにしました。4機すべてが出撃するように直し、占領後の再出撃も直しました。",
+   "E 飛行場の解放に、敵艦艇(空母・駆逐艦など4隻)の撃沈を加えました。",
+   "対空砲(SAM・SPAA)の射撃精度を、下げました。",
+   "テスト用のスポーンや、使っていない設定を整理して、ファイルを軽くしました。",
+   "ミッションファイル名の末尾に、版(_v1.1)を付けました。"
+  ],
+  more:"このミッションは、ゲーム内での確認がまだ済んでいない項目があります。おかしな動きがあれば、下の「不具合の報告・要望」から教えてください。"},
+ {d:"2026-12-04",v:"アプリ v1.0.66",t:"地図まわりの使い勝手を直しました",
+  items:[
+   "IFF(敵味方識別)の質問を、Alt+クリックでできるようにしました。Alt を離すと消えます。",
+   "ミッションの説明資料(ブリーフィング)を、重ね表示の凡例の下から開けるようにしました。地図の上に枠なしで出て、動かせます。",
+   "飛行場のエプロン(駐機場)が、滑走路として表示される不具合を直しました。",
+   "不具合の報告・要望の送り先に、Google フォームを加えました(メールアドレスは集めません)。"
+  ]}
+];
+(function(){
+ var box=document.getElementById("newsBox");
+ NEWS.forEach(function(n,i){
+  var a=document.createElement("article");
+  var h=document.createElement("div");h.className="hd";
+  var t=document.createElement("time");t.textContent=n.d;
+  var v=document.createElement("span");v.className="vt";v.textContent=n.v;
+  var b=document.createElement("b");b.textContent=n.t;
+  h.appendChild(t);h.appendChild(v);h.appendChild(b);a.appendChild(h);
+  var ul=document.createElement("ul");
+  n.items.forEach(function(x){var li=document.createElement("li");li.textContent=x;ul.appendChild(li)});
+  a.appendChild(ul);
+  if(n.more){var p=document.createElement("p");p.style.cssText="margin:8px 0 0;color:var(--mute);font-size:13px";p.textContent=n.more;a.appendChild(p)}
+  box.appendChild(a);
+ });
+})();
 var ITEMS=[
  {k:"exe",t:"WT_MapRadio_v"+VER+".exe",d:"アプリ本体(Windows)。ミッションと無線機能が入っています。",b:"exe をダウンロード"},
- {k:"mission",t:"DCS4YA-style_Coop-mission.blk",d:"ミッションファイル(協力ミッション)。赤軍の迎撃機・攻撃機は滑走路から離陸し、空母からも発進します。参加者全員が、自分のアプリで選んでおきます(ホストが抜けても、ミッションの表示が続きます)。",b:"ミッションファイルをダウンロード"},
+ {k:"mission",t:MFILE,d:"ミッションファイル v"+MVER+"(協力ミッション)。赤軍の迎撃機・攻撃機は滑走路から離陸し、空母からも発進します。参加者全員が、自分のアプリで選んでおきます(ホストが抜けても、ミッションの表示が続きます)。",b:"ミッションファイルをダウンロード"},
  {k:"readme",t:"使い方(README)",d:"設定・キー操作・重ね表示などの詳しい説明です。",b:"README を開く"}
 ];
 (function(){
