@@ -51,6 +51,12 @@ kbd{font:400 12px var(--disp);border:1px solid var(--line);border-bottom-width:2
 .news b{font-size:15px}
 .news ul{margin:6px 0 0;padding-left:1.2em;color:var(--mute);font-size:13.5px;line-height:1.7}
 .news details summary{cursor:pointer;color:var(--blue);font-size:13px;margin-top:6px}
+h3.sub{font:700 15px/1.4 var(--body);margin:18px 0 10px}
+h3.sub:first-of-type{margin-top:0}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}
+.tabs button{font:500 13px/1 var(--body);padding:8px 12px;border-radius:4px;background:transparent;color:var(--green);border:1px solid var(--green);cursor:pointer}
+.tabs button[aria-pressed="true"]{background:var(--green);color:#fff}
+.news .mn{font:400 12px var(--body);color:var(--green);border:1px solid var(--green);border-radius:3px;padding:0 6px}
 footer{border-top:1px solid var(--line);margin-top:26px;padding-top:16px;color:var(--mute);font-size:12.5px}
 
 .fm{display:grid;gap:12px;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:18px}
@@ -78,11 +84,16 @@ footer{border-top:1px solid var(--line);margin-top:26px;padding-top:16px;color:v
 
 <section id="download">
 <h2>ダウンロード <small>DOWNLOAD</small></h2>
-<div class="dl" id="dl"></div>
+<h3 class="sub">アプリ</h3>
+<div class="dl" id="dlApp"></div>
+<h3 class="sub">ミッション</h3>
+<div class="dl" id="dlMis"></div>
 </section>
 
 <section id="news">
 <h2>ニュース <small>NEWS</small></h2>
+<div class="tabs" id="nTabs"></div>
+<div class="tabs" id="mTabs" hidden></div>
 <div class="news" id="newsBox"></div>
 </section>
 
@@ -100,16 +111,6 @@ footer{border-top:1px solid var(--line);margin-top:26px;padding-top:16px;color:v
 </section>
 
 <section>
-<h2>ミッションの内容 <small>MISSION</small></h2>
-<div class="feat">
-<div><b>目標</b><span>赤軍の飛行場を順に占領し、最後の F 飛行場を占領するとミッションコンプリートです。占領の順番は A → B2 / B → C2 / C → D → E → F です。</span></div>
-<div><b>赤軍の迎撃機</b><span>各飛行場の危険エリアに入ると、滑走路から離陸して追ってきます。空母(Su-33 と Yak-141)からも交互に発艦します。全滅しても、1回だけ滑走路から再出撃します。</span></div>
-<div><b>赤軍の攻撃機</b><span>E・F 飛行場から離陸し、占領済みの飛行場の SAM を狙います。</span></div>
-<div><b>リスポーン</b><span>青軍基地から始め、占領した飛行場のエプロンが使えるようになります。</span></div>
-</div>
-</section>
-
-<section>
 <h2>使い方 <small>QUICK START</small></h2>
 <ol class="steps">
 <li><div><b>exe をダブルクリック</b><span>ブラウザにスタート画面が開きます。</span></div></li>
@@ -118,6 +119,14 @@ footer{border-top:1px solid var(--line);margin-top:26px;padding-top:16px;color:v
 <li><div><b>無線を使う</b><span>「無線を開く」から「無線を開始」(マイクを許可)。同じチャンネル名の人同士で会話できます。無線ページのタブは開いたままにしてください。</span></div></li>
 <li><div><b>終わるとき</b><span>黒いウィンドウを閉じるか、スタート画面の「アプリを終了する」を押します。</span></div></li>
 </ol>
+</section>
+
+<section id="mission">
+<h2>ミッションの内容 <small>MISSION</small></h2>
+<div id="misInfo">
+<div class="tabs" id="iTabs" hidden></div>
+<div id="misBody"></div>
+</div>
 </section>
 
 <section>
@@ -164,27 +173,31 @@ footer{border-top:1px solid var(--line);margin-top:26px;padding-top:16px;color:v
 /* 配布先のURLが決まったら、ここに入れる(空のままだと「準備中」と表示) */
 /* リリースするときは、ここの2つだけ書き換える。VER=アプリの版(大.中.小)、TAG=GitHubのリリースのタグ */
 var VER="1.0.90",TAG="v1.0";
-/* ミッションファイルの版。ミッションを更新したら、ここと、ファイル名の末尾、NEWS の先頭に1件足す */
+/* 最初のミッションの版。更新したら、ここと NEWS の先頭に k:"mission" で1件足す(説明書を直したときは k:"readme" で1件)。ミッションを増やすときは、下の MISSIONS に1件足す */
 var MVER="1.2.11",MFILE="DCS4YA-style_Coop-mission_v"+MVER+".blk";
 /* Google フォームの設定。URL は「送信」→リンクの、…/viewform の形(?usp=… は不要)。ENTRY は「事前入力したURLを取得」で出る entry.数字(書かない項目は空のまま)。
    メールアドレスは集めません(フォームの設定で「メールアドレスを収集」はオフ、ファイル添付の質問も作らない) */
 var GFORM="https://docs.google.com/forms/d/e/1FAIpQLSdYngct9r8FrhxCV4lT8Sosy3zO5ppRzWWJFYu0GLz6m_WmIw/viewform";
 var GENTRY={kind:"entry.1371133371",role:"entry.762483678",mode:"entry.894816735",where:"entry.250444585",what:"entry.1421680029",steps:"entry.1917121406",want:"entry.326128816",env:"entry.926829010",ver:"entry.592079994"};
 var BASE="https://github.com/imaima-coop/WT_MapRadio/releases/download/"+TAG+"/";
-var LINKS={exe:BASE+"WT_MapRadio_v"+VER+".exe",mission:BASE+MFILE,readme:BASE+"README.md"};
 var NEWS=[
- {d:"2026-12-06",v:"アプリ 1.0.90",t:"ホストが試合を抜けても、マップの背景が消えないようにしました",
+  {d:"2026-12-06",k:"readme",v:"README",t:"説明書を組み直し、画像を付けました",items:[
+   "章立てを整理しました(はじめる・地図・MFD・重ね表示・無線・仲間と使う・便利な機能・PvP・安全・困ったとき)。",
+   "スタート画面・地図・MFD の画像を付けました。",
+   "機能の説明を、表と手順にしました。"
+  ]},
+  {d:"2026-12-06",k:"app",v:"v1.0.90",t:"ホストが試合を抜けても、マップの背景が消えないようにしました",
   items:["マップの背景を、取れたときに、この端末に覚えるようにしました。ホストが試合を抜けてゲームに届かなくなっても、最後に取れた背景を使い続けます。画面を開き直しても、同じです。"]},
- {d:"2026-12-06",v:"アプリ 1.0.89",t:"データを送れない人が、機体の名前を入れられるようにしました",
+  {d:"2026-12-06",k:"app",v:"v1.0.89",t:"データを送れない人が、機体の名前を入れられるようにしました",
   items:["「自分の機体を設定」をしたとき、乗っている機体の名前(例: F-16C)を入れられるようにしました。入れた名前は、ほかの人の参加者の一覧に出ます。この端末に覚えます。"]},
- {d:"2026-12-06",v:"アプリ 1.0.88",t:"MFDの見出しから、「LINK 16」の名前をなくしました",
+  {d:"2026-12-06",k:"app",v:"v1.0.88",t:"MFDの見出しから、「LINK 16」の名前をなくしました",
   items:["MFDのデータリンクの画面の見出しを、「DATA LINK」にしました。あくまで、それらしい表示です。"]},
- {d:"2026-12-06",v:"アプリ 1.0.87",t:"マップの占領エリアの表示を、飛行場の記号にしました",
+  {d:"2026-12-06",k:"app",v:"v1.0.87",t:"マップの占領エリアの表示を、飛行場の記号にしました",
   items:[
    "マップの占領エリアの名前を、「エリア脅威度」ではなく、飛行場の記号(A、B、B2、B3、C、C2、C3、D)で出すようにしました。",
    "表示の切り替えや凡例の名前も、「占領エリア」にしました。"
   ]},
- {d:"2026-12-06",v:"アプリ 1.0.86",t:"MFDの表示を見直し、編隊を設定できるようにしました",
+  {d:"2026-12-06",k:"app",v:"v1.0.86",t:"MFDの表示を見直し、編隊を設定できるようにしました",
   items:[
    "MFDのアイコンの横のスコークを、出さないようにしました。",
    "アイコンの下の高度を、2桁にしました。フィートのときは千フィート、メートルのときは百メートル単位です。",
@@ -192,44 +205,44 @@ var NEWS=[
    "編隊の設定を追加しました。DLNKページで相手の行をタップすると、自分の編隊(4機まで)に入ります。同じ編隊の機体は、水色の丸と番号(1〜4)で出ます。",
    "MFDのSAMの射程円は、SAMが破壊されて地図から消えると、外れます。"
   ]},
- {d:"2026-12-06",v:"ミッション v1.2.11",t:"地上と海上のユニットを、常にマップに表示するようにしました",
+  {d:"2026-12-06",k:"mission",mid:"coop",v:"v1.2.11",t:"地上と海上のユニットを、常にマップに表示するようにしました",
   items:[
    "赤軍の守備部隊、青軍のSAM、艦艇など、地上と海上のユニットが、マップに表示され続けるようにしました。",
    "ミッションファイルの名前が、DCS4YA-style_Coop-mission_v1.2.11.blk になりました。全員が、新しいファイルに入れ替えてください。"
   ]},
- {d:"2026-12-06",v:"ミッション v1.2.10",t:"空母の迎撃機を、常にマップに表示するようにしました",
+  {d:"2026-12-06",k:"mission",mid:"coop",v:"v1.2.10",t:"空母の迎撃機を、常にマップに表示するようにしました",
   items:[
    "空母から上がる迎撃機(CVとBKの10機)が、マップに表示され続けるようにしました。",
    "ミッションファイルの名前が、DCS4YA-style_Coop-mission_v1.2.10.blk になりました。全員が、新しいファイルに入れ替えてください。"
   ]},
- {d:"2026-12-06",v:"ミッション v1.2.9",t:"B3に残っていた赤軍の滑走路を中立にしました",
+  {d:"2026-12-06",k:"mission",mid:"coop",v:"v1.2.9",t:"B3に残っていた赤軍の滑走路を中立にしました",
   items:[
    "B3飛行場にもう1本残っていた、赤軍の滑走路の設定を、中立に変えました。",
    "ミッションファイルの名前が、DCS4YA-style_Coop-mission_v1.2.9.blk になりました。全員が、新しいファイルに入れ替えてください。"
   ]},
- {d:"2026-12-06",v:"ミッション v1.2.8",t:"B3飛行場を中立にしました",
+  {d:"2026-12-06",k:"mission",mid:"coop",v:"v1.2.8",t:"B3飛行場を中立にしました",
   items:[
    "B3飛行場に残っていた赤軍の飛行場の設定を、中立に変えました。ほかの飛行場と同じ扱いです。",
    "ミッションファイルの名前が、DCS4YA-style_Coop-mission_v1.2.8.blk になりました。全員が、新しいファイルに入れ替えてください。"
   ]},
- {d:"2026-12-06",v:"ミッション v1.2.7",t:"出撃地点の名前を、Airfield_A の形に統一しました",
+  {d:"2026-12-06",k:"mission",mid:"coop",v:"v1.2.7",t:"出撃地点の名前を、Airfield_A の形に統一しました",
   items:[
    "出撃地点の名前を、Airfield_A、Airfield_B、Airfield_C、Airfield_D、Airfield_C3、Airfield_B2、Airfield_C2、Airfield_B3 の形にそろえました。",
    "ベースは Airfield_Base と Airfield_Base_APRON01〜10、赤軍は Airfield_Red に変えました。",
    "ミッションファイルの名前が、DCS4YA-style_Coop-mission_v1.2.7.blk になりました。全員が、新しいファイルに入れ替えてください。"
   ]},
- {d:"2026-12-06",v:"ミッション v1.2.6",t:"B3の滑走路・エプロン・再武装エリアを青軍ベースの位置に合わせて置き直しました",
+  {d:"2026-12-06",k:"mission",mid:"coop",v:"v1.2.6",t:"B3の滑走路・エプロン・再武装エリアを青軍ベースの位置に合わせて置き直しました",
   items:[
    "B3の滑走路の両端、エプロン10か所、再武装エリアを、青軍ベースの飛行場に対する位置関係をそのまま写して置き直しました。",
    "ミッションファイルの名前が、DCS4YA-style_Coop-mission_v1.2.6.blk になりました。全員が、新しいファイルに入れ替えてください。"
   ]},
- {d:"2026-12-06",v:"ミッション v1.2.5",t:"B3に再武装エリアを追加し、攻撃機の出撃を伸ばしました",
+  {d:"2026-12-06",k:"mission",mid:"coop",v:"v1.2.5",t:"B3に再武装エリアを追加し、攻撃機の出撃を伸ばしました",
   items:[
    "B3飛行場に再武装エリアを追加しました。青軍ベースと同じ配置で、B3を占領すると使えます。",
    "Dから上がる攻撃機は、B3を占領しても止まらず、Dを占領するまで出撃し続けます。",
    "ミッションファイルの名前が、DCS4YA-style_Coop-mission_v1.2.5.blk になりました。全員が、新しいファイルに入れ替えてください。"
   ]},
- {d:"2026-12-06",v:"ミッション v1.2.4",t:"D飛行場の再配置、B3のエプロン追加、攻撃機と迎撃機の配置を変更しました",
+  {d:"2026-12-06",k:"mission",mid:"coop",v:"v1.2.4",t:"D飛行場の再配置、B3のエプロン追加、攻撃機と迎撃機の配置を変更しました",
   items:[
    "D飛行場のエプロンと再武装エリアを、E飛行場の配置を基準に、新しい滑走路の位置に合わせて置き直しました。迎撃機と攻撃機の出現位置も、新しい滑走路に合わせています。",
    "B3から上がっていた攻撃機が、D飛行場から上がるようになりました。",
@@ -237,98 +250,105 @@ var NEWS=[
    "B3飛行場にエプロンを追加しました。青軍ベースと同じ10か所の配置で、占領すると全員まとめて出撃地点に選べます。",
    "ミッションファイルの名前が、DCS4YA-style_Coop-mission_v1.2.4.blk になりました。全員が、新しいファイルに入れ替えてください。"
   ]},
- {d:"2026-12-06",v:"ミッション v1.2.3",t:"SAMの配置の調整を取り込み、ユニットとトリガーを整理しました",
+  {d:"2026-12-06",k:"mission",mid:"coop",v:"v1.2.3",t:"SAMの配置の調整を取り込み、ユニットとトリガーを整理しました",
   items:[
    "SAMの配置の調整(新しいSAMの追加、場所の変更)を取り込みました。追加したSAMは、各飛行場の守備部隊に入れてあります。",
    "なくなったユニットを呼んでいたトリガーを整理しました。使われなくなった赤軍の2本目の滑走路の設定も外しました。",
    "ミッションファイルの名前が、DCS4YA-style_Coop-mission_v1.2.3.blk になりました。全員が、新しいファイルに入れ替えてください。"
   ]},
- {d:"2026-12-06",v:"アプリ v1.0.85",t:"固定ステアポイントの順番を変えました",
+  {d:"2026-12-06",k:"app",v:"v1.0.85",t:"固定ステアポイントの順番を変えました",
   items:[
    "固定ステアポイントの順番を、青軍ベース → A → B → B2 → B3 → C3 → C2 → C → D にしました。"
   ]},
- {d:"2026-12-06",v:"ミッション v1.2.2",t:"ゲーム内のメッセージが出るようにしました",
+  {d:"2026-12-06",k:"mission",mid:"coop",v:"v1.2.2",t:"ゲーム内のメッセージが出るようにしました",
   items:[
    "「○飛行場を占領せよ」などのメッセージが、ゲーム内で出なかった問題を直しました。メッセージを出す指示の種類が、ゲームの読み方と合っていませんでした。",
    "ミッションファイルの名前が、DCS4YA-style_Coop-mission_v1.2.2.blk になりました。全員が、新しいファイルに入れ替えてください。"
   ]},
- {d:"2026-12-06",v:"ミッション v1.2.1 / アプリ v1.0.84",t:"飛行場の呼び方と、占領マーカーを、占領順に合わせました",
+  {d:"2026-12-06",k:"app",v:"v1.0.84",t:"飛行場の呼び方と、占領マーカーを、占領順に合わせました",
   items:[
    "F飛行場を「B3飛行場」、E飛行場を「C3飛行場」と呼ぶようにしました。占領の順番は変わりません(A → B・B2・B3 → C・C2・C3 → D)。",
    "ゲーム内の占領マーカーを、占領順の記号(A、B、C、D)に合わせました。B・B2・B3 は「B」、C・C2・C3 は「C」、D は「D」です。",
    "アプリの「占領の進行」と固定ステアポイントも、新しい呼び方と順番にしました。「エリア脅威度」は、今まで通り別の項目です。",
    "ミッションファイルの名前が、DCS4YA-style_Coop-mission_v1.2.1.blk になりました。全員が、新しいファイルに入れ替えてください。"
   ]},
- {d:"2026-12-06",v:"アプリ v1.0.83",t:"占領の進行を、地図の画面に出すようにしました",
+  {d:"2026-12-06",k:"mission",mid:"coop",v:"v1.2.1",t:"飛行場の呼び方と、占領マーカーを、占領順に合わせました",
+  items:[
+   "F飛行場を「B3飛行場」、E飛行場を「C3飛行場」と呼ぶようにしました。占領の順番は変わりません(A → B・B2・B3 → C・C2・C3 → D)。",
+   "ゲーム内の占領マーカーを、占領順の記号(A、B、C、D)に合わせました。B・B2・B3 は「B」、C・C2・C3 は「C」、D は「D」です。",
+   "アプリの「占領の進行」と固定ステアポイントも、新しい呼び方と順番にしました。「エリア脅威度」は、今まで通り別の項目です。",
+   "ミッションファイルの名前が、DCS4YA-style_Coop-mission_v1.2.1.blk になりました。全員が、新しいファイルに入れ替えてください。"
+  ]},
+  {d:"2026-12-06",k:"app",v:"v1.0.83",t:"占領の進行を、地図の画面に出すようにしました",
   items:[
    "右側の「占領の進行」に、各飛行場が「占領済み」「占領できる」「未開放」のどれかと、次の目標を出します。ミッションのメッセージが出なくても、進み具合が分かります。"
   ]},
- {d:"2026-12-06",v:"ミッション v1.2.0",t:"占領の順番を変えました",
+  {d:"2026-12-06",k:"mission",mid:"coop",v:"v1.2.0",t:"占領の順番を変えました",
   items:[
    "新しい順番: A → (B → C)・(B2 → C2)・(F → E) の3つの流れに分かれます。C、C2、E の3つを占領して、敵艦艇(空母2隻・駆逐艦2隻)を全部沈めると、最後にD飛行場を占領できます。Dを占領するとミッションコンプリートです。",
    "ミッションファイルの名前が、DCS4YA-style_Coop-mission_v1.2.0.blk になりました。全員が、新しいファイルに入れ替えてください。"
   ]},
- {d:"2026-12-06",v:"アプリ v1.0.82",t:"PvP で、止まった機体が消える問題と、二重表示を直しました",
+  {d:"2026-12-06",k:"app",v:"v1.0.82",t:"PvP で、止まった機体が消える問題と、二重表示を直しました",
   items:[
    "PvP では AI 機がいないので、止まっている機体を消す判定をやめました(ゲームの地図に出ている味方・敵のプレイヤーは、止まっていても表示します)。",
    "プレイヤー(位置を送っている人)の後ろに、同じ機体のアイコンが重なって出る問題を減らしました。"
   ]},
- {d:"2026-12-06",v:"アプリ v1.0.81",t:"撃破したSAMの射程円が、MFDに残る問題を直しました",
+  {d:"2026-12-06",k:"app",v:"v1.0.81",t:"撃破したSAMの射程円が、MFDに残る問題を直しました",
   items:[
    "ミッションの初期配置のSAMは、味方が5km以内まで近づいても地図に出ないとき、撃破済みとして、射程円を消すようにしました。"
   ]},
- {d:"2026-12-06",v:"アプリ v1.0.80",t:"占領した飛行場の情報が、画面ごとにずれる問題を直しました",
+  {d:"2026-12-06",k:"app",v:"v1.0.80",t:"占領した飛行場の情報が、画面ごとにずれる問題を直しました",
   items:[
    "飛行場の占領の記録を、ホストで1つにまとめました。タブとオーバーレイ、参加者の画面で、同じ表示になります。試合が終わって2分たつと、記録は消えます。"
   ]},
- {d:"2026-12-06",v:"アプリ v1.0.79",t:"PvE で、参加者やホストが敵のアイコンになる問題を直しました",
+  {d:"2026-12-06",k:"app",v:"v1.0.79",t:"PvE で、参加者やホストが敵のアイコンになる問題を直しました",
   items:[
    "陣営(青軍・赤軍)の違いで「敵」にする処理を、PvP のときだけにしました。PvE(協力ミッション)では、全員が味方として出ます。"
   ]},
- {d:"2026-12-05",v:"アプリ v1.0.78",t:"ずっと止まったままの機体を消します",
+  {d:"2026-12-05",k:"app",v:"v1.0.78",t:"ずっと止まったままの機体を消します",
   items:[
    "1分以上まったく動かない機体(プレイヤー本人の近くとヘリを除く)を、地図から消すようにしました。撃墜後に残る反応や、ゲームにいない止まった機体が対象です。"
   ]},
- {d:"2026-12-05",v:"アプリ v1.0.77",t:"存在しない止まった機体を出さないようにしました",
+  {d:"2026-12-05",k:"app",v:"v1.0.77",t:"存在しない止まった機体を出さないようにしました",
   items:[
    "参加者から届いた機体のうち、8秒以上止まっているもの(ゲームにはいない残骸・駐機の反応)を、出さないようにしました。ホスト自身のゲームの地図に出ている機体は、止まっていても今まで通り表示します。"
   ]},
- {d:"2026-12-05",v:"アプリ v1.0.76",t:"プレイヤーの横に、味方の機体が二重に出る問題を直しました",
+  {d:"2026-12-05",k:"app",v:"v1.0.76",t:"プレイヤーの横に、味方の機体が二重に出る問題を直しました",
   items:[
    "参加者の報告位置とずれて、プレイヤーの横に出ていた味方機のアイコンが、出ないようにしました。"
   ]},
- {d:"2026-12-05",v:"アプリ v1.0.75",t:"止まっている機体も、ゲームに出ていれば表示します",
+  {d:"2026-12-05",k:"app",v:"v1.0.75",t:"止まっている機体も、ゲームに出ていれば表示します",
   items:[
    "「止まっているから消す」判定をすべてやめました。ゲームの地図に出ている機体は、止まっていても表示し、ゲームの地図から消えた機体は、アプリでも消えます。"
   ]},
- {d:"2026-12-05",v:"アプリ v1.0.74",t:"味方の止まった機体の残りを消します",
+  {d:"2026-12-05",k:"app",v:"v1.0.74",t:"味方の止まった機体の残りを消します",
   items:[
    "撃墜後に残る、止まった味方機のアイコンを、15秒たつと消すようにしました。プレイヤー本人(位置を送っている人)は、止まっていても消しません。"
   ]},
- {d:"2026-12-05",v:"アプリ v1.0.73",t:"プレイヤーが二重に表示される問題を直しました",
+  {d:"2026-12-05",k:"app",v:"v1.0.73",t:"プレイヤーが二重に表示される問題を直しました",
   items:[
    "参加者から届いた味方の機体のうち、プレイヤー本人の機体と重なるものが、別の味方機として二重に出ていた問題を直しました。"
   ]},
- {d:"2026-12-05",v:"アプリ v1.0.72",t:"撃墜されたプレイヤーの表示を、次のスポーンまで消します",
+  {d:"2026-12-05",k:"app",v:"v1.0.72",t:"撃墜されたプレイヤーの表示を、次のスポーンまで消します",
   items:[
    "撃墜されたプレイヤー(自分と参加者)の機体が、次にスポーンするまで地図に出ないようにしました。"
   ]},
- {d:"2026-12-05",v:"アプリ v1.0.71",t:"止まっている敵のAI機の扱いを見直しました",
+  {d:"2026-12-05",k:"app",v:"v1.0.71",t:"止まっている敵のAI機の扱いを見直しました",
   items:[
    "止まっている敵のAI機は、飛行場や空母の上でも地図に出さないようにしました(駐機中の機体と、撃墜後に残る反応が出なくなります)。",
    "プレイヤーと、味方の機体は、止まっていても消しません(味方はプレイヤーとAIを見分けられないため)。"
   ]},
- {d:"2026-12-05",v:"アプリ v1.0.70",t:"参加者とホストの地図の情報を合わせて表示します",
+  {d:"2026-12-05",k:"app",v:"v1.0.70",t:"参加者とホストの地図の情報を合わせて表示します",
   items:[
    "参加者に見えているAI機(敵・味方・不明)や地上の目標が、ホストの地図にも合わせて出ます。同じ機体は1つにまとめます(参加者のアプリも v1.0.70 にしてください)。",
    "止まっている敵機を自動で消す判定のうち、15秒以上動かないものを外しました。止まっている機体が消えなくなります。"
   ]},
- {d:"2026-12-05",v:"アプリ v1.0.69",t:"空母から出た機体が地図に出ない問題を直しました",
+  {d:"2026-12-05",k:"app",v:"v1.0.69",t:"空母から出た機体が地図に出ない問題を直しました",
   items:[
    "空母などの艦船の上で止まっている敵機が、残骸と間違えられて地図から消えていた問題を直しました。",
    "参加者から届いた敵のAI機は、止まっていても消さないようにしました(参加者のアプリも v1.0.69 にしてください)。"
   ]},
- {d:"2026-12-05",v:"アプリ v1.0.68",t:"地図・MFDの表示の不具合を直しました",
+  {d:"2026-12-05",k:"app",v:"v1.0.68",t:"地図・MFDの表示の不具合を直しました",
   items:[
    "地図を開きっぱなしにしていると、新しく出た敵機が表示されないことがあった問題を直しました。飛行場に駐機している敵機や、飛行場のそばで出た敵機を、残骸と間違えて消さないようにしました。",
    "敵・味方・不明のアイコンが、近くを飛ぶ機体どうしで入れ替わることがあった問題を、機種と向きも見て追うことで減らしました。",
@@ -336,13 +356,13 @@ var NEWS=[
    "撃墜された敵機の反応が残りにくくしました。",
    "SAMを撃破したあと、MFDの射程円が残る問題を直しました(一度地図で見えたSAMが消えたら、円も消します)。"
   ]},
- {d:"2026-12-05",v:"アプリ v1.0.67",t:"「自分の機体を設定」を直しました",
+  {d:"2026-12-05",k:"app",v:"v1.0.67",t:"「自分の機体を設定」を直しました",
   items:[
    "マウスで機体をクリックしても、「自分の機体を設定」が効かなかった不具合を直しました。機体をクリック(スマホはタップ)してから、ボタンを押します。",
    "設定した機体が、ほかの参加者の地図にも出るようになりました。ホストの URL(参加コード)で入った画面で設定すると、1秒ごとにホストへ送られます。名前がまだ決まっていない端末では、設定したときに、名前を入れる欄が出ます。ボタンの表示で、「ほかの人にも表示中」かどうかが分かります。",
    "追っている途中で、機体の色(敵味方)が変わっても、見失いにくくしました。"
   ]},
- {d:"2026-12-05",v:"ミッション v1.1",t:"赤軍の迎撃機・攻撃機の動きを調整しました",
+  {d:"2026-12-05",k:"mission",mid:"coop",v:"v1.1",t:"赤軍の迎撃機・攻撃機の動きを調整しました",
   items:[
    "迎撃機: 出撃後、危険エリアにプレイヤーがいない状態が続くと、飛行場へ戻ります。戻る途中でプレイヤーが来ると、帰還をやめて迎撃に戻ります。(基地の近くで機体が消える処理は、現在調整中です。ゲームのAIが着陸の命令を受け付けないため、実際には着陸しません)",
    "攻撃機: 目標の飛行場ごとに中継点を設けて、遠い飛行場でも狙いに行くようにしました。4機すべてが出撃するように直し、占領後の再出撃も直しました。",
@@ -352,7 +372,7 @@ var NEWS=[
    "ミッションファイル名の末尾に、版(_v1.1)を付けました。"
   ],
   more:"このミッションは、ゲーム内での確認がまだ済んでいない項目があります。おかしな動きがあれば、下の「不具合の報告・要望」から教えてください。"},
- {d:"2026-12-04",v:"アプリ v1.0.66",t:"地図まわりの使い勝手を直しました",
+  {d:"2026-12-04",k:"app",v:"v1.0.66",t:"地図まわりの使い勝手を直しました",
   items:[
    "IFF(敵味方識別)の質問を、Alt+クリックでできるようにしました。Alt を離すと消えます。",
    "ミッションの説明資料(ブリーフィング)を、重ね表示の凡例の下から開けるようにしました。地図の上に枠なしで出て、動かせます。",
@@ -360,39 +380,74 @@ var NEWS=[
    "不具合の報告・要望の送り先に、Google フォームを加えました(メールアドレスは集めません)。"
   ]}
 ];
-(function(){
- var box=document.getElementById("newsBox");
- NEWS.forEach(function(n,i){
+/* ミッション一覧。増やすときは、ここに1件足す(id・name・ver・file・about)。ニュースには mid:"id" を付けると、ミッションごとに分けて出る */
+var MISSIONS=[
+ {id:"coop",name:"DCS4YA-style Coop mission",ver:MVER,file:MFILE,
+  about:[
+   ["目標","A 飛行場を占領すると、B・B2・B3 が順に開きます。続けて B → C、B2 → C2、B3 → C3 の順に占領し、敵艦艇 4 隻を沈めると D 飛行場を占領できます。D を占領するとミッションコンプリートです。"],
+   ["赤軍の迎撃機","各飛行場の危険エリアに入ると、滑走路から離陸して追ってきます。空母(Su-33 と Yak-141)からも発進します。"],
+   ["赤軍の攻撃機","D 飛行場から離陸し、占領済みの飛行場の SAM を狙います。"],
+   ["リスポーン","青軍基地から始め、占領した飛行場のエプロンが使えるようになります。B3 にもエプロンと再武装エリアがあります。"]
+  ]}
+];
+function mName(id){for(var i=0;i<MISSIONS.length;i++)if(MISSIONS[i].id===id)return MISSIONS[i].name;return id||""}
+function newsList(box,list,showM){
+ list.forEach(function(n){
   var a=document.createElement("article");
   var h=document.createElement("div");h.className="hd";
   var t=document.createElement("time");t.textContent=n.d;
   var v=document.createElement("span");v.className="vt";v.textContent=n.v;
-  var b=document.createElement("b");b.textContent=n.t;
-  h.appendChild(t);h.appendChild(v);h.appendChild(b);a.appendChild(h);
+  h.appendChild(t);h.appendChild(v);
+  if(showM){var m=document.createElement("span");m.className="mn";m.textContent=mName(n.mid);h.appendChild(m)}
+  var b=document.createElement("b");b.textContent=n.t;h.appendChild(b);a.appendChild(h);
   var ul=document.createElement("ul");
   n.items.forEach(function(x){var li=document.createElement("li");li.textContent=x;ul.appendChild(li)});
   a.appendChild(ul);
   if(n.more){var p=document.createElement("p");p.style.cssText="margin:8px 0 0;color:var(--mute);font-size:13px";p.textContent=n.more;a.appendChild(p)}
   box.appendChild(a);
  });
+}
+(function(){
+ var box=document.getElementById("newsBox"),nt=document.getElementById("nTabs"),mt=document.getElementById("mTabs");
+ var kind="app",mid="";
+ function press(el,val,attr){Array.prototype.forEach.call(el.children,function(b){b.setAttribute("aria-pressed",String(b.getAttribute(attr)===val))})}
+ function draw(){
+  box.innerHTML="";
+  var list=NEWS.filter(function(n){return n.k===kind&&(kind!=="mission"||!mid||n.mid===mid)});
+  newsList(box,list,kind==="mission"&&!mid&&MISSIONS.length>1);
+  press(nt,kind,"data-k");press(mt,mid,"data-id");
+  mt.hidden=!(kind==="mission"&&MISSIONS.length>1);
+ }
+ [["app","アプリ"],["mission","ミッション"],["readme","説明書"]].forEach(function(x){var b=document.createElement("button");b.type="button";b.textContent=x[1];b.setAttribute("data-k",x[0]);b.onclick=function(){kind=x[0];draw()};nt.appendChild(b)});
+ [{id:"",name:"すべて"}].concat(MISSIONS).forEach(function(m){var b=document.createElement("button");b.type="button";b.textContent=m.name;b.setAttribute("data-id",m.id);b.onclick=function(){mid=m.id;draw()};mt.appendChild(b)});
+ draw();
+ var info=document.getElementById("misInfo"),it=document.getElementById("iTabs"),body=document.getElementById("misBody");
+ function showInfo(id){
+  body.innerHTML="";
+  MISSIONS.forEach(function(m){
+   if(m.id!==id)return;
+   var f=document.createElement("div");f.className="feat";
+   m.about.forEach(function(x){var d=document.createElement("div"),b=document.createElement("b"),s=document.createElement("span");b.textContent=x[0];s.textContent=x[1];d.appendChild(b);d.appendChild(s);f.appendChild(d)});
+   body.appendChild(f);
+  });
+  Array.prototype.forEach.call(it.children,function(b){b.setAttribute("aria-pressed",String(b.getAttribute("data-id")===id))});
+ }
+ MISSIONS.forEach(function(m){var b=document.createElement("button");b.type="button";b.textContent=m.name;b.setAttribute("data-id",m.id);b.onclick=function(){showInfo(m.id)};it.appendChild(b)});
+ it.hidden=MISSIONS.length<2;
+ showInfo(MISSIONS[0].id);
 })();
-var ITEMS=[
- {k:"exe",t:"WT_MapRadio_v"+VER+".exe",d:"アプリ本体(Windows)。ミッションと無線機能が入っています。",b:"exe をダウンロード"},
- {k:"mission",t:MFILE,d:"ミッションファイル v"+MVER+"(協力ミッション)。赤軍の迎撃機・攻撃機は滑走路から離陸し、空母からも発進します。参加者全員が、自分のアプリで選んでおきます(ホストが抜けても、ミッションの表示が続きます)。",b:"ミッションファイルをダウンロード"},
- {k:"readme",t:"使い方(README)",d:"設定・キー操作・重ね表示などの詳しい説明です。",b:"README を開く"}
-];
+function dlCard(box,title,btn,href){
+ var c=document.createElement("div");c.className="card";
+ var b=document.createElement("b");b.textContent=title;
+ var a=document.createElement("a");a.className="btn";a.href=href;a.target="_blank";a.rel="noopener";a.textContent=btn;
+ c.appendChild(b);c.appendChild(a);box.appendChild(c);
+}
 (function(){
  document.getElementById("ver").textContent="v"+VER;document.getElementById("ver2").textContent="最新版 v"+VER+" ・ ";
- var box=document.getElementById("dl");
- ITEMS.forEach(function(it){
-  var c=document.createElement("div");c.className="card";
-  var b=document.createElement("b");b.textContent=it.t;
-  var p=document.createElement("p");p.textContent=it.d;
-  var a=document.createElement(LINKS[it.k]?"a":"span");a.className="btn";
-  if(LINKS[it.k]){a.href=LINKS[it.k];a.target="_blank";a.rel="noopener";a.textContent=it.b}
-  else{a.setAttribute("aria-disabled","true");a.textContent="準備中"}
-  c.appendChild(b);c.appendChild(p);c.appendChild(a);box.appendChild(c);
- });
+ var app=document.getElementById("dlApp"),mis=document.getElementById("dlMis");
+ dlCard(app,"WT_MapRadio_v"+VER+".exe","exe をダウンロード",BASE+"WT_MapRadio_v"+VER+".exe");
+ dlCard(app,"README.html(使い方・画像入り)","README をダウンロード",BASE+"README.html");
+ MISSIONS.forEach(function(m){dlCard(mis,m.file,"ミッションファイルをダウンロード",(m.base||BASE)+m.file)});
 })();
 (function(){
  var $=function(i){return document.getElementById(i)};
