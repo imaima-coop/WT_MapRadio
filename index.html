@@ -204,8 +204,8 @@ var NEWS=[
    "MFD の重ね表示は、F-16・Su-35S それぞれで位置と大きさを覚えます",
    "MFD のレーダー範囲を示す青い点線をなくしました"
   ]},
-  {d:"2026-12-06",k:"app",v:"v1.0.93",t:"Coop01 のブリーフィングを更新しました",items:["赤軍の航空機の説明を、新しい迎撃機の仕組みに合わせました。"]},
-  {d:"2026-12-06",k:"app",v:"v1.0.92",t:"Coop01 に対応しました",items:[
+  {d:"2026-12-06",k:"app",hide:true,v:"v1.0.93",t:"Coop01 のブリーフィングを更新しました",items:["赤軍の航空機の説明を、新しい迎撃機の仕組みに合わせました。"]},
+  {d:"2026-12-06",k:"app",hide:true,v:"v1.0.92",t:"Coop01 に対応しました",items:[
    "Coop01 の固定ステアポイント(青軍基地 → A → B → C → D)と、ブリーフィング資料が出ます。",
    "地図の疑似の緯度経度に、air_pyrenees(ピレネー山脈あたり)を足しました。"
   ]},
@@ -442,7 +442,7 @@ var MISSIONS=[
    ["西側の SAM","Patriot・SAMP/T・Chu-SAM・Hawk・IRIS-T SLM・NASAMS などが飛行場を守っています。射程円と名前はアプリの地図に出ます。"],
    ["リスポーン","赤軍飛行場、空母(Admiral Kuznetsov・Fujian)から始め、占領した飛行場が使えるようになります。アプリは自動で赤軍側の表示に切り替わります。"]
   ]},
- {id:"coop01",name:"Coop01",ver:M1VER,file:M1FILE,
+ {id:"coop01",name:"Coop01",hidden:true,ver:M1VER,file:M1FILE,   /* hidden:true = まだ公開しない(ページに出さない)。公開するときは消す */
   about:[
    ["目標","赤軍が守る占領ゾーンを、A → B → C → D の順に占領します。前のゾーンを占領すると、次のゾーンが占領できるようになります。"],
    ["赤軍の航空機","赤軍の飛行場 2 か所から、AI の迎撃機が離陸します。01 は MiG-29・Su-27SM・Su-30SM・MiG-25PD など、02 は J-10C・J-15T・J-16 です。"],
@@ -450,6 +450,9 @@ var MISSIONS=[
    ["リスポーン","青軍基地(滑走路・エプロン)、ヘリ用の FOB、軽戦車用の地点から始め、占領したゾーンでも戦車などで出られます。"]
   ]}
 ];
+/* 公開していないミッション(hidden:true)と、そのニュース・hide:true のニュースは出さない */
+(function(){var hid={};MISSIONS=MISSIONS.filter(function(m){if(m.hidden){hid[m.id]=1;return false}return true});
+ NEWS=NEWS.filter(function(n){return !n.hide&&!(n.mid&&hid[n.mid])})})();
 function mName(id){for(var i=0;i<MISSIONS.length;i++)if(MISSIONS[i].id===id)return MISSIONS[i].name;return id||""}
 function newsList(box,list,showM){
  list.forEach(function(n){
