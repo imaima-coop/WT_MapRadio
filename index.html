@@ -100,9 +100,9 @@ footer{border-top:1px solid var(--line);margin-top:26px;padding-top:16px;color:v
 <section>
 <h2>できること <small>FEATURES</small></h2>
 <div class="feat">
-<div><b>戦闘マップ</b><span>ゲームの地図に、ミッションの飛行場の占領状況、敵の初期配置、SAM の射程円(東側は NATO コード名、西側は Patriot・SAMP/T などの名前と射程)を重ねて表示します。記号はソ連式(NATO 式に切り替え可)で、味方は青・敵は赤です。</span></div>
+<div><b>戦闘マップ</b><span>ゲームの地図に、ミッションの飛行場の占領状況、敵の初期配置、SAM の射程円(東側は NATO コード名、西側は Patriot・SAMP/T などの名前と射程)を重ねて表示します。レーダーが止まっている SAM も、ミッションの事前情報から表示し、破壊されたら消えます。記号はソ連式(NATO 式に切り替え可)で、味方は青・敵は赤です。</span></div>
 <div><b>無線(ボイスチャット)</b><span>チャンネル名ごとに、聞く・話すを設定。話すキーはゲーム中も有効です(Windows)。</span></div>
-<div><b>MFD(F-16 / Su-35S)</b><span>F-16 風と Su-35S 風の MFD を選べます。Su-35S は東側風の SA ページで、表示は英語です。味方が狙っている目標は線で表示し、目標をダブルクリックすると自分の目標に指定できます。</span></div>
+<div><b>MFD(F-16 / Su-35S)</b><span>F-16 風と Su-35S 風の MFD を選べます。Su-35S は東側風の SA ページで、表示は英語です。味方が狙っている目標は線で表示し、目標をダブルクリックすると自分の目標に指定できます。目標は複数ロックでき、NEXT で主目標を切り替えます。</span></div>
 <div><b>赤軍版ミッション</b><span>赤軍側で遊ぶミッションにも対応。ステアポイントは赤軍飛行場 → A・A2・A3 → B・B2・B3 → C → D の順になり、PvE の陣営も自動で赤軍に切り替わります。</span></div>
 <div><b>閲覧者の一覧</b><span>URL や参加コードで地図を見ている人を、参加者とは別に一覧表示します(名前の設定が必要)。自分の機体を選ぶか、ミッションに参加すると参加者側に移ります。</span></div>
 <div><b>ゲーム画面への重ね表示</b><span><kbd>F10</kbd> で作戦マップ、<kbd>F9</kbd> で MFD をゲーム画面に重ねます(Windows のみ)。MFD は F-16・Su-35S それぞれで位置と大きさを覚えます。</span></div>
@@ -175,17 +175,38 @@ footer{border-top:1px solid var(--line);margin-top:26px;padding-top:16px;color:v
 <script>
 /* 配布先のURLが決まったら、ここに入れる(空のままだと「準備中」と表示) */
 /* リリースするときは、ここの2つだけ書き換える。VER=アプリの版(大.中.小)、TAG=GitHubのリリースのタグ */
-var VER="1.0.97",TAG="v1.0";
+var VER="1.1.3",TAG="v1.0";
 /* 最初のミッションの版。更新したら、ここと NEWS の先頭に k:"mission" で1件足す(説明書を直したときは k:"readme" で1件)。ミッションを増やすときは、下の MISSIONS に1件足す */
-var MVER="1.2.12",MFILE="DCS4YA-style_Coop-mission_blue_v"+MVER+".blk";
+var MVER="1.2.16",MFILE="DCS4YA-style_Coop-mission_blue_v"+MVER+".blk";
 var M1VER="1.1.0",M1FILE="Coop01_v"+M1VER+".blk";   /* Coop01 の版 */
-var MRVER="1.0.9",MRFILE="DCS4YA-style_Coop-mission_red_v"+MRVER+".blk";   /* 赤軍版の版 */
+var MRVER="1.0.13",MRFILE="DCS4YA-style_Coop-mission_red_v"+MRVER+".blk";   /* 赤軍版の版 */
 /* Google フォームの設定。URL は「送信」→リンクの、…/viewform の形(?usp=… は不要)。ENTRY は「事前入力したURLを取得」で出る entry.数字(書かない項目は空のまま)。
    メールアドレスは集めません(フォームの設定で「メールアドレスを収集」はオフ、ファイル添付の質問も作らない) */
 var GFORM="https://docs.google.com/forms/d/e/1FAIpQLSdYngct9r8FrhxCV4lT8Sosy3zO5ppRzWWJFYu0GLz6m_WmIw/viewform";
 var GENTRY={kind:"entry.1371133371",role:"entry.762483678",mode:"entry.894816735",where:"entry.250444585",what:"entry.1421680029",steps:"entry.1917121406",want:"entry.326128816",env:"entry.926829010",ver:"entry.592079994"};
 var BASE="https://github.com/imaima-coop/WT_MapRadio/releases/download/"+TAG+"/";
 var NEWS=[
+  {d:"2026-12-09",k:"app",v:"v1.1.3",t:"複数ロックと、事前情報による SAM の射程円に対応しました",items:[
+   "目標を複数ロックできるようにしました(最大8機)。クリックで追加、主目標をもう一度クリックで解除、何もない所で全部解除。NEXT はロックした目標の中で主目標を切り替えます",
+   "ロックした機体が消えたら(撃墜など)2秒で自動的に外し、ほかの機体には移らないようにしました",
+   "IFF の結果やロックが、撃墜されて出直した別の機体に引き継がれることがあったのを直しました",
+   "SAM の射程円は、レーダーが止まっていてゲームの地図に出ていなくても、ミッションの事前情報から機種と射程を出します。破壊されたら消えます",
+   "レーダー車が必要な SAM(Patriot・Hawk・SAMP/T・NASAMS など)は、レーダー車が全部破壊されたら、発射機が残っていても射程円を消します(Buk などは発射機だけで撃てるので対象外)",
+   "SAM の射程を見直しました: Patriot 50 km(最大 70 km)・SAMP/T 最大 70 km・NASAMS 20 km・FlaRakRad 13 km・Ito 90M(旧 Crotale NG)13 km",
+   "マップの占領エリアの丸の中に、ゲームの記号ではなくミッションの飛行場名(A2・B3 など)を出すようにしました",
+   "Alt で MFD の重ね表示を使ったあと、ゲームへ前面を戻すようにしました(G HUB などのプロファイル自動切り替えが戻らない問題の対策)",
+   "版の番号は、末尾が 99、2つ目が 9 を超えると、次の桁が上がるようにしました(1.0.99 → 1.1.0)"
+  ]},
+  {d:"2026-12-09",k:"mission",mid:"coopred",v:"v1.0.13",t:"迎撃機を追加し、赤軍飛行場にエプロンを置きました",items:[
+   "A2 飛行場に Tornado ADV、B2 飛行場に F-16C Block 40 Barak-2 の迎撃機を追加しました",
+   "B2 飛行場の Spyder を 1 両増やしました",
+   "赤軍飛行場に、出撃地点のエプロンを 6 か所置きました(D 飛行場のエプロンは外しました)",
+   "SAM の発射機はレーダー車の情報で撃ち、レーダー車と対空車両は自分の捜索レーダーを使うようにしました"
+  ]},
+  {d:"2026-12-09",k:"mission",mid:"coop",v:"v1.2.16",t:"SAM のレーダーの使い方を見直しました",items:[
+   "SAM の発射機はレーダー車の情報で撃ち、レーダー車と対空車両は自分の捜索レーダーを使うようにしました",
+   "ミッションファイルの名前を DCS4YA-style_Coop-mission_blue_v… に変えました(赤軍版と区別するため)"
+  ]},
   {d:"2026-12-08",k:"mission",mid:"coopred",v:"v1.0.9",t:"赤軍版ミッションを公開しました",items:[
    "DCS4YA-style Coop mission を、赤軍側で遊べるようにしたミッションです",
    "赤軍飛行場から出発し、A・A2・A3 → B・B2・B3 → C → D(元の青軍基地)の順に占領します",
@@ -438,7 +459,7 @@ var MISSIONS=[
  {id:"coopred",name:"DCS4YA-style Coop mission(赤軍版)",ver:MRVER,file:MRFILE,
   about:[
    ["目標","赤軍飛行場から出発し、A・A2・A3 を占領します。A → B3、A2 → B2、A3 → B が開き、B・B2・B3 を占領すると C、C を占領すると D(元の青軍基地)に進めます。D の開放には敵艦艇 5 隻(Nimitz・California・Iowa など)の撃沈が必要です。"],
-   ["青軍の迎撃機","各飛行場から JAS 39・Rafale・Typhoon・F-16・F-15・F-2 などが離陸して追ってきます。空母からは F-14D・F/A-18 も発進します。"],
+   ["青軍の迎撃機","各飛行場から JAS 39・Rafale・Typhoon・Tornado ADV・F-16・F-15・F-2 などが離陸して追ってきます。空母からは F-14D・F/A-18 も発進します。"],
    ["青軍の攻撃機","C 飛行場(F-2A ×4)と D 飛行場(F-15E ×4)から離陸し、赤軍が持っている中でいちばん前線の飛行場の守備隊を狙います。C・D を占領すると止まります。"],
    ["西側の SAM","Patriot・SAMP/T・Chu-SAM・Hawk・IRIS-T SLM・NASAMS などが飛行場を守っています。射程円と名前はアプリの地図に出ます。"],
    ["リスポーン","赤軍飛行場、赤軍のヘリパッド、空母(Admiral Kuznetsov・Fujian)から始め、占領した飛行場が使えるようになります。アプリは自動で赤軍側の表示に切り替わります。"]
