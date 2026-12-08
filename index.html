@@ -179,18 +179,18 @@ var VER="1.0.97",TAG="v1.0";
 /* 最初のミッションの版。更新したら、ここと NEWS の先頭に k:"mission" で1件足す(説明書を直したときは k:"readme" で1件)。ミッションを増やすときは、下の MISSIONS に1件足す */
 var MVER="1.2.12",MFILE="DCS4YA-style_Coop-mission_blue_v"+MVER+".blk";
 var M1VER="1.1.0",M1FILE="Coop01_v"+M1VER+".blk";   /* Coop01 の版 */
-var MRVER="1.0.8",MRFILE="DCS4YA-style_Coop-mission_red_v"+MRVER+".blk";   /* 赤軍版の版 */
+var MRVER="1.0.9",MRFILE="DCS4YA-style_Coop-mission_red_v"+MRVER+".blk";   /* 赤軍版の版 */
 /* Google フォームの設定。URL は「送信」→リンクの、…/viewform の形(?usp=… は不要)。ENTRY は「事前入力したURLを取得」で出る entry.数字(書かない項目は空のまま)。
    メールアドレスは集めません(フォームの設定で「メールアドレスを収集」はオフ、ファイル添付の質問も作らない) */
 var GFORM="https://docs.google.com/forms/d/e/1FAIpQLSdYngct9r8FrhxCV4lT8Sosy3zO5ppRzWWJFYu0GLz6m_WmIw/viewform";
 var GENTRY={kind:"entry.1371133371",role:"entry.762483678",mode:"entry.894816735",where:"entry.250444585",what:"entry.1421680029",steps:"entry.1917121406",want:"entry.326128816",env:"entry.926829010",ver:"entry.592079994"};
 var BASE="https://github.com/imaima-coop/WT_MapRadio/releases/download/"+TAG+"/";
 var NEWS=[
-  {d:"2026-12-08",k:"mission",mid:"coopred",v:"v1.0.8",t:"赤軍版ミッションを公開しました",items:[
+  {d:"2026-12-08",k:"mission",mid:"coopred",v:"v1.0.9",t:"赤軍版ミッションを公開しました",items:[
    "DCS4YA-style Coop mission を、赤軍側で遊べるようにしたミッションです",
    "赤軍飛行場から出発し、A・A2・A3 → B・B2・B3 → C → D(元の青軍基地)の順に占領します",
    "D を開放するには、敵艦艇 5 隻(Nimitz など)を全て撃沈します",
-   "敵は青軍の航空機と、Patriot・SAMP/T・Chu-SAM などの西側 SAM です"
+   "敵は青軍の航空機と、Patriot・SAMP/T・Chu-SAM などの西側 SAM です","C 飛行場(F-2A)と D 飛行場(F-15E)から攻撃機が上がり、赤軍が占領した前線の飛行場を狙います"
   ]},
   {d:"2026-12-08",k:"app",v:"v1.0.97",t:"Su-35S の MFD と、赤軍版ミッションに対応しました",items:[
    "Su-35S 風の MFD(東側風の SA ページ、表示は英語)を追加。F9 の重ね表示でも選べます",
@@ -439,8 +439,9 @@ var MISSIONS=[
   about:[
    ["目標","赤軍飛行場から出発し、A・A2・A3 を占領します。A → B3、A2 → B2、A3 → B が開き、B・B2・B3 を占領すると C、C を占領すると D(元の青軍基地)に進めます。D の開放には敵艦艇 5 隻(Nimitz・California・Iowa など)の撃沈が必要です。"],
    ["青軍の迎撃機","各飛行場から JAS 39・Rafale・Typhoon・F-16・F-15・F-2 などが離陸して追ってきます。空母からは F-14D・F/A-18 も発進します。"],
+   ["青軍の攻撃機","C 飛行場(F-2A ×4)と D 飛行場(F-15E ×4)から離陸し、赤軍が持っている中でいちばん前線の飛行場の守備隊を狙います。C・D を占領すると止まります。"],
    ["西側の SAM","Patriot・SAMP/T・Chu-SAM・Hawk・IRIS-T SLM・NASAMS などが飛行場を守っています。射程円と名前はアプリの地図に出ます。"],
-   ["リスポーン","赤軍飛行場、空母(Admiral Kuznetsov・Fujian)から始め、占領した飛行場が使えるようになります。アプリは自動で赤軍側の表示に切り替わります。"]
+   ["リスポーン","赤軍飛行場、赤軍のヘリパッド、空母(Admiral Kuznetsov・Fujian)から始め、占領した飛行場が使えるようになります。アプリは自動で赤軍側の表示に切り替わります。"]
   ]},
  {id:"coop01",name:"Coop01",hidden:true,ver:M1VER,file:M1FILE,   /* hidden:true = まだ公開しない(ページに出さない)。公開するときは消す */
   about:[
