@@ -102,11 +102,10 @@ footer{border-top:1px solid var(--line);margin-top:26px;padding-top:16px;color:v
 <div class="feat">
 <div><b>戦闘マップ</b><span>ゲームの地図に、ミッションの飛行場の占領状況、敵の初期配置、SAM の射程円(東側は NATO コード名、西側は Patriot・SAMP/T などの名前と射程)を重ねて表示します。レーダーが止まっている SAM も、ミッションの事前情報から表示し、破壊されたら消えます。記号はソ連式(NATO 式に切り替え可)で、味方は青・敵は赤です。</span></div>
 <div><b>無線(ボイスチャット)</b><span>チャンネル名ごとに、聞く・話すを設定。話すキーはゲーム中も有効です(Windows)。</span></div>
-<div><b>MFD(F-16 / Su-35S)</b><span>F-16 風と Su-35S 風の MFD を選べます。Su-35S は東側風の SA ページで、表示は英語です。味方が狙っている目標は線で表示し、目標をダブルクリックすると自分の目標に指定できます。目標は複数ロックでき、NEXT で主目標を切り替えます。</span></div>
+<div><b>MFD(F-16 / Su-35S)</b><span>F-16 風と Su-35S 風の MFD を選べます。Su-35S は東側風の SA ページで、表示は英語です。目標は複数ロックでき、NEXT で主目標を切り替えます。何もない所をクリックすると十字のカーソルが出て、EXPAND でその場所を 2 段階(×4・×16)に拡大できます。</span></div>
 <div><b>赤軍版ミッション</b><span>赤軍側で遊ぶミッションにも対応。ステアポイントは赤軍飛行場 → A・A2・A3 → B・B2・B3 → C → D の順になり、PvE の陣営も自動で赤軍に切り替わります。</span></div>
-<div><b>閲覧者の一覧</b><span>URL や参加コードで地図を見ている人を、参加者とは別に一覧表示します(名前の設定が必要)。自分の機体を選ぶか、ミッションに参加すると参加者側に移ります。</span></div>
+<div><b>閲覧者の一覧</b><span>URL や参加コードで地図を見ている人を、参加者とは別に一覧表示します(名前の設定が必要)。ミッションに参加すると参加者側に移ります。</span></div>
 <div><b>ゲーム画面への重ね表示</b><span><kbd>F10</kbd> で作戦マップ、<kbd>F9</kbd> で MFD をゲーム画面に重ねます(Windows のみ)。MFD は F-16・Su-35S それぞれで位置と大きさを覚えます。<kbd>Alt</kbd> を押している間だけ MFD を操作でき、離すとゲームへ前面を戻します。</span></div>
-<div><b>IFF / スコーク</b><span>トランスポンダー(Mode 3A・Mode 1・Mode 4・IDENT)を設定でき、IFF 質問で相手の応答を調べられます。機体を <kbd>Alt</kbd>+クリックすると質問でき、Alt を離すと結果の表示は消えます(<kbd>I</kbd> キーでも質問できます)。</span></div>
 <div><b>ブリーフィング(マップに重ねる)</b><span>ミッションの目標・占領の順番・敵の迎撃機と攻撃機・SAM の説明を、地図の上に枠なしの半透明で重ねます。ドラッグで移動、角で大きさ変更。左の凡例の下のボタンで開きます。</span></div>
 <div><b>ブルズアイ・ステアポイント</b><span>ホストが基準点を決めると全員の地図に出ます。ステアポイントは、固定分に加えて自分の分も追加できます。</span></div>
 <div><b>スマホ・タブレット・PS5 から参加</b><span>PC のホストが出す「参加コード」を入れるだけで、同じ地図を見られます。</span></div>
@@ -142,7 +141,7 @@ footer{border-top:1px solid var(--line);margin-top:26px;padding-top:16px;color:v
 <div class="note"><b>使うときの注意</b>
 <ul>
 <li>地図が出るのは試合中だけです。指定ミッション以外では、地図は表示されません。</li>
-<li>参加コードは、仲間以外に送らないでください。知っている人は、ホストの地図に接続できます。</li>
+<li>参加コードは、仲間以外に送らないでください。知っている人は、無線・ステアポイント・参加者の名前を見られます(ゲームの情報は、各自のアプリだけに表示され、共有されません)。</li>
 <li>ミッションファイル(.blk)は、アプリに入っていません。このページからダウンロードして、全員が、スタート画面の「ミッションファイル」で選んでください(exe と同じフォルダに置いても使えます)。選ばなくても、モードの選択、PvP(訓練用)、無線は使えます。</li>
 </ul></div>
 </section>
@@ -153,10 +152,10 @@ footer{border-top:1px solid var(--line);margin-top:26px;padding-top:16px;color:v
 <div class="row">
 <label><b>種類</b><select id="fKind"><option>不具合</option><option>要望</option><option>質問</option></select></label>
 <label><b>あなたの役割</b><select id="fRole"><option>ホスト(アプリを動かす人)</option><option>参加者(ホストのURLで入る人)</option><option>その他・不明</option></select></label>
-<label><b>モード</b><select id="fMode"><option>PvE(ミッション)</option><option>PvP(訓練用)</option><option>不明</option></select></label>
+<label><b>モード</b><select id="fMode"><option>PvE(ミッション)</option><option>不明</option></select></label>
 </div>
 <label><b>どこで起きましたか</b><select id="fWhere"><option>マップ(オーバーレイ)</option><option>マップ(ブラウザのタブ)</option><option>MFD(オーバーレイ)</option><option>MFD(ブラウザのタブ)</option><option>無線</option><option>ミッション(ゲーム内)</option><option>その他</option></select></label>
-<label><b>何が起きましたか(必須)</b><textarea id="fWhat" placeholder="例: IFF質問を送ったのに、隣の機体のアイコンが変わった"></textarea></label>
+<label><b>何が起きましたか(必須)</b><textarea id="fWhat" placeholder="例: ロックした機体が消えたのに、ロックが外れなかった"></textarea></label>
 <label><b>どうすると起きますか</b><textarea id="fSteps" placeholder="例: 2機が近くを飛んでいる状態で、片方を選んで質問する"></textarea></label>
 <label><b>本当はどうなってほしいですか</b><textarea id="fWant"></textarea></label>
 <label><b>画面・環境(わかれば)</b><input id="fEnv" placeholder="例: Windows 11 / ボーダーレス / 画面の拡大率125%"></label>
