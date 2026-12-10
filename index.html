@@ -175,7 +175,7 @@ footer{border-top:1px solid var(--line);margin-top:26px;padding-top:16px;color:v
 <script>
 /* 配布先のURLが決まったら、ここに入れる(空のままだと「準備中」と表示) */
 /* リリースするときは、ここの2つだけ書き換える。VER=アプリの版(大.中.小)、TAG=GitHubのリリースのタグ */
-var VER="1.1.11",TAG="v1.0";
+var VER="1.1.12",TAG="v1.0";
 /* 最初のミッションの版。更新したら、ここと NEWS の先頭に k:"mission" で1件足す(説明書を直したときは k:"readme" で1件)。ミッションを増やすときは、下の MISSIONS に1件足す */
 var MVER="1.2.19",MFILE="DCS4YA-style_Coop-mission_blue_v"+MVER+".blk";
 var M1VER="1.1.0",M1FILE="Coop01_v"+M1VER+".blk";   /* Coop01 の版 */
@@ -186,6 +186,14 @@ var GFORM="https://docs.google.com/forms/d/e/1FAIpQLSdYngct9r8FrhxCV4lT8Sosy3zO5
 var GENTRY={kind:"entry.1371133371",role:"entry.762483678",mode:"entry.894816735",where:"entry.250444585",what:"entry.1421680029",steps:"entry.1917121406",want:"entry.326128816",env:"entry.926829010",ver:"entry.592079994"};
 var BASE="https://github.com/imaima-coop/WT_MapRadio/releases/download/"+TAG+"/";
 var NEWS=[
+  {d:"2026-12-10",k:"readme",v:"README",t:"説明書を v1.1.12 に合わせました",items:[
+   "ミッションの照合: 飛行場で見分けられないときは、リスポーン地点と空母の位置で見分けることを書き足しました。"
+  ]},
+  {d:"2026-12-10",k:"app",v:"v1.1.12",t:"飛行場の無いミッションでも、照合できるようにしました",items:[
+   "ミッションの照合で、飛行場で見分けられないときは、ゲームの地図のリスポーン地点と空母の位置を、ミッションの地点と比べるようにしました",
+   "固定のリスポーン地点は約 1.5 km、動く空母は約 13 km のずれまで一致とみなします。空母 1 隻だけの一致では決めません",
+   "飛行場のあるミッションの照合は、これまでと同じです"
+  ]},
   {d:"2026-12-10",k:"mission",mid:"coop",v:"v1.2.19",t:"ブルズアイの点を置き、飛行場 C・B2 の位置を調整しました",items:[
    "ミッションにブルズアイの点を置きました。アプリ(v1.1.11)は、この点を全員共通のブルズアイとして使います",
    "飛行場 C(防空部隊・CAP の MiG-29 を含む)を約 0.5 km、飛行場 B2 を約 1.4 km 動かしました。攻撃隊の進入点なども合わせて動かしています",
