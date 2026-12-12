@@ -178,18 +178,25 @@ footer{border-top:1px solid var(--line);margin-top:26px;padding-top:16px;color:v
 /* リリースするときは、ここの2つだけ書き換える。VER=アプリの版(大.中.小)、TAG=GitHubのリリースのタグ */
 var VER="1.1.16",TAG="v1.0";
 /* 最初のミッションの版。更新したら、ここと NEWS の先頭に k:"mission" で1件足す(説明書を直したときは k:"readme" で1件)。ミッションを増やすときは、下の MISSIONS に1件足す */
-var MVER="1.2.19",MFILE="DCS4YA-style_Coop-mission_blue_v"+MVER+".blk";
+var MVER="1.2.20",MFILE="DCS4YA-style_Coop-mission_blue_v"+MVER+".blk";
 var M1VER="1.1.0",M1FILE="Coop01_v"+M1VER+".blk";   /* Coop01 の版 */
-var MRVER="1.0.15",MRFILE="DCS4YA-style_Coop-mission_red_v"+MRVER+".blk";   /* 赤軍版の版 */
-var MPVER="1.0.2",MPFILE="DCS4YA-style_PvP-mission_v"+MPVER+".blk";   /* 対戦(PvP)版の版 */
+var MRVER="1.0.16",MRFILE="DCS4YA-style_Coop-mission_red_v"+MRVER+".blk";   /* 赤軍版の版 */
+var MPVER="1.0.3",MPFILE="DCS4YA-style_PvP-mission_v"+MPVER+".blk";   /* 対戦(PvP)版の版 */
 /* Google フォームの設定。URL は「送信」→リンクの、…/viewform の形(?usp=… は不要)。ENTRY は「事前入力したURLを取得」で出る entry.数字(書かない項目は空のまま)。
    メールアドレスは集めません(フォームの設定で「メールアドレスを収集」はオフ、ファイル添付の質問も作らない) */
 var GFORM="https://docs.google.com/forms/d/e/1FAIpQLSdYngct9r8FrhxCV4lT8Sosy3zO5ppRzWWJFYu0GLz6m_WmIw/viewform";
 var GENTRY={kind:"entry.1371133371",role:"entry.762483678",mode:"entry.894816735",where:"entry.250444585",what:"entry.1421680029",steps:"entry.1917121406",want:"entry.326128816",env:"entry.926829010",ver:"entry.592079994"};
 var BASE="https://github.com/imaima-coop/WT_MapRadio/releases/download/"+TAG+"/";
 var NEWS=[
-  {d:"2026-12-12",k:"mission",mid:"pvp",v:"v1.0.2",t:"対戦(PvP)ミッションを公開しました",items:[
+  {d:"2026-12-12",k:"mission",mid:"coop",v:"v1.2.20",t:"SAM のレーダーのつながりを見直しました",items:[
+   "A の Chu-SAM、D の Buk-M3、F の SA-11(9S18)と SA-10(5N64S)、TPS-59 のレーダーを、SAM の探知・追尾に使うようにしました"
+  ]},
+  {d:"2026-12-12",k:"mission",mid:"coopred",v:"v1.0.16",t:"SAM のレーダーのつながりを見直しました",items:[
+   "C の Chu-SAM のレーダーと、短 SAM(Type 81)の発射機をつなぎました"
+  ]},
+  {d:"2026-12-12",k:"mission",mid:"pvp",v:"v1.0.3",t:"対戦(PvP)ミッションを公開しました",items:[
    "青軍と赤軍のプレイヤーどうしで、中立の飛行場 B・B2・C・C2・F を奪い合うミッションです",
+   "中立の飛行場の守備隊(SAM・対空車両)と迎撃機は、常に地図に出ます",
    "アプリ v1.1.16 から対応します。陣営(青軍・赤軍)は、ゲームの地図のリスポーン地点から自動で判定します"
   ]},
   {d:"2026-12-12",k:"readme",v:"README",t:"説明書を v1.1.16 に合わせました",items:[
