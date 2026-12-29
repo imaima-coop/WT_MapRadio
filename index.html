@@ -184,13 +184,16 @@ var MVER="1.2.23",MFILE="DCS4YA-style_Coop-mission_blue_v"+MVER+".blk";
 var M1VER="1.1.0",M1FILE="Coop01_v"+M1VER+".blk";   /* Coop01 の版 */
 var MRVER="1.0.18",MRFILE="DCS4YA-style_Coop-mission_red_v"+MRVER+".blk";   /* 赤軍版の版 */
 var MPVER="1.0.3",MPFILE="DCS4YA-style_PvP-mission_v"+MPVER+".blk";   /* 対戦(PvP)版の版 */
-var MCFILE="cruise_dawn_mp.blk",MFFILE="cruise_free_mp.blk";   /* クルーズ用(名前に版は付かない) */
+var MCFILE="cruise_dawn_mp.blk",MNFILE="cruise_night_mp.blk",MFFILE="cruise_free_mp.blk";   /* クルーズ用(名前に版は付かない) */
 /* Google フォームの設定。URL は「送信」→リンクの、…/viewform の形(?usp=… は不要)。ENTRY は「事前入力したURLを取得」で出る entry.数字(書かない項目は空のまま)。
    メールアドレスは集めません(フォームの設定で「メールアドレスを収集」はオフ、ファイル添付の質問も作らない) */
 var GFORM="https://docs.google.com/forms/d/e/1FAIpQLSdYngct9r8FrhxCV4lT8Sosy3zO5ppRzWWJFYu0GLz6m_WmIw/viewform";
 var GENTRY={kind:"entry.1371133371",role:"entry.762483678",mode:"entry.894816735",where:"entry.250444585",what:"entry.1421680029",steps:"entry.1917121406",want:"entry.326128816",env:"entry.926829010",ver:"entry.592079994"};
 var BASE="https://github.com/imaima-coop/WT_MapRadio/releases/download/"+TAG+"/";
 var NEWS=[
+  {d:"2026-12-30",k:"mission",mid:"cruisenight",v:"公開",t:"クルーズ用のミッション(夜)を公開しました",items:[
+   "敵のいない夜の空を飛ぶミッションです。出撃できる場所は、早朝の版と同じです",
+   "青軍 Base 基地の「〇〇 専用(灯火あり)」の地点から、F-16C・F-16I・F-15系・F-2A で出ると、機体に合った灯火が付きます"]},
   {d:"2026-12-30",k:"app",v:"v1.1.33",t:"公開のしかたを選べるようにし、スタート画面をタブで整理しました",items:["AI 管制の声が、COM で受信した声として鳴るようになりました(左右・音量・受信中の表示。だれかが話している間は待ちます)","日本語なまりの英語でも、AI 管制が答えるようにしました。聞き取れなかったときは、聞こえた文が無線の画面に出ます",
    "Cloudflare の遅れで仲間がつながらないときに、localhost.run か srv.us で公開できるようになりました。srv.us は、URL が毎回同じです",
    "Tailscale Funnel などの、自分の公開 URL も使えます",
@@ -746,6 +749,13 @@ var MISSIONS=[
    ["出撃できる場所","すべての飛行場(青軍 Base・A・B・B2・B3・C・C2・C3・D)、空母 USS Nimitz、ヘリパッドです。青軍で参加してください。"],
    ["機体の灯火","青軍 Base 基地の専用の地点から、その機種で出ると灯火が付きます: F-16C、F-16I、F-15E、F/A-18A・C・D、F/A-18E・F、F-35A、タイフーン、F-2A、JAS39C、ラファールC F3。ほかの機種・地点でも飛べます(灯火は付きません)。"],
    ["アプリ","固定ステアポイントは出ません。クルーズの画面で飛行計画を作って配ると、経路が全員の地図と MFD に出ます。AI 管制・編隊ガイド・飛行証明も使えます。"]
+  ]},
+ {id:"cruisenight",name:"クルーズ飛行(夜・灯火あり)",ver:"",file:MNFILE,
+  about:[
+   ["内容","敵のいない夜の空を、自由に飛ぶミッションです。目標や占領はありません。夜の編隊飛行や撮影に使えます。"],
+   ["出撃できる場所","早朝の版と同じで、すべての飛行場・空母 USS Nimitz・ヘリパッドです。青軍で参加してください。"],
+   ["機体の灯火","青軍 Base 基地の専用の地点から、その機種で出ると灯火が付きます: F-16C、F-16I、F-15系、F-2A。ほかの機種・地点でも飛べます(灯火は付きません)。"],
+   ["アプリ","早朝の版と同じ機能が使えます。MFD は夜間モード(NITE)にすると、まぶしさを抑えられます。"]
   ]},
  {id:"cruisefree",name:"クルーズ飛行(時間・天候は部屋設定)",ver:"",file:MFFILE,
   about:[
