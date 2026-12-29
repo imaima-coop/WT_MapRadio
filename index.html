@@ -173,12 +173,12 @@ footer{border-top:1px solid var(--line);margin-top:26px;padding-top:16px;color:v
 </form>
 </section>
 
-<footer><span id="ver2"></span>War Thunder は Gaijin Entertainment の製品です。このアプリは、ゲームが公開している情報(127.0.0.1:8111)を読み取る、非公式のツールです。<br><b>War Thunder の利用規約を遵守します。</b>ゲームの改変・自動操作・メモリーの読み取りはせず、通常のバトルでは使えません。MFD の「データリンク風」は見た目だけで、ゲームの情報を参加者どうしで共有することはありません。</footer>
+<footer><span id="ver2"></span>War Thunder は Gaijin Entertainment の製品です。このアプリは、ゲームが公開している情報(127.0.0.1:8111)を読み取る、非公式のツールです。<br><b>War Thunder の利用規約を遵守します。</b>ゲームの改変・自動操作・メモリーの読み取りはせず、通常のバトルでは使えません。MFD の「データリンク風」は見た目だけで、ゲームの情報を参加者どうしで共有することはありません。<br><a href="data.html">データベースの編集(用語・管制の文)</a></footer>
 </div>
 <script>
 /* 配布先のURLが決まったら、ここに入れる(空のままだと「準備中」と表示) */
 /* リリースするときは、ここの2つだけ書き換える。VER=アプリの版(大.中.小)、TAG=GitHubのリリースのタグ */
-var VER="1.1.32",TAG="v1.0";
+var VER="1.1.33",TAG="v1.0";
 /* 最初のミッションの版。更新したら、ここと NEWS の先頭に k:"mission" で1件足す(説明書を直したときは k:"readme" で1件)。ミッションを増やすときは、下の MISSIONS に1件足す */
 var MVER="1.2.23",MFILE="DCS4YA-style_Coop-mission_blue_v"+MVER+".blk";
 var M1VER="1.1.0",M1FILE="Coop01_v"+M1VER+".blk";   /* Coop01 の版 */
@@ -191,6 +191,12 @@ var GFORM="https://docs.google.com/forms/d/e/1FAIpQLSdYngct9r8FrhxCV4lT8Sosy3zO5
 var GENTRY={kind:"entry.1371133371",role:"entry.762483678",mode:"entry.894816735",where:"entry.250444585",what:"entry.1421680029",steps:"entry.1917121406",want:"entry.326128816",env:"entry.926829010",ver:"entry.592079994"};
 var BASE="https://github.com/imaima-coop/WT_MapRadio/releases/download/"+TAG+"/";
 var NEWS=[
+  {d:"2026-12-30",k:"app",v:"v1.1.33",t:"公開のしかたを選べるようにし、スタート画面をタブで整理しました",items:["AI 管制の声が、COM で受信した声として鳴るようになりました(左右・音量・受信中の表示。だれかが話している間は待ちます)","日本語なまりの英語でも、AI 管制が答えるようにしました。聞き取れなかったときは、聞こえた文が無線の画面に出ます",
+   "Cloudflare の遅れで仲間がつながらないときに、localhost.run か srv.us で公開できるようになりました。srv.us は、URL が毎回同じです",
+   "Tailscale Funnel などの、自分の公開 URL も使えます",
+   "スタート画面を「準備・仲間と遊ぶ・画面を開く・管制・データと設定」の 5 つのタブに分けました",
+   "データベースの画面に「編集権限を与える」の欄を作りました",
+   "用語などのデータベースを、アプリを開かずにブラウザで編集できるページを作りました(このページの一番下)"]},
   {d:"2026-12-30",k:"app",v:"v1.1.32",t:"公開した直後につながらないときの案内を直しました",items:[
    "公開したアドレスが使えるまでの待ち時間を、ホストの画面に出すようにしました。Cloudflare 側の遅れで、数分〜20 分ほどかかることがあります。公開をやめずに待ってください",
    "参加コードでつなぐ人は、アドレスの準備ができしだい、自動でつながります。準備の途中でも、届くときは先につなぎます",
