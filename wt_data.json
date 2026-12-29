@@ -1,9 +1,9 @@
 {
  "app": "WT_MapRadio data",
  "schema": 1,
- "rev": 3,
- "ver": "2026-12-30",
- "note": "飛行場チャートに合わせた文(誘導路・スタンド・Rearm zone)を足しました",
+ "rev": 4,
+ "ver": "2026-12-30 04:34",
+ "note": "",
  "t": {
   "gloss": [
    {
@@ -3600,7 +3600,7 @@
    {
     "id": "s.zinb",
     "ja": "、{D} {VR} マイル",
-    "en": " from the {D}, {VR} miles"
+    "en": "from the {D}, {VR} miles"
    },
    {
     "id": "s.zpos",
@@ -3610,17 +3610,17 @@
    {
     "id": "s.zrw",
     "ja": "{R}、",
-    "en": " {R}"
+    "en": "{R}"
    },
    {
     "id": "s.zto",
     "ja": "{R}への",
-    "en": " to {R}"
+    "en": "to {R}"
    },
    {
     "id": "s.zof",
     "ja": "{R}の",
-    "en": " of {R}"
+    "en": "of {R}"
    },
    {
     "id": "r.taxi",
@@ -6141,7 +6141,13 @@
     "text": "XX=滑走路 YY=誘導路 ZZ=マイル C/S=呼び名\n1番機: (基地) Tower, [Falcon] Flight of [ 2 ], inbound from the [north] [ZZ] miles, for overhead Runway [XX].\n管制: [Falcon] Flight, (基地) Tower. Inbound copy, Expect Runway [XX] via overhead approach.\n1番機: Expect Runway [XX] via overhead approach, [Falcon] Flight.\n管制: [Falcon] Flight, cleared for the overhead approach Runway [XX]. Report initial.\n1番機: Cleared for the overhead approach Runway [XX], will report initial, [Falcon] Flight.\n1番機: [Falcon] 1-1, initial Runway [XX].\n1番機→編隊: Two, break [right], 5 seconds.\n2番機: Two.\n#ブレイクポイント(タッチダウンポイント直上)通過でブレイク (※2番機以降は指定のカウント経過後)\n1番機: [Falcon]1-1, breaking.\n2番機: [Falcon]1-2, breaking.\n#ベースターン開始\n1番機: [Falcon]1-1, turning base.\n2番機: [Falcon]1-2, turning base.\n#ファイナル開始(1番機)\n1番機: [Falcon]1-1, on final.\n#着陸許可(1番機)\n管制: [Falcon]1-1, Runway [XX], wind calm, cleared to land.\n1番機: Cleared to land. Runway [XX], [Falcon]1-1.\n管制: [Falcon]1-1, welcome back. Exit [right] on [YY], taxi to Apron 〇.\n1番機: Exit [right] on [YY], taxi to Apron 〇, [Falcon]1-1.\n#ファイナル開始(2番機)\n2番機: [Falcon]1-2, on final.\n#着陸許可(2番機)\n管制: [Falcon]1-2, Runway [XX], wind calm, cleared to land.\n2番機: Cleared to land. Runway [XX], [Falcon]1-2.\n#着陸後(2番機)\n管制: [Falcon]1-2, welcome back. Exit [right] on [YY], taxi to Apron 〇.\n2番機: Exit [right] on [YY], taxi to Apron 〇, [Falcon]1-2.\n1番機: [Falcon]1-1, clear of Runway [XX] at [YY].\n2番機: [Falcon]1-2, clear of Runway [XX] at [YY].\n#駐機(エプロン)の指示\n管制: [Falcon] Flight, taxi to Apron 〇 via [YY], [Y]\n1番機: Taxi to Apron 〇 via [YY], [Y], [Falcon] Flight\n#駐機完了(任意)\n1番機: [Falcon] Flight, shutdown complete at Apron 〇."
    }
   ],
-  "editors": [],
+  "editors": [
+   {
+    "id": "NWOC-BFMG-NH6U-3RLJ",
+    "name": "SIDEN-KAI",
+    "scope": "all"
+   }
+  ],
   "set": [
    {
     "id": "lineup",
