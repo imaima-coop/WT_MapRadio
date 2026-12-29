@@ -1,9 +1,9 @@
 {
  "app": "WT_MapRadio data",
  "schema": 1,
- "rev": 2,
- "ver": "2026-12-29",
- "note": "用語と言い回しを、iMAMi 無線交信要領&用語集に合わせました",
+ "rev": 3,
+ "ver": "2026-12-30",
+ "note": "飛行場チャートに合わせた文(誘導路・スタンド・Rearm zone)を足しました",
  "t": {
   "gloss": [
    {
@@ -3098,6 +3098,51 @@
     "en": "Request taxi."
    },
    {
+    "id": "c.taxic",
+    "ja": "{C}、{F}{R}まで、{V} 経由でタキシーしてください。滑走路の手前で待機。{Q}",
+    "en": "{C}, {F} taxi to {R} via {V}, hold short. {Q}"
+   },
+   {
+    "id": "c.taxix",
+    "ja": "{C}、{F}{R}まで、{V} 経由でタキシーしてください。{X}の手前で待機。{Q}",
+    "en": "{C}, {F} taxi to {R} via {V}, hold short of {X}. {Q}"
+   },
+   {
+    "id": "c.cross",
+    "ja": "{C}、{X}の横断を許可します。そのまま {V} 経由で、{G}まで。",
+    "en": "{C}, cross {X}, continue via {V} to {G}."
+   },
+   {
+    "id": "c.xwait",
+    "ja": "{C}、{X}の手前で待機。滑走路は使用中です。",
+    "en": "{C}, hold short of {X}, runway in use."
+   },
+   {
+    "id": "c.stand",
+    "ja": "{C}、{G}まで、{V} 経由でタキシーしてください。駐機したら知らせてください。",
+    "en": "{C}, taxi to {G} via {V}. Report parked."
+   },
+   {
+    "id": "c.standx",
+    "ja": "{C}、{G}まで、{V} 経由でタキシーしてください。{X}の手前で待機。",
+    "en": "{C}, taxi to {G} via {V}, hold short of {X}."
+   },
+   {
+    "id": "c.exit",
+    "ja": "{V} から滑走路を離脱してください。",
+    "en": "Vacate via {V}."
+   },
+   {
+    "id": "c.luwb",
+    "ja": "{C}、{R}を端まで逆走し、ラインナップ後待機してください。",
+    "en": "{C}, backtrack {R}, line up and wait."
+   },
+   {
+    "id": "c.ctob",
+    "ja": "{C}、{F}{R}の逆走と、そのあとの離陸を許可します。風は静穏。離陸後は上昇し、600 メートルを維持してください。",
+    "en": "{C}, {F} backtrack approved, {R}, cleared for takeoff. Wind calm. After departure, climb and maintain 2000 feet."
+   },
+   {
     "id": "c.taxi",
     "ja": "{C}、{F}{R}までタキシーしてください。滑走路の手前で待機。{Q}",
     "en": "{C}, {F} taxi to {R}, hold short. {Q}"
@@ -3676,6 +3721,61 @@
     "id": "r.roger",
     "ja": "了解。{C}。",
     "en": "Roger, {C}."
+   },
+   {
+    "id": "s.taxist",
+    "ja": "{S}、{C}、{F}{PL} に駐機中。{RT}タキシングを要請します。",
+    "en": "{S}, {C}, {F} {PL}. Request taxi {RT}."
+   },
+   {
+    "id": "s.vacatedx",
+    "ja": "{C}、滑走路{RN}を {PL} へ離脱済み。",
+    "en": "{C}, clear of runway {RN} {PL}."
+   },
+   {
+    "id": "s.taxiinx",
+    "ja": "{S}、{C}、{PL}。エプロンまでのタキシングを要請します。",
+    "en": "{S}, {C}, {PL}, request taxi to apron."
+   },
+   {
+    "id": "s.rearm",
+    "ja": "{S}、{C}。Rearm zone までのタキシングを要請します。",
+    "en": "{S}, {C}, request taxi to rearm zone."
+   },
+   {
+    "id": "s.rearmx",
+    "ja": "{S}、{C}、{PL}。Rearm zone までのタキシングを要請します。",
+    "en": "{S}, {C}, {PL}, request taxi to rearm zone."
+   },
+   {
+    "id": "r.taxic",
+    "ja": "{R}まで {V} 経由でタキシー、滑走路の手前で待機。{C}。",
+    "en": "Taxi to {R} via {V}, hold short, {C}."
+   },
+   {
+    "id": "r.taxix",
+    "ja": "{R}まで {V} 経由でタキシー、{X}の手前で待機。{C}。",
+    "en": "Taxi to {R} via {V}, hold short of {X}, {C}."
+   },
+   {
+    "id": "r.cross",
+    "ja": "{X}を横断、{V} 経由で{G}まで。{C}。",
+    "en": "Cross {X}, continue via {V} to {G}, {C}."
+   },
+   {
+    "id": "r.stand",
+    "ja": "{G}まで {V} 経由でタキシー。{C}。",
+    "en": "Taxi to {G} via {V}, {C}."
+   },
+   {
+    "id": "r.standx",
+    "ja": "{G}まで {V} 経由でタキシー、{X}の手前で待機。{C}。",
+    "en": "Taxi to {G} via {V}, hold short of {X}, {C}."
+   },
+   {
+    "id": "r.luwb",
+    "ja": "{R}を端まで逆走し、ラインナップ後待機、了解。{C}。",
+    "en": "Backtrack {R}, line up and wait, {C}."
    }
   ],
   "menu": [
@@ -3758,6 +3858,11 @@
     "id": "m.taxiin",
     "ja": "エプロンへのタキシングを要請",
     "en": "Request taxi to apron"
+   },
+   {
+    "id": "m.rearm",
+    "ja": "Rearm zone までの走行を求める",
+    "en": "Request taxi to rearm zone"
    },
    {
     "id": "m.parked",
@@ -5403,6 +5508,31 @@
   ],
   "parts": [
    {
+    "id": "p.rwh",
+    "ja": "滑走路 {NO} の手前",
+    "en": "runway {NO}, hold short"
+   },
+   {
+    "id": "p.stand",
+    "ja": "スタンド {ST}",
+    "en": "stand {ST}"
+   },
+   {
+    "id": "p.rearm",
+    "ja": "Rearm zone のスタンド {ST}",
+    "en": "rearm zone, stand {ST}"
+   },
+   {
+    "id": "p.atst",
+    "ja": "スタンド {ST}",
+    "en": "at stand {ST}"
+   },
+   {
+    "id": "p.attw",
+    "ja": "誘導路 {V}",
+    "en": "on {V}"
+   },
+   {
     "id": "p.rw",
     "ja": "滑走路 {NO}",
     "en": "runway {NO}"
@@ -5640,6 +5770,30 @@
   ],
   "hear": [
    {
+    "id": "stain veek|stain vick|stain vic|stein vick|stein vic|stein veek|stein vik|stain vik|steinvick|stainvik|stainveek|steinwick|stain wick|steen vic",
+    "to": "steinvik"
+   },
+   {
+    "id": "stain week|stein week|stay in vic|stain weak|staying vic|staying week",
+    "to": "steinvik"
+   },
+   {
+    "id": "rear arm zone|re arm zone|rear m zone|rearms zone|re-arm zone",
+    "to": "rearm zone"
+   },
+   {
+    "id": "onjuliet|onjuliett|onjut|on julia|andju li",
+    "to": "on juliett"
+   },
+   {
+    "id": "juliet|juliette",
+    "to": "juliett"
+   },
+   {
+    "id": "rear zone|rears zone|re zone|arm zone",
+    "to": "rearm zone"
+   },
+   {
     "id": "niner|nina|nyner",
     "to": "9"
    },
@@ -5858,6 +6012,11 @@
     "id": "goaround",
     "en": "going around",
     "ja": "着陸をやり直|ゴーアラウンド|着陸復行"
+   },
+   {
+    "id": "rearm",
+    "en": "taxi to rearm zone|request taxi to rearm zone|rearm zone",
+    "ja": "リアーム|再装填"
    },
    {
     "id": "taxiin",
