@@ -1,0 +1,5999 @@
+{
+ "app": "WT_MapRadio data",
+ "schema": 1,
+ "rev": 2,
+ "ver": "2026-12-29",
+ "note": "用語と言い回しを、iMAMi 無線交信要領&用語集に合わせました",
+ "t": {
+  "gloss": [
+   {
+    "id": "atis",
+    "term": "ATIS",
+    "yomi": "エーティス",
+    "mean": "飛行場情報放送。滑走路・風・天気などを流し続ける放送",
+    "use": "",
+    "ex": "",
+    "note": "",
+    "cat": "基本"
+   },
+   {
+    "id": "cs",
+    "term": "Callsign (C/S)",
+    "yomi": "コールサイン",
+    "mean": "無線で使う呼び名",
+    "use": "",
+    "ex": "Viper 1-2 (Viper 編隊の 1 番目の、2 番機)",
+    "note": "",
+    "cat": "基本"
+   },
+   {
+    "id": "affirmative_affirm",
+    "term": "Affirmative / Affirm",
+    "yomi": "アファーマティブ アファーム",
+    "mean": "はい(肯定)、その通り",
+    "use": "Yesの代替（混信時に明確）",
+    "ex": "Affirm, push two. (その通り、周波数2番に接続)",
+    "note": "Yesより明瞭。",
+    "cat": "基本"
+   },
+   {
+    "id": "confirm",
+    "term": "Confirm",
+    "yomi": "コンファーム",
+    "mean": "事実確認",
+    "use": "ダブルチェック・照合",
+    "ex": "Confirm target kill? (ターゲットをキルしたか?)",
+    "note": "“Affirm/Negative”と混同しない。 承認依頼や結果保証の語ではない。",
+    "cat": "基本"
+   },
+   {
+    "id": "negative",
+    "term": "Negative",
+    "yomi": "ネガティブ",
+    "mean": "いいえ(否定)",
+    "use": "拒否・否定",
+    "ex": "Negative, remain on one. (いいえ、残り1つです)",
+    "note": "Noより明瞭。",
+    "cat": "基本"
+   },
+   {
+    "id": "roger",
+    "term": "Roger",
+    "yomi": "ラジャー",
+    "mean": "了解（受信した）",
+    "use": "受信のみ（実施は含まない）",
+    "ex": "Roger, traffic in sight. (了解,民航機を視認した)",
+    "note": "実施の意思は含まない。",
+    "cat": "基本"
+   },
+   {
+    "id": "wilco",
+    "term": "Wilco",
+    "yomi": "ウィルコ",
+    "mean": "了解、実施する",
+    "use": "指示に従う意思を示す",
+    "ex": "Wilco, rejoin left echelon. (了解,左側にエシュロン隊形で合流実施する)",
+    "note": "“Roger Wilco”は冗長。どちらか一つ。",
+    "cat": "基本"
+   },
+   {
+    "id": "request",
+    "term": "Request",
+    "yomi": "リクエスト",
+    "mean": "〜させてください （許可の要請）",
+    "use": "許可が必要な操作 短縮・移管の要請",
+    "ex": "Request RTB. (帰投許可を求める)",
+    "note": "前置きは不要。簡潔に動詞から。",
+    "cat": "基本"
+   },
+   {
+    "id": "unable",
+    "term": "Unable",
+    "yomi": "アネーブル",
+    "mean": "実施不能（短く理由）",
+    "use": "危険・性能・空域・規程で 不可の時",
+    "ex": "Unable. no ammo. (実施不能、残弾なし)",
+    "note": "事実のみ。代替案があれば続けて提示。",
+    "cat": "基本"
+   },
+   {
+    "id": "intention",
+    "term": "Intention",
+    "yomi": "インテンション",
+    "mean": "自分の意図の宣言",
+    "use": "判断共有・齟齬防止",
+    "ex": "Intention climb Angels250. (高度25000ftへの上昇を予定)",
+    "note": "許可が必要な場合は“Request”に切り替える。",
+    "cat": "基本"
+   },
+   {
+    "id": "stand_by_wait",
+    "term": "Stand by / Wait",
+    "yomi": "スタンバイ ウェイト",
+    "mean": "そのまま待機",
+    "use": "短い保留",
+    "ex": "Stand by. (待て/待機する)",
+    "note": "長い保留は理由共有（例: Stand by, setting altitude）",
+    "cat": "基本"
+   },
+   {
+    "id": "correction_correct",
+    "term": "Correction / Correct",
+    "yomi": "コレクション コレクト",
+    "mean": "訂正",
+    "use": "ただ今の発言を訂正",
+    "ex": "Correction, heading two six zero, not two seven zero. (訂正する、方位は270でなく260)",
+    "note": "“Correction”を頭に置いて誤伝搬を止める",
+    "cat": "基本"
+   },
+   {
+    "id": "disregard",
+    "term": "Disregard",
+    "yomi": "ディスリガード",
+    "mean": "取消",
+    "use": "ただ今の発言をすべて取消",
+    "ex": "Disregard. (発言を取り消す)",
+    "note": "Correctionと違い、発言した内容をすべて取り消す",
+    "cat": "基本"
+   },
+   {
+    "id": "say_again",
+    "term": "Say again.",
+    "yomi": "セイアゲイン",
+    "mean": "聞き返し（全体）",
+    "use": "全て復唱要求",
+    "ex": "Say again. (再送せよ)",
+    "note": "被せないタイミングで",
+    "cat": "基本"
+   },
+   {
+    "id": "say_again_last",
+    "term": "Say again last.",
+    "yomi": "セイアゲインラスト",
+    "mean": "聞き返し（直前のみ）",
+    "use": "直前部分のみ",
+    "ex": "Say again last. (直前部分のみ再送せよ)",
+    "note": "必要部分だけの再送を依頼",
+    "cat": "基本"
+   },
+   {
+    "id": "say_again_2",
+    "term": "Say again [word/phrase].",
+    "yomi": "セイアゲイン",
+    "mean": "一部復唱要求",
+    "use": "一部のみ再送",
+    "ex": "Say again altitude. (高度を再送せよ)",
+    "note": "不足情報を特定して依頼",
+    "cat": "基本"
+   },
+   {
+    "id": "unreadable_broken",
+    "term": "Unreadable / Broken",
+    "yomi": "アンリーダブル ブロークン",
+    "mean": "聞き取れない旨",
+    "use": "読めない/途切れ/雑音",
+    "ex": "Unreadable, say again. (聞き取れない、再送せよ)",
+    "note": "原因を短く付加してもOK",
+    "cat": "基本"
+   },
+   {
+    "id": "radio_check",
+    "term": "Radio check",
+    "yomi": "レディオ チェック",
+    "mean": "送受信状態確認",
+    "use": "新周波数入感時・点呼",
+    "ex": "Radio check.(#1) — Loud and clear/Read you five by five.(#2) (無線チェック(1番機)－感度良好(2番機))",
+    "note": "挨拶不要。強度×明瞭度で返す。",
+    "cat": "基本"
+   },
+   {
+    "id": "push_go_preset",
+    "term": "Push [n] / Go preset [n]",
+    "yomi": "プッシュ ゴー プリセット",
+    "mean": "周波数切替（編隊）",
+    "use": "プリセット周波数へ移行",
+    "ex": "Push 2.(#1) — Two.(#2) (プリセット2番へ移行(1番機)－了解(2番機))",
+    "note": "切替後は“Check.”で点呼。",
+    "cat": "基本"
+   },
+   {
+    "id": "go_ahead",
+    "term": "Go ahead",
+    "yomi": "ゴー アヘッド",
+    "mean": "どうぞ続けてください",
+    "use": "受け手が相手に発話を促すとき",
+    "ex": "“GALM One, GALM Two.”(#2) → “Go ahead.”(#1) (ガルム2番機より1番機へ(2番機)－どうぞ(1番機))",
+    "note": "許可ではない。 “Stand by”の反対（Stand by＝待機、Go ahead＝話して良い）",
+    "cat": "基本"
+   },
+   {
+    "id": "on_my_mark_mark",
+    "term": "On my mark… Mark.",
+    "yomi": "オン マイ マーク マーク",
+    "mean": "タイミング合わせ",
+    "use": "同時動作の合図",
+    "ex": "On my mark… three, two, one, mark. (用意…３、２、１…今)",
+    "note": "カウントは等間隔。被せ厳禁。",
+    "cat": "基本"
+   },
+   {
+    "id": "away",
+    "term": "[number, weapon type] AWAY",
+    "yomi": "アウェイ （◯◯アウェイ）",
+    "mean": "指定数・種別の兵器を 投下／発射した報告。",
+    "use": "兵器投下・発射後に状況共有",
+    "ex": "Two GBU-12 AWAY. (GBU12を２発投下)",
+    "note": "兵器種別・個数を必ず明示。",
+    "cat": "戦闘・共通"
+   },
+   {
+    "id": "down",
+    "term": "[system] DOWN",
+    "yomi": "ダウン",
+    "mean": "指定エミッタが特定方位で 送信停止している状態。",
+    "use": "脅威レーダーが沈黙したことを 共有するとき",
+    "ex": "SA-3 radar DOWN north of city. （都市の北側のSA-3レーダー、沈黙）",
+    "note": "破壊とは限らない。",
+    "cat": "戦闘・共通"
+   },
+   {
+    "id": "abort",
+    "term": "ABORT",
+    "yomi": "アボート",
+    "mean": "武器の発射・事案・任務の前に行動を 中止せよ、 もしくは進行中の攻撃を終了させよ。",
+    "use": "武器発射前、 または進行中の攻撃を 直ちに終了させる必要があるとき。",
+    "ex": "ABORT, ABORT. (中止、中止)",
+    "note": "KIO（Knock It Off）は訓練中止専用、 TERMINATEは訓練終了用語。 ABORTは戦闘でも訓練でも使用可能。",
+    "cat": "戦闘・共通"
+   },
+   {
+    "id": "action",
+    "term": "ACTION",
+    "yomi": "アクション",
+    "mean": "計画済みの攻撃／機動シーケンス 開始",
+    "use": "計画どおり攻撃手順 を始めるとき",
+    "ex": "ACTION east group. (東グループ、攻撃シーケンス開始)",
+    "note": "即興開始ではない点に注意。",
+    "cat": "戦闘・共通"
+   },
+   {
+    "id": "anchor",
+    "term": "ANCHOR",
+    "yomi": "アンカー",
+    "mean": "1. 特定の地点を中心に円軌道を描く。 2. 空中給油機が飛行する給油航路。",
+    "use": "特定地点でCAP旋回を開始・維持するとき、 または空中給油機の給油航路を示すとき。",
+    "ex": "Anchor here, angels one-five. (現地点でアンカー、高度15000ft)",
+    "note": "座標/高度とセットで。",
+    "cat": "戦闘・共通"
+   },
+   {
+    "id": "angels",
+    "term": "ANGELS",
+    "yomi": "エンジェルス",
+    "mean": "高度（MSL）を 千フィート単位で示す",
+    "use": "高度を手短に共有するとき",
+    "ex": "ANGELS one-five. (高度15000ft)",
+    "note": "CHERUBS（AGL）とは別。",
+    "cat": "戦闘・共通"
+   },
+   {
+    "id": "arizona",
+    "term": "ARIZONA",
+    "yomi": "アリゾナ",
+    "mean": "ARM（対レーダーミサイル） 残弾なし",
+    "use": "SEAD任務でARM残量を 即報告するとき",
+    "ex": "Viper two is ARIZONA. (Viper2番機、ARM残弾なし)",
+    "note": "ARM限定の残量コール。",
+    "cat": "戦闘・対地"
+   },
+   {
+    "id": "as_fragged",
+    "term": "AS FRAGGED",
+    "yomi": "アズ・フラグド",
+    "mean": "計画通りの実施状態",
+    "use": "タイムラインや計画通り であることを共有するとき",
+    "ex": "Mission AS FRAGGED. (ミッションは計画通り進行中)",
+    "note": "変更がある場合は使用しない。",
+    "cat": "戦闘・共通"
+   },
+   {
+    "id": "avalanche",
+    "term": "AVALANCHE",
+    "yomi": "アバランチ",
+    "mean": "友軍が 増援／航空支援を要する状況",
+    "use": "特定地点で友軍が増援を必要としていることを 通知するとき。",
+    "ex": "AVALANCHE at bulls 320/15. (ブルズ320/15で友軍が増援を要する状況)",
+    "note": "位置情報と合わせて報告。",
+    "cat": "戦闘・対地"
+   },
+   {
+    "id": "azimuth",
+    "term": "AZIMUTH",
+    "yomi": "アジマス",
+    "mean": "1. 横方向に分離された2つのGROUPSを 示すピクチャーラベル。 2. 脅威の方向。",
+    "use": "1. 敵GROUPSが左右に分離している配置を伝えるとき。 2. 脅威の方向を簡潔に示したいとき。",
+    "ex": "AZIMUTH split north/south. (敵編隊は北と南に分離した)",
+    "note": "RANGE（前後）と区別。",
+    "cat": "戦闘・対空"
+   },
+   {
+    "id": "banzai",
+    "term": "BANZAI",
+    "yomi": "バンザイ",
+    "mean": "リスクを受容した 突入／交戦突進意図",
+    "use": "目視交戦領域へ移行する意図をもって 突入する／させるとき。",
+    "ex": "Two BANZAI. (2番機、突入)",
+    "note": "高リスク判断のため燃料・味方状況要確認。",
+    "cat": "戦闘・対空"
+   },
+   {
+    "id": "beam",
+    "term": "BEAM (left/right)",
+    "yomi": "ビーム （レフト／ライト）",
+    "mean": "CONTACTのアスペクトが、 尾部からの角度で60〜109度、 または 機首からの角度で71〜120度の範囲で 安定している状態。",
+    "use": "交差時の ジオメトリ共有／ノッチ準備",
+    "ex": "Bandit beam left, bulls 300/15. (敵機は左ビーム。ブルズ300/15)",
+    "note": "Notching（意図的回避）と混同しない。",
+    "cat": "戦闘・対空"
+   },
+   {
+    "id": "bent",
+    "term": "BENT",
+    "yomi": "ベント",
+    "mean": "センサー/装備不具合",
+    "use": "レーダー/データリンク故障通報",
+    "ex": "Radar bent, request support. (レーダー不調。支援要請)",
+    "note": "代替（Support/Picture）を即要請。",
+    "cat": "戦闘・共通"
+   },
+   {
+    "id": "beretta",
+    "term": "BERETTA",
+    "yomi": "ベレッタ",
+    "mean": "対地兵装（爆弾等）残弾なし",
+    "use": "対地攻撃後に残弾状態を 共有するとき",
+    "ex": "Hammer one is BERETTA. (Hammer1番機、対地兵装残弾なし)",
+    "note": "A/A武装とは別。 機関砲は含まない（搭載されている場合も）",
+    "cat": "戦闘・対地"
+   },
+   {
+    "id": "big_stick",
+    "term": "BIG STICK",
+    "yomi": "ビッグスティック",
+    "mean": "長射程味方SAMシステム",
+    "use": "味方の長射程SAMの運用状態 （発射・否認・確認等）を共有したいとき。",
+    "ex": "BIG STICK AWAY, target north group. (味方長射程SAM発射、北グループへ)",
+    "note": "具体名称を出さず能力を共有。",
+    "cat": "戦闘・対空"
+   },
+   {
+    "id": "bingo",
+    "term": "BINGO",
+    "yomi": "ビンゴ",
+    "mean": "帰投に必要な最低燃料状態。 到達時は即帰投が必要",
+    "use": "帰投燃料に達した瞬間に 即報告するとき",
+    "ex": "Bingo fuel.Request RTB (帰投燃料到達, RTBを要求)",
+    "note": "値はブリーフィングで合意し到達時即報告。 JOKERより緊急度が高い。",
+    "cat": "戦闘・共通"
+   },
+   {
+    "id": "bird",
+    "term": "BIRD(S)",
+    "yomi": "バーズ",
+    "mean": "味方SAMを指す一般呼称",
+    "use": "味方SAMの発射・否認・確認等の運用状態を、 AWAY/NEGATE/AFFIRM等の修飾語を付して共有するとき。",
+    "ex": "BIRDS AWAY. (味方SAM、ミサイル発射)",
+    "note": "敵対艦ミサイル（VAMPIRE）とは別。",
+    "cat": "戦闘・対空"
+   },
+   {
+    "id": "birddog",
+    "term": "BIRDDOG",
+    "yomi": "バードドッグ",
+    "mean": "計画通りのセンサー設定へ 統一",
+    "use": "攻撃前にセンサー設定を 揃えたいとき",
+    "ex": "Flight, BIRDDOG for push. (編隊へ、指定通りの設定へ移行)",
+    "note": "内容はブリーフィング前提。",
+    "cat": "戦闘・共通"
+   },
+   {
+    "id": "blind",
+    "term": "BLIND",
+    "yomi": "ブラインド",
+    "mean": "FRIENDLYの 航空機、艦艇、または地上位置を 目視できない状態。VISUALの反対。",
+    "use": "編隊内のFRIENDLY機・艦艇・地上位置を 目視できないとき、 自位置/高度を併せて報告するとき。",
+    "ex": "Blind, angels one-two. (目視できない、現在、高度12000ft)",
+    "note": "続けて分離/位置指示を要請・実施。",
+    "cat": "戦闘・共通"
+   },
+   {
+    "id": "bogey_dope",
+    "term": "BOGEY DOPE",
+    "yomi": "ボギードープ",
+    "mean": "ターゲットの情報をBRAAで要求",
+    "use": "ターゲットの位置・高度などを BRAA形式で照会するとき",
+    "ex": "Request BOGEY DOPE. (ターゲットのBRAAを要求)",
+    "note": "BRAA:BEARING(方位)、RANGE(距離)、 ANGELS(高度)、ASPECT ANGLE(敵との角度)",
+    "cat": "戦闘・対空"
+   },
+   {
+    "id": "bogey_bandit_hostile",
+    "term": "BOGEY/BANDIT/HOSTILE",
+    "yomi": "ボギー／バンディット ホスタイル",
+    "mean": "未識別／敵識別／射撃許可目標",
+    "use": "識別状態の厳密共有",
+    "ex": "Bogey single, angels one-four. (未識別機1機、高度14000ft)",
+    "note": "用語混同は厳禁。HostileはROE上の射撃許可が必須",
+    "cat": "戦闘・対空"
+   },
+   {
+    "id": "braa",
+    "term": "BRAA",
+    "yomi": "ブラー",
+    "mean": "（方位/距離/高度/ｱｽﾍﾟｸﾄｱﾝｸﾞﾙ） の順で目標情報通報",
+    "use": "ターゲット情報提供・迎撃誘導",
+    "ex": "BRAA 330/22, angels one-six, hot. (BRAA 330/22・高度16000ft・ホット(目標が自機方向へ向いている))",
+    "note": "順序固定（方位/距離/高度/アスペクトアングル）",
+    "cat": "戦闘・共通"
+   },
+   {
+    "id": "bracket",
+    "term": "BRACKET (left/right)",
+    "yomi": "ブラケット （レフト／ライト）",
+    "mean": "目標に対して、 左右方向または上下方向で 互いに反対側の位置に移動せよ。",
+    "use": "目標に対し2機以上で左右または上下から 包囲するように展開させたいとき。",
+    "ex": "Bracket left/right on group hot. (ホットの編隊に対し左右からブラケット)",
+    "note": "味方同士の射線交差防止。 役割（Engage/Support）を明確に。",
+    "cat": "戦闘・対空"
+   },
+   {
+    "id": "break",
+    "term": "BREAK(left/right)",
+    "yomi": "ブレイク（左／右）",
+    "mean": "指示された方向へ即時に最大性能旋回を 実施せよ。特に指示がない場合は 180度旋回。",
+    "use": "ミサイル・衝突・射線の至近脅威が 発生した瞬間に味方へ指示/自機宣言",
+    "ex": "Break right! / Break left, flares! (右へ急旋回回避！／左へ急旋回回避、フレア散布！)",
+    "note": "最優先の安全語。 短く大声で、方向（L/R）を必ず付ける。 必要ならChaff/Flaresを併記。",
+    "cat": "戦闘・対空"
+   },
+   {
+    "id": "bruiser",
+    "term": "BRUISER",
+    "yomi": "ブルーザー",
+    "mean": "FRIENDLYによる空中発射型・短射距離 （例:100海里未満）・超音速対艦兵器の 使用通告。",
+    "use": "航空機から短射距離・超音速対艦ミサイルを 発射した直後に報告するとき。",
+    "ex": "Two BRUISER. (2番機、ASM発射)",
+    "note": "艦艇発射ASM（BULLDOG）とは別用語。",
+    "cat": "戦闘・共通"
+   },
+   {
+    "id": "buddy_lock",
+    "term": "BUDDY LOCK [position, heading, altitude]",
+    "yomi": "バディロック",
+    "mean": "味方機にレーダーロック中である ことの通報",
+    "use": "フレンドリー誤射防止",
+    "ex": "BUDDY LOCK, angels one-five. (友軍機をロック、高度15000ft)",
+    "note": "意図の有無にかかわらず友軍機をロックしている状態を通報する。 味方側はBUDDY SPIKEで応答し相互確認する。",
+    "cat": "戦闘・対空"
+   },
+   {
+    "id": "buddy_spike",
+    "term": "BUDDY SPIKE [position or heading or altitude]",
+    "yomi": "バディ スパイク",
+    "mean": "友軍システムによるレーダーロックを 受けている状態の通報",
+    "use": "フレンドリー誤射防止",
+    "ex": "Buddy spike, bulls 270/15, angels one-five. (友軍機からロック, 現在位置ブルズアイから270方向15マイル、高度15000ft)",
+    "note": "照射側のBUDDY LOCKとセットで誤射防止を行う。",
+    "cat": "戦闘・対空"
+   },
+   {
+    "id": "bugout",
+    "term": "BUGOUT [direction]",
+    "yomi": "バグアウト",
+    "mean": "交戦を中止し、 戦域外へ急速に離脱する行動・指示。 燃料不足や不利状況で使用。",
+    "use": "これ以上の交戦継続が 危険／不可能なとき。",
+    "ex": "BUGOUT east, low altitude. (方位東、低高度で戦域離脱する)",
+    "note": "単なるターンではなく「戦域離脱」の意味。 再交戦、復帰も意図しない。",
+    "cat": "戦闘・対空"
+   },
+   {
+    "id": "bullseye",
+    "term": "BULLSEYE (Bulls)",
+    "yomi": "ブルズアイ（ブルズ）",
+    "mean": "通報基準点 （方位/距離）",
+    "use": "共通参照での位置通報",
+    "ex": "Bulls 120/30. (ブルズ120/30(基準点から方位120・距離30))",
+    "note": "BRAA形式（自機基準）と混同しない。 BULLSEYEは共通基準点。",
+    "cat": "戦闘・共通"
+   },
+   {
+    "id": "buster",
+    "term": "BUSTER",
+    "yomi": "バスター",
+    "mean": "最大巡航速度で飛行せよ。",
+    "use": "長めの追いつき 迎撃で距離を詰める",
+    "ex": "Buster to intercept. (迎撃用にバスターに加速)",
+    "note": "燃料消費に注意。機体・高度により実効速度は異なる。",
+    "cat": "戦闘・共通"
+   },
+   {
+    "id": "captured",
+    "term": "CAPTURED",
+    "yomi": "キャプチャード",
+    "mean": "センサー(レーダー/スナイパーXR等) が指定ポイント・目標を捕捉した",
+    "use": "指定目標がセンサーに 捕捉できたとき",
+    "ex": "Target one CAPTURED. (ターゲットをセンサーで捕捉)",
+    "note": "どのセンサーかを補足すると状況把握がしやすい。",
+    "cat": "戦闘・対地"
+   },
+   {
+    "id": "cease",
+    "term": "CEASE",
+    "yomi": "シーズ",
+    "mean": "動作・動作継続を停止する指示",
+    "use": "機動や手順など、 何らかの動作をやめさせたいとき",
+    "ex": "CEASE maneuver, hold heading. (機動を停止し、針路を維持せよ)",
+    "note": "射撃停止はCEASE FIREを用いる。",
+    "cat": "戦闘・共通"
+   },
+   {
+    "id": "cease_engagement",
+    "term": "CEASE ENGAGEMENT",
+    "yomi": "シーズエンゲージメント",
+    "mean": "脅威への交戦行動（誘導・照準等） を停止せよという指示。",
+    "use": "これ以上敵への交戦を続ける必要 がなくなったとき。",
+    "ex": "CEASE ENGAGEMENT, rejoin south. (交戦終了、南へ再合流せよ)",
+    "note": "射撃停止（CEASE FIRE）と役割が異なり、 交戦行動全体の終了。",
+    "cat": "戦闘・共通"
+   },
+   {
+    "id": "cease_fire",
+    "term": "CEASE FIRE",
+    "yomi": "シーズファイア",
+    "mean": "現在実施中の射撃(ガン・ミサイル等) を直ちに停止せよ、の指示。",
+    "use": "射撃継続が 不要／危険になったとき。",
+    "ex": "CEASE FIRE, maintain visual. (射撃中止、目視状態を継続せよ)",
+    "note": "発射済みミサイルの破壊が必要な場合はHOLD FIRE",
+    "cat": "戦闘・共通"
+   },
+   {
+    "id": "chaff",
+    "term": "CHAFF",
+    "yomi": "チャフ",
+    "mean": "電波妨害用デコイの展開宣言",
+    "use": "RF脅威（SAM/レーダーミサイル） への回避中",
+    "ex": "Chaff, chaff! (チャフ散布！)",
+    "note": "SOPで回数/タイミング統一。 味方の射線・位置に注意。",
+    "cat": "戦闘・共通"
+   },
+   {
+    "id": "check_capture",
+    "term": "CHECK CAPTURE",
+    "yomi": "チェックキャプチャー",
+    "mean": "センサーが目標を もはや追尾していない/捕捉を失っているよう に見えることを報告",
+    "use": "攻撃中にセンサー追尾が外れた 可能性を伝えたいとき。",
+    "ex": "CHECK CAPTURE, target one no longer on pod. (追尾喪失、ターゲットの一つがポッドに映っていない)",
+    "note": "「捕捉しているか確認依頼」ではなく、 追尾喪失の情報共有。",
+    "cat": "戦闘・対空"
+   },
+   {
+    "id": "cherubs",
+    "term": "CHERUBS",
+    "yomi": "チェラブス",
+    "mean": "味方航空機の高度を 「地表からの百フィート単位（AGL）」 で伝える高度コール。",
+    "use": "低高度飛行時にAGL基準で 高度を共有したいとき",
+    "ex": "Flight at CHERUBS 6. (600ftで飛行中)",
+    "note": "ANGELS（MSL）との差異に注意。",
+    "cat": "戦闘・共通"
+   },
+   {
+    "id": "chick",
+    "term": "CHICK(S)",
+    "yomi": "チックス",
+    "mean": "安全な飛行または任務中の友好的 航空機を指す呼称。",
+    "use": "友好的航空機をまとめて呼ぶとき。",
+    "ex": "Three CHICKS inbound from south. (味方機3機が南から進入中)",
+    "note": "敵機には使用しない味方側呼称。",
+    "cat": "戦闘・共通"
+   },
+   {
+    "id": "clam",
+    "term": "CLAM",
+    "yomi": "クラム",
+    "mean": "1. 指定された装備の電波発射を停止せよ。 2. 現在の任務に対するジャミングが 停止したことを示す通報。",
+    "use": "1. 指定装備の電波発射を止めたいとき。 2. ジャミングが停止したことを報告するとき。",
+    "ex": "CLAM now, cease all emissions. (全電波停止)",
+    "note": "緊急時にのみ発信を許可する周波数 を別途決めておくとよい。",
+    "cat": "戦闘・共通"
+   },
+   {
+    "id": "clean",
+    "term": "CLEAN",
+    "yomi": "クリーン",
+    "mean": "1. 関心対象のGROUPに関する センサー情報が存在しない。 2. 目視による戦闘損傷は確認されていない。 3. 航空機は外部搭載物を搭載していない。",
+    "use": "1.関心対象GROUPに対するセンサー情報がない 2.戦闘損傷がない 3.外部搭載物がない状態 これらを文脈に応じて伝えたいとき。",
+    "ex": "CLEAN, no contacts in area. (クリーン、当該エリアにコンタクトなし)",
+    "note": "何についてCLEANなのか （脅威／兵装等）を文脈で明確にする",
+    "cat": "戦闘・共通"
+   },
+   {
+    "id": "cleared",
+    "term": "CLEARED",
+    "yomi": "クリアード",
+    "mean": "指定行動（離脱・進入・交戦等）の 許可を与えるクリアランス用コール",
+    "use": "指定された行動（離脱・進入・交戦等）を 要求してきた航空機に対し、許可を与えるとき。",
+    "ex": "CLEARED, continue as briefed. (ブリーフィング通りの行動を許可)",
+    "note": "射撃専用のCLEARED HOT／TO ENGAGEとは区別する。",
+    "cat": "戦闘・共通"
+   },
+   {
+    "id": "cleared_hot",
+    "term": "CLEARED HOT",
+    "yomi": "クリアードホット",
+    "mean": "火器使用の許可を与えるコール。 特に空対地射撃開始の 権限付与として使用。",
+    "use": "JTAC等が空対地攻撃機に 射撃許可を出すとき。",
+    "ex": "Hammer one, CLEARED HOT. (Hammer1番機、射撃許可)",
+    "note": "目標・味方位置・安全条件が整っていることが前提。",
+    "cat": "戦闘・対地"
+   },
+   {
+    "id": "cleared_to_engage",
+    "term": "CLEARED TO ENGAGE",
+    "yomi": "クリアード・トゥ・エンゲージ",
+    "mean": "JTAC/FAC(A)などが、 指定された目標／グループへの攻撃を 制約内で許可するコール",
+    "use": "地上誘導者が特定目標への 攻撃全般を許可するとき",
+    "ex": "You are CLEARED TO ENGAGE armor north of the road. (道路北側の装甲車と交戦を許可)",
+    "note": "ROEや制約条件を事前に共有しておくことが前提。",
+    "cat": "戦闘・対地"
+   },
+   {
+    "id": "cliff",
+    "term": "CLIFF",
+    "yomi": "クリフ",
+    "mean": "ジャミング信号を受信している 状態を示す",
+    "use": "RWR等でジャムを検知したことを 味方に伝えるとき。",
+    "ex": "CLIFF on our scope. (ジャミング信号をレーダースコープに受信)",
+    "note": "何のジャムか分かるよう方位や 種類を併せて報告するとよい。",
+    "cat": "戦闘・共通"
+   },
+   {
+    "id": "climbing",
+    "term": "Climbing(Climb)",
+    "yomi": "クライミング(クライム)",
+    "mean": "上昇中、または 上昇へ移行していることの注記",
+    "use": "高度変化を簡潔に共有 進入前のエネルギ管理共有",
+    "ex": "Contact north group, climbing, angels one-eight. （北側グループを捕捉。上昇中・高度18000ft）",
+    "note": "angels 等で具体の高度や変化方向を併記すると誤解が減る。 必要に応じて上昇率や意図（“for commit”）も追記。",
+    "cat": "戦闘・共通"
+   },
+   {
+    "id": "closing",
+    "term": "CLOSING",
+    "yomi": "クロージング",
+    "mean": "自機と目標（グループ）の距離が 縮まりつつある状態",
+    "use": "自機・編隊と特定GROUPとの距離が 縮まっていることを共有したいとき。",
+    "ex": "Target group is CLOSING fast. (ターゲットグループ、高速で接近中)",
+    "note": "HOT/COLDと組み合わせると状況がより明確になる。",
+    "cat": "戦闘・共通"
+   },
+   {
+    "id": "cold",
+    "term": "COLD",
+    "yomi": "コールド",
+    "mean": "相手がこちらから離れる （離脱傾向）",
+    "use": "目標のアスペクトが離脱傾向にあることを 共有したいとき",
+    "ex": "Group cold, westbound, angels one-five. (編隊はコールド。西進・高度15000ft)",
+    "note": "参照は自機/編隊に対する向き （Bullseye基準と混同しない）",
+    "cat": "戦闘・共通"
+   },
+   {
+    "id": "come_off",
+    "term": "COME OFF [direction]",
+    "yomi": "カムオフ",
+    "mean": "攻撃や追尾をやめ、指定方向へ機動して 離脱・再集合を図るコール。",
+    "use": "アタック終了後、安全な離脱方向 を指定したいとき",
+    "ex": "COME OFF left, rejoin south. (左へ離脱し、南で再集合する)",
+    "note": "攻撃続行コール（FOX等）との タイミングが混ざらないようにする。",
+    "cat": "戦闘・対空"
+   },
+   {
+    "id": "comeback",
+    "term": "COMEBACK [direction]",
+    "yomi": "カムバック",
+    "mean": "指定された方向に針路を 反転させるよう指示するコール。",
+    "use": "進路を指定方向に反転させたいとき。",
+    "ex": "Two, COMEBACK right, rejoin lead. (2番機、右方向へ反転。1番機に合流する)",
+    "note": "COMMIT（交戦進出）とは別で、 進路を「戻す」だけの指示。",
+    "cat": "戦闘・共通"
+   },
+   {
+    "id": "commit",
+    "term": "COMMIT",
+    "yomi": "コミット",
+    "mean": "指定グループの迎撃/交戦にコミットし、 計画どおりの迎撃ジオメトリを取る",
+    "use": "敵編隊に対し交戦意図をもって 迎撃に出る決心を共有するとき。",
+    "ex": "Commit north group. (北側グループへの迎撃にコミット)",
+    "note": "一度COMMITすると撤回しにくい重い判断。 ENGAGEとは段階が異なる。",
+    "cat": "戦闘・共通"
+   },
+   {
+    "id": "cons_conning",
+    "term": "CONS/CONNING",
+    "yomi": "コンズ／カニング",
+    "mean": "飛行機雲(コントレイル)を 引いている航空機を示す",
+    "use": "コントレイルを報告したいとき。",
+    "ex": "CONS in the west, high. (西側、高高度に飛行機雲)",
+    "note": "正体不明でも存在・高度帯の情報共有に有効。",
+    "cat": "戦闘・対空"
+   },
+   {
+    "id": "contact",
+    "term": "CONTACT(S)",
+    "yomi": "コンタクト",
+    "mean": "センサー/目視の反応や、 グループ内の個別レーダートラックを示す",
+    "use": "レーダー・ポッド・目視などで 目標を捉えたことを報告するとき",
+    "ex": "CONTACT bull 300/25, angels one-zero. (ブルズアイから300/25、高度10000ftに捕捉した)",
+    "note": "BOGEY/BANDITなど識別レベルは別コールで明示する。",
+    "cat": "戦闘・対空"
+   },
+   {
+    "id": "container",
+    "term": "CONTAINER",
+    "yomi": "コンテイナー",
+    "mean": "4つのコンタクトが正方形またはオフセット正方形に 並んだインナーグループ隊形を示す",
+    "use": "敵編隊がボックス状の4機隊形を とっている状況を説明するとき。",
+    "ex": "CONTAINER, bulls 320/30. (コンテイナー隊形、ブルズアイから方位320・距離30)",
+    "note": "BOXは複数GROUPSの正方形配置を 指すピクチャーラベル。 CONTAINERは1つのGROUP内の4機配置を指す。階層が異なる。",
+    "cat": "戦闘・共通"
+   },
+   {
+    "id": "continue",
+    "term": "CONTINUE",
+    "yomi": "コンティニュー",
+    "mean": "現在行っている機動をそのまま継続せよ、 という指示コール。",
+    "use": "状況に変化がなく攻撃／機動を 続行させたいとき。",
+    "ex": "CONTINUE, no change. (機動継続、変更なし)",
+    "note": "射撃許可ではない点に注意。CLEARED HOT等とは区別。",
+    "cat": "戦闘・対空"
+   },
+   {
+    "id": "continue_dry",
+    "term": "CONTINUE DRY",
+    "yomi": "コンティニュードライ",
+    "mean": "進入やパスを継続するが、 実弾投下は許可されていない状態を 示すA/Sコール。",
+    "use": "兵器を使用せずに進入を継続させたいとき （タイプ1〜3いずれのCAS統制でも使用可）。",
+    "ex": "CONTINUE DRY, same run-in. (コンティニュードライ、同一進入経路で継続)",
+    "note": "模擬投下は可など条件はブリーフで統一しておく。",
+    "cat": "戦闘・対地"
+   },
+   {
+    "id": "cover",
+    "term": "COVER",
+    "yomi": "カバー",
+    "mean": "1. 指定トラック／脅威に対し、地対空兵器の 割り当てまたは空対空態勢を確立せよ。 2. 兵器効果が得られなかった場合に備え、 再攻撃／再交戦の準備をせよ。",
+    "use": "1. 指定トラック／脅威への防空担当を指定したいとき。 2. 兵器効果が出なかった場合に備え、 再攻撃の準備をさせたいとき。",
+    "ex": "Falcon flight, COVER CHICKS on egress. (ファルコン編隊、離脱中の友軍機を防護せよ)",
+    "note": "近接護衛の意味合いもあるが、 基本は防空担当割り当てのコール。",
+    "cat": "戦闘・対空"
+   },
+   {
+    "id": "crank",
+    "term": "CRANK [direction]",
+    "yomi": "クランク(レフト／ライト)",
+    "mean": "指定方向へ側方機動しつつ、 ジンバル限界付近でレーダー照射を維持して 照準を保つA/A機動。 Fox3後の生残性向上にも使用。",
+    "use": "被探知リスクを抑えつつミサイル誘導や ロックを維持したいとき。",
+    "ex": "GALM1-1,FOX3,Crank left. (GALM1-1、ARHミサイル発射、左にクランク機動をとる)",
+    "note": "BEAM/NOTCHのような完全回避ではなく 「照準維持しつつオフセット」する機動。 データリンク・支援機と連携。角度維持が重要。",
+    "cat": "戦闘・対空"
+   },
+   {
+    "id": "crossing",
+    "term": "CROSSING",
+    "yomi": "クロッシング",
+    "mean": "初期状態では方位で分離していた 2つのGROUPSが、方位間隔を縮めつつ 互いにすれ違う動きをしている状態。",
+    "use": "敵GROUPS同士が方位間隔を縮めつつ すれ違う動きをしているとき。",
+    "ex": "Two groups CROSSING east to west. (2グループが東から西へ交差している)",
+    "note": "後続のCOLD/HOT等と組み合わせて 将来位置をイメージする。 自機から見た左右を明記。",
+    "cat": "戦闘・対空"
+   },
+   {
+    "id": "cruise",
+    "term": "CRUISE",
+    "yomi": "クルーズ",
+    "mean": "BUSTERやGATEなどの高出力状態から、 通常の巡航速度に戻すことを 指示／報告するコール。",
+    "use": "加速モード終了後、 燃料節約や編隊維持のため出力を戻すとき。",
+    "ex": "Reset CRUISE, mach point eight. (巡航速度へ戻せ、マッハ0.8)",
+    "note": "燃料計画と絡むため、編隊で基準速度を共有しておく。",
+    "cat": "戦闘・対空"
+   },
+   {
+    "id": "cutoff",
+    "term": "CUTOFF [direction]",
+    "yomi": "カットオフ",
+    "mean": "目標を前方からさえぎる カットオフジオメトリで迎撃するよう 指示／要求するA/Aコール。",
+    "use": "敵の進路を前から張る形で迎撃したいとき。",
+    "ex": "CUTOFF left, intercept north group. (左カットオフで北グループを迎撃せよ)",
+    "note": "単純追尾ではなく「進路をふさぐ」 迎撃であることを意識する。",
+    "cat": "戦闘・対空"
+   },
+   {
+    "id": "deadeye",
+    "term": "DEADEYE",
+    "yomi": "デッドアイ",
+    "mean": "レーザー照準装置が 故障しているか使用不能で あることを示すコール。",
+    "use": "レーザー誘導に依存できなくなったことを 即報告したいとき。",
+    "ex": "DEADEYE, laser tracking failed. (デッドアイ、レーザー追尾喪失)",
+    "note": "どの機のレーザーかLASER ON/SPOT等と 併せて明確にする。",
+    "cat": "戦闘・対地"
+   },
+   {
+    "id": "declare",
+    "term": "DECLARE",
+    "yomi": "デクレア",
+    "mean": "指定されたトラック、目標、 または相関されたGROUPの識別に 関する照会",
+    "use": "識別未確定時",
+    "ex": "Declare target bulls 120/30. (ブルズ120/30の目標を識別照会する)",
+    "note": "応答は FRIENDLY/BOGEY/BANDIT/HOSTILE/ NEUTRAL/UNABLE/CLEAN/FURBALLのいずれか。 完全な位置情報を伴う",
+    "cat": "戦闘・対空"
+   },
+   {
+    "id": "defeat_defeated",
+    "term": "DEFEAT/DEFEATED",
+    "yomi": "ディフィート ディフィーティッド",
+    "mean": "被攻撃側がミサイル回避に成功 （防御からの回復報告）",
+    "use": "防御成功直後に、 再編/再前進に移りたいとき",
+    "ex": "Defeated,reset east./ Two defeated, clean. (回避完了、東で立て直し) / (2番機、回避完了、脅威なし)",
+    "note": "厳密運用なら 「Defensive →（回避）→ Naked/Reset」の流れで伝える",
+    "cat": "戦闘・対空"
+   },
+   {
+    "id": "defending",
+    "term": "DEFENDING [direction]",
+    "yomi": "ディフェンディング",
+    "mean": "レーダー脅威に対して 防御機動中であることを、 脅威方向付きで申告するA/A・A/Sコール。",
+    "use": "SAMや敵機の攻撃に対し 防御機動に入ったことを 味方へ知らせたいとき。",
+    "ex": "DEFENDING north SAM. (北のSAMに対し防御機動中)",
+    "note": "脅威方向や種別をつけることで 味方がカバーしやすくなる。",
+    "cat": "戦闘・対空"
+   },
+   {
+    "id": "defensive",
+    "term": "DEFENSIVE",
+    "yomi": "ディフェンシブ",
+    "mean": "攻撃を受けており防御機動中で、 自機ではデコンフリクトや相互支援を 確保できない状態。支援要請の合図。",
+    "use": "被発射・至近脅威で攻撃より 生残を優先するとき",
+    "ex": "Defensive, SA-6, twelve! (防御機動中、SA-6、12時方向!)",
+    "note": "短く即時。以降の回避意図（Notching/Crank等）を続ける。 ENGAGEDとセットになることが多く、 僚機のCOVER/SUPPORTが重要。",
+    "cat": "戦闘・共通"
+   },
+   {
+    "id": "delouse",
+    "term": "DELOUSE",
+    "yomi": "デラウス",
+    "mean": "味方機の後方につく未知のプラットフォームを 探知・識別し、必要に応じて交戦する 任務／指示を示すコール。",
+    "use": "味方のテイルに付いた不明機の 確認・排除を他機に任せたいとき。",
+    "ex": "Two, DELOUSE lead, contact on his six. (2番機、リード機の6時方向のコンタクトを排除せよ)",
+    "note": "単なるescortではなく 「尻尾についた脅威の洗い出し／排除」が目的。",
+    "cat": "戦闘・対空"
+   },
+   {
+    "id": "descending",
+    "term": "Descending(Descend)",
+    "yomi": "ディセンディング(ディセンド)",
+    "mean": "下降中、または 下降へ移行していることの注記",
+    "use": "交差・離脱・ノッチ準備 などで高度低下を即時共有",
+    "ex": "Single flanking right, descending, low. （単機、右フランキング。下降中・低高度）",
+    "note": "下降理由（回避・エネルギ調整等）や進路も付すと 意図が伝わりやすい。",
+    "cat": "戦闘・共通"
+   },
+   {
+    "id": "dirt",
+    "term": "DIRT",
+    "yomi": "ダート",
+    "mean": "RWRが地上脅威レーダーの サーチモード照射を検知している状態。",
+    "use": "地上SAM/AAAレーダーのサーチを 受けていることを共有するとき。",
+    "ex": "DIRT, SA-6 north. (ダート、北方向にSA-6のサーチ照射を受信)",
+    "note": "MUD（追尾モード）とは段階が異なる。",
+    "cat": "戦闘・対地"
+   },
+   {
+    "id": "divert",
+    "term": "DIVERT",
+    "yomi": "ダイバート",
+    "mean": "計画された基地ではなく、 代替基地へ向かうよう指示するコール。",
+    "use": "燃料・天候・故障などで予定地に行けず、 代替へ向かう必要があるとき。",
+    "ex": "Divert to base bravo due weather. (天候のため代替基地ブラボーへ向かえ)",
+    "note": "理由（fuel/weather/emergency等）を 添えると判断しやすい。",
+    "cat": "戦闘・共通"
+   },
+   {
+    "id": "double_tap",
+    "term": "DOUBLE TAP",
+    "yomi": "ダブルタップ",
+    "mean": "指定コンタクト、またはグループ各目標に 空対空ミサイルを2発ずつ撃つこと。",
+    "use": "高脅威目標の撃破確率を上げたいとき。",
+    "ex": "DOUBLE TAP the lead bandit. (先頭のバンディットにミサイル2発発射せよ)",
+    "note": "「同一機に2発」か 「各機に2発」かは事前ブリーフで統一。",
+    "cat": "戦闘・対空"
+   },
+   {
+    "id": "drag",
+    "term": "DRAG [cardinal direction]",
+    "yomi": "ドラッグ （レフト／ライト）",
+    "mean": "目標のアスペクトが尾部から0〜59度 （機首方向121〜180度）の範囲で 安定している状態。 目標が背を向け離脱傾向にある。",
+    "use": "敵機がこちらから離れる向きで 飛行していることを 共有するとき",
+    "ex": "Bandit DRAG south, angels two-zero. (バンディットは南へドラッグ、高度20000ft)",
+    "note": "HOT/COLDと組み合わせると幾何がより明確になる。 追撃側は速度差と燃費に注意。",
+    "cat": "戦闘・対空"
+   },
+   {
+    "id": "echelon",
+    "term": "ECHELON",
+    "yomi": "エシュロン",
+    "mean": "最も近いGROUPSの後方および 側方に配置されたGROUPを記述する、 ピクチャーラベル用の補足情報。",
+    "use": "敵GROUPが、最も近いGROUPSの後方 および側方に位置していることを説明したいとき。",
+    "ex": "Trail group ECHELON right, four miles. (後続グループは右エシュロン位置、4マイル)",
+    "note": "ピクチャーラベルの補足情報であり、 編隊隊形（Echelon formation）の指示とは別概念。",
+    "cat": "戦闘・共通"
+   },
+   {
+    "id": "egress",
+    "term": "EGRESS",
+    "yomi": "イグレス",
+    "mean": "離脱（戦域から退出）",
+    "use": "戦術整理・帰投",
+    "ex": "Egress west. (西へ離脱)",
+    "note": "“RTB”の前段階の整理にも。",
+    "cat": "戦闘・共通"
+   },
+   {
+    "id": "empty",
+    "term": "EMPTY",
+    "yomi": "エンプティ",
+    "mean": "EW的に注目すべき電波発信源（エミッタ）が 検知されていない状態。",
+    "use": "RWR/ESM上で脅威レーダー等が 一切見えていないとき。",
+    "ex": "Scope is EMPTY, no emitters of interest. (スコープはエンプティ、関心対象のエミッタなし)",
+    "note": "燃料タンクの「空」とは別用語。文脈に注意。",
+    "cat": "戦闘・共通"
+   },
+   {
+    "id": "engaged",
+    "term": "ENGAGED",
+    "yomi": "エンゲージド",
+    "mean": "近接格闘において、自機は衝突回避や 空間デコンフリクトの責任を 負えない状態にあること。",
+    "use": "ドッグファイトに入り 他機の管理ができないときに宣言。",
+    "ex": "One is ENGAGED with bandit south. (1番機、南のバンディットと近接交戦中)",
+    "note": "他機がCOVER/SUPPORTに回るべき合図となる。",
+    "cat": "戦闘・対空"
+   },
+   {
+    "id": "faded",
+    "term": "FADED",
+    "yomi": "フェイデッド",
+    "mean": "センサートラックが消失し、 目標を喪失した状態。",
+    "use": "レーダー/リンクの目標が 見えなくなったとき。",
+    "ex": "Contact FADED at bulls 310/30. (コンタクト消失、ブルズアイから310/30)",
+    "note": "完全消失か一時遮蔽かを他センサーで確認する。",
+    "cat": "戦闘・共通"
+   },
+   {
+    "id": "fast",
+    "term": "FAST",
+    "yomi": "ファスト",
+    "mean": "目標の速度が対地速度で600〜900ノット、 またはマッハ1.0〜1.5の範囲にある状態。",
+    "use": "速度の高い目標に注意を促したいとき。",
+    "ex": "Bandit is FAST, angels two-five. (バンディット高速、高度25000ft)",
+    "note": "単に「速い」ではなく、基準超えのスピードを示す。",
+    "cat": "戦闘・対空"
+   },
+   {
+    "id": "fence_in",
+    "term": "FENCE IN",
+    "yomi": "フェンスイン",
+    "mean": "戦闘エリア進入前に 兵装・センサー・IFF・RWR等を 戦闘設定に切り替える準備セット。",
+    "use": "エリアイン前に各機の装備を 戦闘モードに統一したいとき。",
+    "ex": "FENCE IN at ten miles, check master arm on. (10マイルでフェンスイン、マスターアームをオンに確認)",
+    "note": "具体チェック項目はSOP/ブリーフに従う。",
+    "cat": "戦闘・共通"
+   },
+   {
+    "id": "fence_out",
+    "term": "FENCE OUT",
+    "yomi": "フェンスアウト",
+    "mean": "戦闘終了後、各装備を 平時・巡航設定に戻す戦闘解除セット。",
+    "use": "エリアアウト後やRTB前に 装備状態を安全側に戻すとき。",
+    "ex": "FENCE OUT, master arm safe. (フェンスアウト、マスターアームをセーフに)",
+    "note": "FENCE IN/OUTを徹底することで誤射リスクを減らせる。",
+    "cat": "戦闘・共通"
+   },
+   {
+    "id": "flank",
+    "term": "FLANK [direction]",
+    "yomi": "フランク",
+    "mean": "コンタクトのアスペクトが 特定の側面角 （尾方110〜149度／鼻方向31〜70度） に安定している状態。",
+    "use": "敵が側面有利／不利な角度を とっていることを共有したいとき。",
+    "ex": "Bandit FLANK right, angels one-eight. (バンディットは右フランク、高度18000ft)",
+    "note": "アスペクト角に基づく用語であり、 単なる左右位置ではない。",
+    "cat": "戦闘・対空"
+   },
+   {
+    "id": "flanking",
+    "term": "FLANKING (left/right)",
+    "yomi": "フランキング （レフト／ライト）",
+    "mean": "斜め交差 （30–60°の横成分ありで接近/通過）",
+    "use": "正面でも背面でもない斜行接近",
+    "ex": "Group flanking left, bulls 120/20. (編隊は左フランキング。ブルズ120/20)",
+    "note": "Hot/Coldと同時に成り得る。必要なら方位/針路を付す。",
+    "cat": "戦闘・対空"
+   },
+   {
+    "id": "flares",
+    "term": "FLARES",
+    "yomi": "フレア",
+    "mean": "赤外線誘導対抗手段の 展開宣言",
+    "use": "IR脅威（赤外線誘導ミサイル）への回避中",
+    "ex": "Flares! (フレア散布！)",
+    "note": "地表近くでは火災・目視障害に注意。",
+    "cat": "戦闘・共通"
+   },
+   {
+    "id": "flock",
+    "term": "FLOCK",
+    "yomi": "フロック",
+    "mean": "2発以上のROOSTER （敵対レーダーミサイル） が存在することを示すコール。",
+    "use": "敵ARMが複数存在することを共有するとき。",
+    "ex": "FLOCK detected, two ROOSTERs active. (フロック確認、ROOSTER2発がアクティブ)",
+    "note": "詳細はROOSTER数や方位を後続報告する。",
+    "cat": "戦闘・対地"
+   },
+   {
+    "id": "fly_by",
+    "term": "FLY-BY",
+    "yomi": "フライバイ",
+    "mean": "航空機が、艦艇または 指定地点の上空を通過する行動コール。",
+    "use": "目標や施設の状況を確認するため 上空通過したいとき。",
+    "ex": "FLY-BY the vessel, low pass. (艦船上空を低高度で通過せよ)",
+    "note": "攻撃ではなく上空通過を目的 とすることを明確に伝える。",
+    "cat": "戦闘・共通"
+   },
+   {
+    "id": "fox_one",
+    "term": "Fox One",
+    "yomi": "フォックス ワン",
+    "mean": "SARH誘導AAMの発射通告",
+    "use": "安全共有・誤射防止",
+    "ex": "Fox One, bandit, left ten o'clock, medium range. (Fox-1,敵識別機,左10時方向,中距離)",
+    "note": "Fox1/2/3で誘導方式が異なる。射線と味方位置に留意。 必要に応じて方位・距離・高度を付す。",
+    "cat": "戦闘・対空"
+   },
+   {
+    "id": "fox_three",
+    "term": "Fox Three",
+    "yomi": "フォックス スリー",
+    "mean": "ARH誘導AAMの発射通告",
+    "use": "同上",
+    "ex": "Fox Three, two contacts, ahead, high. (Fox-3,目標2機,正面,高高度)",
+    "note": "自機前方の味方に注意。 ピクチャー（空域状況）を常に意識し、 必要なら識別語（Bogey/Bandit/Hostile）を併用。",
+    "cat": "戦闘・対空"
+   },
+   {
+    "id": "fox_two",
+    "term": "Fox Two",
+    "yomi": "フォックス ツー",
+    "mean": "IR誘導AAMの発射通告",
+    "use": "同上",
+    "ex": "Fox Two, right two o'clock, high. (Fox-2,右2時方向,高高度)",
+    "note": "Fox1/2/3で誘導方式が異なる。射線と味方位置に留意。 必要に応じて方位・距離・高度を付す。",
+    "cat": "戦闘・対空"
+   },
+   {
+    "id": "fuel_state",
+    "term": "FUEL STATE [time or pounds]",
+    "yomi": "フューエルステート",
+    "mean": "航空機の燃料残量を、 BINGOに達するまでの時間 または重量（ポンド）で表したもの。 情報要求としても使用可能。",
+    "use": "自機の燃料状況をC2／リードに 正確に伝えたいとき。",
+    "ex": "FUEL STATE 3+0. (燃料残量、残り3時間0分)",
+    "note": "単位（時間かポンドか）は事前に統一しておく。",
+    "cat": "戦闘・共通"
+   },
+   {
+    "id": "fumble",
+    "term": "FUMBLE",
+    "yomi": "ファンブル",
+    "mean": "発射された武器が目標を外した、 または望ましい効果（DWE）を 出せなかったことを観測したとき。",
+    "use": "効果不十分／ミスショットが 確認されたとき。",
+    "ex": "Shot one FUMBLE, re-attack required. (射撃1、効果不十分、再攻撃が必要)",
+    "note": "命中して見えても効果不足ならFUMBLEと評価され得る。",
+    "cat": "戦闘・共通"
+   },
+   {
+    "id": "furball",
+    "term": "FURBALL",
+    "yomi": "ファーボール",
+    "mean": "非FRIENDLYとFRIENDLYが 互いに5海里以内に混在している状態。 DECLAREの応答として使用される。",
+    "use": "DECLARE照会への応答として、 敵味方が5海里以内に 混在していることを伝えるとき。",
+    "ex": "FURBALL, friendlies within five of hostiles. (ファーボール、敵味方が5海里以内に混在)",
+    "note": "追加射撃はフレンドリーファイアの 危険が高いため慎重さが必要。",
+    "cat": "戦闘・対空"
+   },
+   {
+    "id": "gadget",
+    "term": "GADGET",
+    "yomi": "ガジェット",
+    "mean": "レーダーや各種エミッタ装置 そのものを指す一般呼称。 特定レーダー名を出さず装備を まとめて言うときに使う。",
+    "use": "装置名を伏せてオン/オフや モードを話したいとき。",
+    "ex": "GADGET on, search mode. (レーダー起動、サーチモード)",
+    "note": "どの機／装置か文脈や補足で明確にする必要がある。",
+    "cat": "戦闘・共通"
+   },
+   {
+    "id": "gate",
+    "term": "GATE",
+    "yomi": "ゲート",
+    "mean": "アフターバーナーまたは 最大出力を使用し、 可能な限り速く飛行せよ。",
+    "use": "短距離での追い上げ 離脱直後の距離確保",
+    "ex": "Descend, Go Gate! (直ちに降下しつつ全速力!)",
+    "note": "燃料激増・エンジン限界・時間制限に注意。 状況収束後は速やかにパワー抑制。",
+    "cat": "戦闘・共通"
+   },
+   {
+    "id": "gimbal",
+    "term": "GIMBAL",
+    "yomi": "ジンバル",
+    "mean": "追尾目標がジンバル限界に近づき、 追尾継続が困難になりつつある状態。",
+    "use": "センサーの追尾限界に 近づいたとき共有する。",
+    "ex": "Target at GIMBAL left. (目標、左ジンバル限界付近)",
+    "note": "トラック喪失前に修正機動が必要。",
+    "cat": "戦闘・対空"
+   },
+   {
+    "id": "gorilla",
+    "term": "GORILLA",
+    "yomi": "ゴリラ",
+    "mean": "編隊規模不明だが、 大規模な敵機群／非友軍群が 接近している状況。",
+    "use": "大規模接近を早期に警告したいとき。",
+    "ex": "GORILLA inbound, bulls 320/40. (大規模敵群接近中、ブルズアイから320/40)",
+    "note": "詳細は後続ピクチャーで補足。",
+    "cat": "戦闘・対空"
+   },
+   {
+    "id": "grandslam",
+    "term": "GRANDSLAM",
+    "yomi": "グランドスラム",
+    "mean": "指定トラック／グループ内の HOSTILEが全機撃墜され脅威なし。",
+    "use": "割当て脅威の殲滅完了を報告するとき。",
+    "ex": "GRANDSLAM. (指定脅威の全機撃墜完了)",
+    "note": "他脅威の存在は否定しない。",
+    "cat": "戦闘・対空"
+   },
+   {
+    "id": "green",
+    "term": "GREEN",
+    "yomi": "グリーン",
+    "mean": "1. 敵の脅威が存在しないと確認されている 方向（[direction]の指定が必須）。 2. 航空機が兵装および／または燃料の残量に おいて任務の継続遂行が可能な状態。",
+    "use": "特定方向に脅威がないことを伝えるとき （方向の指定が必須）、 または燃料・兵装が任務継続可能であることを示すとき。",
+    "ex": "GREEN north, ingress clear. (北方向クリア、進入安全)",
+    "note": "何がGREENか文脈で明示。",
+    "cat": "戦闘・共通"
+   },
+   {
+    "id": "group",
+    "term": "GROUP",
+    "yomi": "グループ",
+    "mean": "任意の数の空中CONTACTSが互いに 方位・距離の両方において 3海里以内に存在している状態 （水上の場合は1海里以内）。",
+    "use": "敵群を1グループとして報告したいとき。",
+    "ex": "Single GROUP bull 320/20. (1グループ、ブルズアイから320/20)",
+    "note": "複数時はLEAD/TRAIL等で補足。",
+    "cat": "戦闘・対空"
+   },
+   {
+    "id": "guns",
+    "term": "GUNS",
+    "yomi": "ガンズ",
+    "mean": "機関砲を使用中／使用開始の宣言。",
+    "use": "ドッグファイトや ストレイフでガン射撃に入るとき。",
+    "ex": "GUNS, tracking. (機関砲射撃中、追尾)",
+    "note": "射線上安全確認が必須。",
+    "cat": "戦闘・共通"
+   },
+   {
+    "id": "hard",
+    "term": "HARD [left/right]",
+    "yomi": "ハード",
+    "mean": "指定された方向への、高Gでエネルギー を維持した旋回機動。 特に指示がない場合は180度旋回。",
+    "use": "緊急回避や大旋回が必要なとき。",
+    "ex": "HARD RIGHT now! (今すぐ右へハードターン！)",
+    "note": "BREAKほどの緊急度ではない。",
+    "cat": "戦闘・対空"
+   },
+   {
+    "id": "heavy",
+    "term": "HEAVY",
+    "yomi": "ヘビー",
+    "mean": "3機以上を含むコンタクトグループ。",
+    "use": "機数が多い敵群を示すとき。",
+    "ex": "Single HEAVY GROUP. (3機以上を含む1グループ)",
+    "note": "正確な数は別途報告。",
+    "cat": "戦闘・対空"
+   },
+   {
+    "id": "high",
+    "term": "HIGH",
+    "yomi": "ハイ",
+    "mean": "高度40,000ft MSL超のコンタクト。",
+    "use": "高高度の敵を区別したいとき。",
+    "ex": "Group HIGH, bulls 290/40. (グループは高高度、ブルズアイから290/40)",
+    "note": "MEDIUM/LOWとの区別重要。",
+    "cat": "戦闘・対空"
+   },
+   {
+    "id": "high_low",
+    "term": "High / Low",
+    "yomi": "ハイ／ロー",
+    "mean": "目標の高度帯の概括。 High=高高度域、Low=低高度域",
+    "use": "素早く高さ感を伝える指示語。 詳細は angels などで補足",
+    "ex": "Bandit low, eleven o'clock. （敵機、高度低め。11時方向）",
+    "note": "可能なら angels で数値化（例：angels one-two）。 “High/Low”は相対評価になりがちなので編隊で基準合意を",
+    "cat": "戦闘・共通"
+   },
+   {
+    "id": "hold_fire",
+    "term": "HOLD FIRE",
+    "yomi": "ホールドファイア",
+    "mean": "射撃停止、飛翔中ミサイルも破壊せよ という緊急指示。",
+    "use": "誤射・危険判明で即射撃を止めたいとき。",
+    "ex": "HOLD FIRE, destruct missiles. (射撃停止、ミサイルを破壊せよ)",
+    "note": "CEASE FIREとの違い重要。",
+    "cat": "戦闘・共通"
+   },
+   {
+    "id": "home_plate",
+    "term": "HOME PLATE",
+    "yomi": "ホームプレート",
+    "mean": "母基地を指す呼称。",
+    "use": "帰投先として母基地を示したいとき。",
+    "ex": "RTB to HOME PLATE. (母基地へ帰投)",
+    "note": "名称を伏せたい際に使用。",
+    "cat": "戦闘・共通"
+   },
+   {
+    "id": "homing",
+    "term": "HOMING",
+    "yomi": "ホーミング",
+    "mean": "味方機が母基地へ 帰投ルート上にある状態。",
+    "use": "帰投中であることを伝えるとき。",
+    "ex": "Two is HOMING to base. (2番機、母基地へ帰投中)",
+    "note": "RTBと併用されることも多い。",
+    "cat": "戦闘・共通"
+   },
+   {
+    "id": "hostile",
+    "term": "HOSTILE",
+    "yomi": "ホスタイル",
+    "mean": "ROEに従い、 射撃許可が与えられている敵と 識別された目標。",
+    "use": "正式に敵と識別されたとき。",
+    "ex": "Contact is HOSTILE. (コンタクトはホスタイル（射撃許可済み目標）)",
+    "note": "リンク上の識別とは混同注意。",
+    "cat": "戦闘・対空"
+   },
+   {
+    "id": "hot",
+    "term": "HOT",
+    "yomi": "ホット",
+    "mean": "CONTACTのアスペクトが、 尾部からの角度で150〜180度、 または 機首からの角度で0〜30度の範囲で 安定している状態。",
+    "use": "目標の進行方向が 自機/編隊へ向かうとき",
+    "ex": "Group hot, bulls 090/30, angels two-zero. (編隊はホット。ブルズ090/30・高度20000ft)",
+    "note": "アスペクト角（目標の機首方向）の表現。 BRAA形式と混同しない。",
+    "cat": "戦闘・対空"
+   },
+   {
+    "id": "husky",
+    "term": "HUSKY",
+    "yomi": "ハスキー",
+    "mean": "発射したARHが 中パルス繰り返し周波数(MPRF)の アクティブ射程に 入った状態。",
+    "use": "ミサイルが自律誘導段階に入ったとき。",
+    "ex": "FOX 3 HUSKY. (Fox-3、ハスキー（ミサイルがアクティブ射程に到達）)",
+    "note": "PITBULLと類似だがAFTTPの定義は同一。 MAD DOG（誘導なし射撃）とは別。",
+    "cat": "戦闘・対空"
+   },
+   {
+    "id": "in_off_dry",
+    "term": "In / Off / Dry",
+    "yomi": "イン／オフ／ドライ",
+    "mean": "突入／離脱／実弾なし",
+    "use": "A/Gアタックラン",
+    "ex": "In from the west… Off dry. (西側から突入…ドライで離脱)",
+    "note": "射線・衝突管理に有効。 ※観測Run、照準位置合わせ、確認パス、弾薬温存、安全上の見送りで 投弾をパスすることがある",
+    "cat": "戦闘・対地"
+   },
+   {
+    "id": "in_place",
+    "term": "IN PLACE [direction]",
+    "yomi": "インプレイス",
+    "mean": "指定された機動を、 編隊全機が同時に実行せよ。",
+    "use": "編隊全機に対し、 ブリーフィング済みの機動 （旋回・分離・進入等） を同時に実行させたいとき。",
+    "ex": "IN PLACE left. (インプレイス左（全機同時に左へ）)",
+    "note": "タイミングずれは危険。",
+    "cat": "戦闘・共通"
+   },
+   {
+    "id": "jink",
+    "term": "JINK",
+    "yomi": "ジンク",
+    "mean": "追尾回避のため 予測不能な急激機動を行え。",
+    "use": "ミサイル・ガン回避で 即時避難が必要なとき。",
+    "ex": "JINK! (ジンク開始（予測不能な急回避機動）)",
+    "note": "連続JINKはエネルギー低下。",
+    "cat": "戦闘・共通"
+   },
+   {
+    "id": "joker",
+    "term": "JOKER",
+    "yomi": "ジョーカー",
+    "mean": "BINGOを上回る段階で、 分離・離脱・任務終了の検討を 開始すべき燃料状態。",
+    "use": "BINGOより早い段階で、 任務継続の判断を促すとき",
+    "ex": "JAGUAR1-1,JOKER. (ジャガー1-1、ジョーカーに到達)",
+    "note": "BINGOより余裕がある段階。 値はブリーフィングで事前合意。",
+    "cat": "戦闘・共通"
+   },
+   {
+    "id": "judy",
+    "term": "JUDY",
+    "yomi": "ジュディ",
+    "mean": "要撃を機上側で掌握したため、 管制支援は最小限でよい状態。",
+    "use": "インターセプトを自機で継続できるとき。",
+    "ex": "JUDY, tally one. (要撃を引き継ぐ、目標1機目視確認)",
+    "note": "管制は最小情報のみ送る。",
+    "cat": "戦闘・対空"
+   },
+   {
+    "id": "kill",
+    "term": "KILL",
+    "yomi": "キル",
+    "mean": "訓練中、射手は指定ミサイルの タイムアウト時にTALLYであること。",
+    "use": "訓練評価において、 ミサイルのタイムアウト時に 目標を目視していることを示すとき。",
+    "ex": "KILL, tally one. (キル、目標1機目視確認)",
+    "note": "訓練専用コール。 実戦のSPLASH（撃墜確認）とは別。",
+    "cat": "戦闘・共通"
+   },
+   {
+    "id": "knock_it_off",
+    "term": "KNOCK IT OFF",
+    "yomi": "ノックイットオフ",
+    "mean": "訓練中の全機に、 即座に現在の訓練・機動を中止せよ という安全コール。",
+    "use": "訓練中に危険が発生したとき。",
+    "ex": "KNOCK IT OFF, KNOCK IT OFF. (訓練中止、訓練中止)",
+    "note": "実戦では使用しない。",
+    "cat": "戦闘・共通"
+   },
+   {
+    "id": "ladder",
+    "term": "LADDER",
+    "yomi": "ラダー",
+    "mean": "同一方位線上に3つ以上のGROUPSが存在 し、それぞれ距離によって分離されてい るピクチャーラベル。",
+    "use": "同一方位線上に3つ以上の敵GROUPSが 距離で分離して並んでいる状況を説明するとき。",
+    "ex": "LADDER, lead group bulls 300/20. (ラダー、リードグループはブルズアイから300/20)",
+    "note": "CHAMPAGNEなど横方向主体の隊形と混同しない。",
+    "cat": "戦闘・対空"
+   },
+   {
+    "id": "lame_duck",
+    "term": "LAME DUCK",
+    "yomi": "レイムダック",
+    "mean": "重大ではないシステム不具合などにより 軽度の緊急状態にある航空機。",
+    "use": "性能低下しているが 直ちに危機ではない機体を共有するとき。",
+    "ex": "Two is LAME DUCK, minor system issue. (2番機、軽度の機体不具合あり)",
+    "note": "MAYDAY/PANを要するレベルの緊急とは区別する。",
+    "cat": "戦闘・共通"
+   },
+   {
+    "id": "laser_on",
+    "term": "LASER ON",
+    "yomi": "レーザーオン",
+    "mean": "レーザー照射を開始せよ、 という指示通報。",
+    "use": "レーザー誘導攻撃のため 照射開始を宣言したいとき。",
+    "ex": "LASER ON, target one. (レーザー照射開始、目標1)",
+    "note": "どの機・どのレーザーかを 他コールと併用して明確にする。",
+    "cat": "戦闘・対地"
+   },
+   {
+    "id": "lasing",
+    "term": "LASING",
+    "yomi": "レージング",
+    "mean": "LASER ONの指示を受け、 レーザー照射を開始したことを示す通報。",
+    "use": "味方のレーザーが現在照射中であること を知らせたいとき。",
+    "ex": "LASING target two, standby for release. (目標2へレーザー照射中、兵器投下まで待機)",
+    "note": "LASER ONとのタイミング・役割の違いを意識する。",
+    "cat": "戦闘・対空"
+   },
+   {
+    "id": "lead_trail",
+    "term": "LEAD-TRAIL",
+    "yomi": "リードトレイル",
+    "mean": "距離で分離された2つのCONTACTSから構成 されているGROUP内陣形（ピクチャーラベル）。",
+    "use": "敵GROUP内で2つのコンタクトが 距離をおいて縦列に並んでいる状況を説明するとき。",
+    "ex": "Single group LEAD-TRAIL, bulls 320/30. (1グループはリードトレイル配置、ブルズアイから320/30)",
+    "note": "敵編隊の陣形を示すピクチャーラベル。 味方の編隊隊形指示とは別概念。",
+    "cat": "戦闘・共通"
+   },
+   {
+    "id": "leaker",
+    "term": "LEAKER",
+    "yomi": "リーカー",
+    "mean": "防空網や交戦ラインをすり抜け、 なお生存・侵入中の敵機／武器。",
+    "use": "防空線を抜けた脅威を警告したいとき。",
+    "ex": "One LEAKER heading south, low. (リーカー1機、南進中、低高度)",
+    "note": "新たな迎撃手段・資源の割り当てが必要。",
+    "cat": "戦闘・共通"
+   },
+   {
+    "id": "lean",
+    "term": "LEAN [direction]",
+    "yomi": "リーン",
+    "mean": "編隊が指定方向へオフセットしつつ、 計画どおりの高度・速度・隊形を 維持して機動すること。",
+    "use": "隊形を崩さず側方へずらしたいとき。",
+    "ex": "LEAN left, maintain altitude. (左へリーン、高度は維持)",
+    "note": "勝手な機動ではなく「ブリーフされた形を保ったオフセット」。",
+    "cat": "戦闘・共通"
+   },
+   {
+    "id": "leaning_on",
+    "term": "LEANING ON",
+    "yomi": "リーニングオン",
+    "mean": "あるGROUPが他の要素に対し 位置や動きの偏りを見せている状態。",
+    "use": "敵グループの位置バランスが 一方に寄っているとき。",
+    "ex": "North group is LEANING ON the main group. (北側グループが主編隊側に偏った動きを示している)",
+    "note": "今後の接近方向や脅威評価に影響する。",
+    "cat": "戦闘・対空"
+   },
+   {
+    "id": "level_off",
+    "term": "LEVEL OFF",
+    "yomi": "レベルオフ",
+    "mean": "指定高度での水平飛行に移行 （上昇/降下の停止）",
+    "use": "指示高度に止めて機体を安定化 （進入前・編隊間隔調整）",
+    "ex": "Level off at one-zero thousand. (10000ftで水平維持)",
+    "note": "急激な操作を避け、速度/推力を合わせる。",
+    "cat": "戦闘・共通"
+   },
+   {
+    "id": "line_abreast",
+    "term": "LINE ABREAST",
+    "yomi": "ラインアブレスト",
+    "mean": "方位方向に分離して存在する、 2機以上の目標から成る GROUP内陣形（ピクチャーラベル）。",
+    "use": "敵GROUP内のコンタクトが 横一列に並んでいる状況を説明するとき。",
+    "ex": "Group LINE ABREAST, three miles wide. (敵グループは横一列、3マイル幅)",
+    "note": "敵編隊の陣形を示すピクチャーラベル。 味方の編隊隊形指示とは別概念。",
+    "cat": "戦闘・対地"
+   },
+   {
+    "id": "locked",
+    "term": "LOCKED",
+    "yomi": "ロックト",
+    "mean": "火器管制レーダーが 特定トラックにロックし 追尾状態になっていること。",
+    "use": "自機が特定目標をレーダーロックしているとき。",
+    "ex": "LOCKED, bandit bull 310/25. (ロック中、敵機はブルズアイから310/25)",
+    "note": "BUDDY LOCKを起こしていないか位置・高度を確認する。",
+    "cat": "戦闘・対地"
+   },
+   {
+    "id": "lost_lock",
+    "term": "LOST LOCK",
+    "yomi": "ロストロック",
+    "mean": "自機レーダーまたはIRシステムでの ロックオンを喪失した状態。",
+    "use": "追尾が外れたことを即共有したいとき。",
+    "ex": "LOST LOCK, reacquiring. (ロック喪失、再取得中)",
+    "note": "原因（ジンバル限界・遮蔽等）を把握し再取得を試みる。",
+    "cat": "戦闘・共通"
+   },
+   {
+    "id": "low",
+    "term": "LOW",
+    "yomi": "ロー",
+    "mean": "地表から5000フィート未満の高度を 飛行しているコンタクトを示す高度コール。",
+    "use": "低高度を飛ぶ目標を区別して報告したいとき。",
+    "ex": "Group LOW, bulls 270/15. (グループは低高度、ブルズアイから270/15)",
+    "note": "MEDIUM/HIGHとの相対区分を意識する。",
+    "cat": "戦闘・対空"
+   },
+   {
+    "id": "magnum",
+    "term": "MAGNUM [system, location]",
+    "yomi": "マグナム",
+    "mean": "対レーダーミサイル（ARM）を 発射したことを宣言するA/S・EWコール。",
+    "use": "ARMを撃った直後、その事実と おおよその方向を伝えたいとき。",
+    "ex": "MAGNUM SA-6 north of city. (都市北側のSA-6に向けてARM発射)",
+    "note": "誤認防止のためシステム種別と方位・位置を付ける。",
+    "cat": "戦闘・対空"
+   },
+   {
+    "id": "maneuver",
+    "term": "MANEUVER [azimuth, range, altitude]",
+    "yomi": "マニューバー",
+    "mean": "指定グループが方位・距離・高度のいずれかに 機動していることを示す A/A・AIR-MARコール。",
+    "use": "敵グループが動き始めたことを 簡潔に知らせるとき。",
+    "ex": "Group MANEUVER, increasing range. (グループが機動中、距離増加)",
+    "note": "どの要素が変化しているか（方位／距離／高度）を明確に。",
+    "cat": "戦闘・対空"
+   },
+   {
+    "id": "mar_mtr",
+    "term": "MAR / MTR",
+    "yomi": "エムエーアール エムティーアール",
+    "mean": "中止距離／最小射撃距離の基準",
+    "use": "交差・撃ち負け回避判断",
+    "ex": "Approaching MAR. (MAR接近中)",
+    "note": "値は事前ブリーフィングで合意。",
+    "cat": "戦闘・共通"
+   },
+   {
+    "id": "mark",
+    "term": "MARK",
+    "yomi": "マーク",
+    "mean": "①関心地点の位置を記録・マーキングせよ／した。 ②目標指示用のスポッティング弾で地点を示す。 ③飛行機雲報告を求めるチャレンジ＆レスポンス用。",
+    "use": "地点指示・ログ用・コントレイル 報告要求などで使うとき。",
+    "ex": "MARK, white phosphorus on target. (マーク、白リン弾で目標を指示)",
+    "note": "意味が複数あるため文脈や付加情報で区別する。",
+    "cat": "戦闘・共通"
+   },
+   {
+    "id": "marshal",
+    "term": "MARSHAL(LING)",
+    "yomi": "マーシャル（リング）",
+    "mean": "攻勢作戦に備え、 戦力を基準点・空域に集合させ ポジショニングしている／させる状態。",
+    "use": "攻撃前に戦力を所定空域へ集結させたいとき。",
+    "ex": "Package is MARSHALLING at anchor point. (パッケージはアンカーポイントで集結中)",
+    "note": "集合位置・高度・順番などは事前ブリーフが前提。",
+    "cat": "戦闘・共通"
+   },
+   {
+    "id": "merge",
+    "term": "MERGE(D)",
+    "yomi": "マージ（ド）",
+    "mean": "FRIENDLY機と目標が 視認可能な距離に到達した状態。",
+    "use": "敵味方が視認可能な距離まで接近したとき。",
+    "ex": "We are MERGED, tally unknown. (こちらマージ、目視未確認)",
+    "note": "以後は視覚情報主体となり、誤射リスクが高い。",
+    "cat": "戦闘・対空"
+   },
+   {
+    "id": "missile_inbound",
+    "term": "Missile inbound",
+    "yomi": "ミサイル・インバウンド",
+    "mean": "自機/味方へ向かうミサイル接近を 簡潔に通報",
+    "use": "発射確信・接近を即時に 周知したい時",
+    "ex": "Missile inbound, break left — flares! (ミサイル接近、左へブレイク——フレア！)",
+    "note": "正式ブレヴィティではないが即伝わる。 方向＋回避＋対抗手段を短く。",
+    "cat": "戦闘・対空"
+   },
+   {
+    "id": "monitor",
+    "term": "MONITOR [GROUP/S/A]",
+    "yomi": "モニター",
+    "mean": "指定されたグループや空域・サーフェス状況を、 必要時に即介入できる程度の注意で監視せよ という指示。",
+    "use": "特定空域・グループを“見張り”役として 監視させたいとき。",
+    "ex": "MONITOR north group, no engage authority. (北グループを監視、交戦権限なし)",
+    "note": "基本は監視のみで、交戦権限は別途付与が必要。",
+    "cat": "戦闘・対空"
+   },
+   {
+    "id": "mother",
+    "term": "MOTHER",
+    "yomi": "マザー",
+    "mean": "航空母艦や母艦となる主力艦艇、 またはそれに準ずるベースプラットフォームの呼称。",
+    "use": "海軍航空で母艦／母基地を指し示したいとき。",
+    "ex": "RTB to MOTHER. (母艦へ帰投)",
+    "note": "状況によりHOME PLATEとの使い分けを行う。",
+    "cat": "戦闘・対地"
+   },
+   {
+    "id": "mud",
+    "term": "MUD [type with direction, range if able]",
+    "yomi": "マッド",
+    "mean": "RWRに地上脅威レーダーの トラック反応が出ている状態。",
+    "use": "地上SAM/脅威レーダーに トラッキングされているとき。",
+    "ex": "MUD SA-6 north, 15 miles. (RWRにSAMのトラック反応、SA-6、北方向15マイル)",
+    "note": "MUDはトラック、DIRTはサーチ、 SINGERはミサイル発射と段階が違う。",
+    "cat": "戦闘・対空"
+   },
+   {
+    "id": "mud_spike",
+    "term": "MUD SPIKE",
+    "yomi": "マッド・スパイク",
+    "mean": "地対空レーダーからのロック",
+    "use": "SAMによるRWR警報の共有",
+    "ex": "Mud spike SA-6, twelve o'clock, angels one-five. (SAMにロックされた。SA-6、12時方向、高度15000ft)",
+    "note": "直後の脱出/分離指示に備える。発射を感知したら Launch/SAM を最優先で通報。",
+    "cat": "戦闘・対空"
+   },
+   {
+    "id": "music_on_off",
+    "term": "MUSIC ON/OFF",
+    "yomi": "ミュージック オン／オフ",
+    "mean": "ECM送信オン/オフ",
+    "use": "電子防護",
+    "ex": "Music on. (ミュージック・オン(ECM送信))",
+    "note": "禁止空域や味方受信妨害に留意。",
+    "cat": "戦闘・共通"
+   },
+   {
+    "id": "nails",
+    "term": "NAILS",
+    "yomi": "ネイルズ",
+    "mean": "レーダー警戒受信機が、 空中迎撃機のレーダーのサーチモードを 探知している状態。",
+    "use": "A/A脅威の存在を共有したいとき",
+    "ex": "Nails 29, two o'clock, angels two-zero. (MiG-29系探索波を受信。2時方向,高度20000ft)",
+    "note": "機種/タイプが分かれば付与（例：29/27/F-16） Bulls表現も可。",
+    "cat": "戦闘・共通"
+   },
+   {
+    "id": "naked",
+    "term": "NAKED",
+    "yomi": "ネイキッド",
+    "mean": "RWRに脅威表示なし",
+    "use": "対処後の脅威消失報告",
+    "ex": "Naked now. (現在、脅威表示なし)",
+    "note": "過信せず継続監視。",
+    "cat": "戦闘・対空"
+   },
+   {
+    "id": "neutral",
+    "term": "NEUTRAL",
+    "yomi": "ニュートラル",
+    "mean": "敵でも味方でもないと 識別されたコンタクト。 現時点で交戦対象ではない。",
+    "use": "撃てない第三国機などを識別したとき。",
+    "ex": "Contact declared NEUTRAL. (コンタクトはニュートラルと識別)",
+    "note": "後にSUSPECT/HOSTILEへ変わる可能性がある。",
+    "cat": "戦闘・対空"
+   },
+   {
+    "id": "new_picture",
+    "term": "NEW PICTURE",
+    "yomi": "ニューピクチャー",
+    "mean": "状況が大きく変化し、 過去のPICTUREが無効になったため 新しい全体状況説明を行う。",
+    "use": "敵配置が変わり、 古いピクチャーが通用しなくなったとき。",
+    "ex": "NEW PICTURE, standby. (新規ピクチャー、待機)",
+    "note": "これまでのピクチャーは破棄される前提で聞く。",
+    "cat": "戦闘・共通"
+   },
+   {
+    "id": "no_factor",
+    "term": "NO FACTOR",
+    "yomi": "ノーファクター",
+    "mean": "指定脅威やグループが 当面の脅威ではない距離・条件にある。",
+    "use": "遠距離や逆方向で脅威にならないと 判断できるとき。",
+    "ex": "That group is NO FACTOR. (あのグループは脅威外)",
+    "note": "後で状況が変わる可能性はあるので過信しない。",
+    "cat": "戦闘・共通"
+   },
+   {
+    "id": "no_joy",
+    "term": "NO JOY",
+    "yomi": "ノー ジョイ",
+    "mean": "目標を目視未捕捉",
+    "use": "視認できない時",
+    "ex": "No joy, request vector. (視認できない、誘導を要求)",
+    "note": "“Negative contact”は電波未捕捉。区別する。",
+    "cat": "戦闘・対地"
+   },
+   {
+    "id": "notching",
+    "term": "NOTCHING (LEFT/RIGHT)",
+    "yomi": "ノッチング （レフト／ライト）",
+    "mean": "航空機が防御態勢にあり、 脅威に対して回避機動を行っている状態。",
+    "use": "RWS/TWS/ARH対処",
+    "ex": "Two notching south, chaff. (2番機は南へノッチング。チャフ投射)",
+    "note": "回避意図の宣言。高度/方位や支援要否を続報。",
+    "cat": "戦闘・対地"
+   },
+   {
+    "id": "offset",
+    "term": "OFFSET [direction]",
+    "yomi": "オフセット",
+    "mean": "現在の進入ラインから指定方向へ オフセットしたルートを取る／取らせる。",
+    "use": "攻撃軸を少しずらして 安全や効果を高めたいとき。",
+    "ex": "OFFSET right, then roll in. (右にオフセットしてからロールイン)",
+    "note": "オフセット後の再進入方向をブリーフしておく。",
+    "cat": "戦闘・対地"
+   },
+   {
+    "id": "on_station",
+    "term": "ON STATION",
+    "yomi": "オンステーション",
+    "mean": "指定空域・ポイントに到着し、 任務遂行可能な待機状態にある。",
+    "use": "CAP・CASなどで所定空域に到着したとき。",
+    "ex": "ON STATION, ready for tasking. (オンステーション、任務開始準備完了)",
+    "note": "プレイタイムや燃料状態とセットで伝えると親切。",
+    "cat": "戦闘・共通"
+   },
+   {
+    "id": "out",
+    "term": "OUT [direction]",
+    "yomi": "アウト",
+    "mean": "既知の脅威に対してcold側を向く旋回を示す指示 または情報通信。 「launch-and-leave tactics」で使用され、 編隊全機が実行する。",
+    "use": "INの反対動作を示したいとき。",
+    "ex": "OUT south, rejoin west. (南へアウト、西で再集合)",
+    "note": "方向を付けないと味方と逆方向に割れる危険あり。",
+    "cat": "戦闘・対空"
+   },
+   {
+    "id": "package",
+    "term": "PACKAGE",
+    "yomi": "パッケージ",
+    "mean": "ブリーフィングされたレンジの外側に存在する、 地理的に孤立したGROUP群。",
+    "use": "交戦レンジの外側に位置する 孤立したグループを報告するとき。",
+    "ex": "PACKAGE bulls 350/45, isolated group. (パッケージ、ブルズアイから350/45、孤立グループ)",
+    "note": "一般的な「ストライクパッケージ」とは 異なるブレビティコード上の定義。",
+    "cat": "戦闘・共通"
+   },
+   {
+    "id": "pacman",
+    "term": "PACMAN",
+    "yomi": "パックマン",
+    "mean": "戦闘機が脅威隊列の端を見つけて 攻撃態勢に移行している状態。 BULLSEYE基準で位置を通報する。",
+    "use": "敵編隊の端を捕捉して 攻撃に転じる態勢に入ったとき。",
+    "ex": "Blue 44 is PACMAN 290/5. (Blue44、PACMAN位置はブルズアイから290/5)",
+    "note": "BULLSEYE基準の位置情報を必ず併記する。",
+    "cat": "戦闘・共通"
+   },
+   {
+    "id": "pancake",
+    "term": "PANCAKE",
+    "yomi": "パンケーキ",
+    "mean": "着陸、または着陸許可の要請 （理由付きの場合も）",
+    "use": "帰投や緊急で着陸したい意思を伝えるとき。",
+    "ex": "Request PANCAKE due fuel. (燃料のためPANCAKE（着陸）要請)",
+    "note": "通常のATC用語ではなく戦術側の簡略コール。",
+    "cat": "戦闘・対空"
+   },
+   {
+    "id": "passing",
+    "term": "PASSING",
+    "yomi": "パッシング",
+    "mean": "二つのグループが接近し、 すれ違いながら距離分離が変化している状況。",
+    "use": "敵群同士、 または敵と味方がすれ違い中のとき。",
+    "ex": "Groups PASSING east to west. (グループが東から西へすれ違い中)",
+    "note": "今後の配置変化を念頭に次のピクチャー更新が必要。",
+    "cat": "戦闘・対空"
+   },
+   {
+    "id": "pedro",
+    "term": "PEDRO",
+    "yomi": "ペドロ",
+    "mean": "戦闘捜索救難（CSAR）任務に従事する ヘリコプターのコールサイン。",
+    "use": "救難ヘリを指して呼びたいとき。",
+    "ex": "PEDRO inbound to pickup. (PEDRO（救難ヘリ）がピックアップ地点へ向かう)",
+    "note": "具体機種ではなく任務種別を示す呼称。",
+    "cat": "戦闘・対空"
+   },
+   {
+    "id": "picture",
+    "term": "PICTURE",
+    "yomi": "ピクチャー",
+    "mean": "現在の敵味方配備・脅威配置の 戦術ピクチャー情報を 要求／提供するコール。",
+    "use": "全体状況をAWACS等に 問い合わせ／通報したいとき。",
+    "ex": "Request PICTURE, bull reference. (ピクチャー要求、ブルズアイ基準で)",
+    "note": "特に指定なければBULLSEYE形式が標準。",
+    "cat": "戦闘・対空"
+   },
+   {
+    "id": "pigeons",
+    "term": "PIGEONS",
+    "yomi": "ピジョンズ",
+    "mean": "基地（Home Plate）への 方位/距離",
+    "use": "RTB判断/位置喪失時",
+    "ex": "Request pigeons. (ピジョンズを要求（基地方位/距離）)",
+    "note": "母港=Home Plate／艦隊=Mother。",
+    "cat": "戦闘・対地"
+   },
+   {
+    "id": "pinball",
+    "term": "PINBALL",
+    "yomi": "ピンボール",
+    "mean": "レーザー誘導兵器が母機から分離し、 指定レーザーデザインターを 正常に捕捉している状態。",
+    "use": "投下済みレーザー兵器が レーザーをしっかり“掴んでいる”とき。",
+    "ex": "PINBALL, weapon tracking laser. (ピンボール、兵器がレーザーを追尾中)",
+    "note": "レーザー喪失時は別コール（LOST等）で即報告。",
+    "cat": "戦闘・共通"
+   },
+   {
+    "id": "pitbull",
+    "term": "PITBULL",
+    "yomi": "ピットブル",
+    "mean": "ARH（Fox3）が自律誘導へ移行",
+    "use": "誘導維持からの退避判断",
+    "ex": "Pitbull, crank left. (ピットブル。左クランクへ)",
+    "note": "機種により移行条件が異なる。",
+    "cat": "戦闘・共通"
+   },
+   {
+    "id": "pitch_pitchback",
+    "term": "PITCH / PITCHBACK [left/right]",
+    "yomi": "ピッチ／ピッチバック（レフト／ライト）",
+    "mean": "機首を大きく上げてから 指定方向へヘディング反転する機動。",
+    "use": "高Gのピッチバックで反転し、 再アタックや回避を行いたいとき。",
+    "ex": "PITCHBACK right, climb then turn. (右ピッチバック、上昇してから反転)",
+    "note": "高度・速度消費が大きく、状況に応じた使用が必要。",
+    "cat": "戦闘・共通"
+   },
+   {
+    "id": "playmate",
+    "term": "PLAYMATE",
+    "yomi": "プレイメイト",
+    "mean": "同一任務に参加している 他の味方航空機／フライトの総称。",
+    "use": "別フライトを “同じ任務仲間”として指したいとき。",
+    "ex": "PLAYMATE flight, report PLAYTIME. (プレイメイト編隊、残り滞空時間を報告せよ)",
+    "note": "コールサインとは別の、任務上の呼び方。",
+    "cat": "戦闘・共通"
+   },
+   {
+    "id": "playtime",
+    "term": "PLAYTIME",
+    "yomi": "プレイタイム",
+    "mean": "現空域で任務支援が可能な残り時間。",
+    "use": "残り滞空時間を伝えたい時。",
+    "ex": "PLAYTIME 20 minutes. (任務可能時間残り20分)",
+    "note": "分かりやすく時間で返す。",
+    "cat": "戦闘・対空"
+   },
+   {
+    "id": "pop",
+    "term": "POP",
+    "yomi": "ポップ",
+    "mean": "1. [A/G] 空対地攻撃のための上昇を開始する。 2. [A/A] 低高度の飛行パターンから最大性能での上昇を行う。",
+    "use": "1. 空対地攻撃のための上昇を開始するとき。 2. 低高度パターンから最大性能での上昇を行うとき。",
+    "ex": "POP, attack run heading north. (ポップ、北向きで攻撃ラン)",
+    "note": "A/G用途では上昇後の攻撃軸が重要。 A/A用途では低空パターンからの離脱・再交戦準備で使用。",
+    "cat": "戦闘・共通"
+   },
+   {
+    "id": "pop_up",
+    "term": "POP-UP",
+    "yomi": "ポップアップ",
+    "mean": "1. MELDと脅威射程の間に突然出現したGROUP 2. ROEの範囲内で、FRIENDLYの防空部隊を HOSTILEの航空機から防衛するために 使用される自衛行動の基準。",
+    "use": "1. MELDと脅威射程の間に敵GROUPが突然出現したとき。 2. 防空部隊がROE範囲内で敵機への 自衛行動を取るための基準として使うとき。",
+    "ex": "POP-UP group bulls 320/10. (ポップアップグループ、ブルズアイから320/10)",
+    "note": "状況変化が早いため即共有。",
+    "cat": "戦闘・共通"
+   },
+   {
+    "id": "popcorn",
+    "term": "POPCORN",
+    "yomi": "ポップコーン",
+    "mean": "救出乗員を乗せCSARポイントから離脱中。",
+    "use": "救出済み航空機を示す時。",
+    "ex": "STING 1, POPCORN PLUS 2. (STING1、2名救出して離脱)",
+    "note": "人数など付加情報を添えることが多い。",
+    "cat": "戦闘・共通"
+   },
+   {
+    "id": "popeye",
+    "term": "POPEYE",
+    "yomi": "ポパイ",
+    "mean": "1. 雲の中、または視程が低下した状態を飛行している。 2. 大気条件によりEO/IRセンサーの視認が低下している。",
+    "use": "1. 雲中・視程低下で目視不能となったとき。 2. 大気条件によりEO/IRセンサーの視認が低下したとき。",
+    "ex": "POPEYE, no visual. (ポパイ、視認不可)",
+    "note": "衝突防止のため重要な報告。",
+    "cat": "戦闘・共通"
+   },
+   {
+    "id": "posit",
+    "term": "POSIT",
+    "yomi": "ポジット",
+    "mean": "味方位置の要求。",
+    "use": "味方位置を確認したい時。",
+    "ex": "Lead, POSIT. (リード機、位置を報告せよ)",
+    "note": "返答はBULLSEYE形式で行う。",
+    "cat": "戦闘・対地"
+   },
+   {
+    "id": "post_attack",
+    "term": "POST ATTACK",
+    "yomi": "ポストアタック",
+    "mean": "迎撃または交戦完了に従うべき進行方向、または指示。",
+    "use": "攻撃完了後に従うべき 進行方向・指示を示したいとき。",
+    "ex": "POST ATTACK, rejoin west. (攻撃後、西で再集合)",
+    "note": "直後の脅威確認が必要。",
+    "cat": "戦闘・対空"
+   },
+   {
+    "id": "post_hole",
+    "term": "POST HOLE",
+    "yomi": "ポストホール",
+    "mean": "急速な下降スパイラル降下機動。",
+    "use": "素早く高度を落とす時。",
+    "ex": "Two, POST HOLE, descending. (2番機、ポストホール、降下中)",
+    "note": "速度管理に注意。",
+    "cat": "戦闘・対空"
+   },
+   {
+    "id": "power_back",
+    "term": "POWER BACK",
+    "yomi": "パワー バック",
+    "mean": "出力を絞って減速",
+    "use": "編隊間隔の確保／進入安定化 燃料節約",
+    "ex": "Power back to two-five-zero. (出力を絞って250ノットへ)",
+    "note": "地上の“Powerback（自力後退）”とは別。 必要に応じて“Throttle back”表現も可。",
+    "cat": "戦闘・共通"
+   },
+   {
+    "id": "press",
+    "term": "PRESS",
+    "yomi": "プレス",
+    "mean": "要求された行動は承認され、 相互支援は維持される。 VISUALであることが前提。",
+    "use": "要求された行動を承認しつつ、 相互支援の継続を確認するとき。",
+    "ex": "PRESS, bandit south. (プレス、南の敵機)",
+    "note": "単純な「続行」指示ではなく、 相互支援の維持を含む承認コール。",
+    "cat": "戦闘・共通"
+   },
+   {
+    "id": "pump",
+    "term": "PUMP",
+    "yomi": "ポンプ",
+    "mean": "一旦背を向け離脱し、 後に再アタックできるよう 距離調整する離脱機動。",
+    "use": "間合いを調整したい時。",
+    "ex": "PUMP north, then recommit. (北へポンプ機動、その後再交戦)",
+    "note": "逃走ではなく戦術的離脱。",
+    "cat": "戦闘・対地"
+   },
+   {
+    "id": "push_go_preset_2",
+    "term": "PUSH / GO PRESET",
+    "yomi": "プッシュ ゴー プリセット",
+    "mean": "事前プリセット周波数へ移動",
+    "use": "周波数切替",
+    "ex": "Push two. (プリセット2へプッシュ)",
+    "note": "隊長発令→各機は番号応答（Two.等）。",
+    "cat": "戦闘・共通"
+   },
+   {
+    "id": "push_up",
+    "term": "PUSH UP",
+    "yomi": "プッシュ アップ",
+    "mean": "出力を上げて加速",
+    "use": "編隊の速度合わせ／遅れ解消 迎撃での速度確保",
+    "ex": "Two, push up to three-five-zero. (2番機、出力上げて350ノットへ)",
+    "note": "“Push（周波数変更）”と混同注意。 速度指定を併記すると誤解防止。",
+    "cat": "戦闘・共通"
+   },
+   {
+    "id": "pushing",
+    "term": "PUSHING",
+    "yomi": "プッシング",
+    "mean": "指定地点を離脱して前進中。",
+    "use": "前進開始を知らせる時。",
+    "ex": "PUSHING from anchor alpha. (アンカーαから前進中)",
+    "note": "意図を明確にする。",
+    "cat": "戦闘・共通"
+   },
+   {
+    "id": "range",
+    "term": "RANGE",
+    "yomi": "レンジ",
+    "mean": "同一方位線上に前後へ 距離を空けて並んだ2つのグループ。",
+    "use": "縦方向のグループ構成を説明したい時。",
+    "ex": "RANGE, lead group bulls 300/20. (レンジ配置、リードグループはブルズアイから300/20)",
+    "note": "LEAD/TRAILの位置関係が重要。",
+    "cat": "戦闘・共通"
+   },
+   {
+    "id": "raygun",
+    "term": "RAYGUN",
+    "yomi": "レイガン",
+    "mean": "不明機にロック中の照会 （味方確認）",
+    "use": "誤照準回避／IFF補助",
+    "ex": "Raygun, bulls 270/15, angels one-five. (照会：不明機へロック中。ブルズ270/15,高度15000ft)",
+    "note": "味方は“Buddy spike …”で応答。 ロック側は解除/継続を即判断。",
+    "cat": "戦闘・対地"
+   },
+   {
+    "id": "red",
+    "term": "RED",
+    "yomi": "レッド",
+    "mean": "燃料または武装が任務継続に不十分な状態。",
+    "use": "残量低下を報告したい時。",
+    "ex": "Fuel RED, RTB soon. (燃料レッド、間もなくRTB)",
+    "note": "基準はミッションごとに設定。",
+    "cat": "戦闘・対空"
+   },
+   {
+    "id": "reference",
+    "term": "REFERENCE [direction or heading]",
+    "yomi": "リファレンス",
+    "mean": "指定方向・針路を維持せよ。",
+    "use": "針路基準を合わせたい時。",
+    "ex": "REFERENCE 180. (針路180を取れ)",
+    "note": "大きく外れると隊形崩壊する。",
+    "cat": "戦闘・共通"
+   },
+   {
+    "id": "remington",
+    "term": "REMINGTON",
+    "yomi": "レミントン",
+    "mean": "航空機が残存している空対空兵装をすべて使い 果たしたか、あるいは使用不能状態にある。ただし、 機関砲は含まれない（搭載している場合）。",
+    "use": "機関砲・自衛用兵装のみが残っており、 それ以外の主兵装が尽きた状態を報告したいとき。",
+    "ex": "HORNET 1 is REMINGTON. (HORNET1、機関砲のみ残存)",
+    "note": "WINCHESTER（残兵装なし）とは異なり、 機関砲・自衛兵装は残存している状態。 SKOSH（ARH残弾なし）、ARIZONA（ARM残弾なし）、 BERETTA（対地兵装残弾なし）とも別概念。",
+    "cat": "戦闘・共通"
+   },
+   {
+    "id": "report",
+    "term": "REPORT",
+    "yomi": "レポート",
+    "mean": "指定事項について情報を提出せよ。",
+    "use": "必要情報を明確化したい時。",
+    "ex": "REPORT fuel and weapons. (燃料と兵装を報告せよ)",
+    "note": "要求内容を明確にする。",
+    "cat": "戦闘・対空"
+   },
+   {
+    "id": "reported",
+    "term": "REPORTED [information]",
+    "yomi": "リポーテッド",
+    "mean": "提供した情報は、 外部ソースから得られたものである。",
+    "use": "自機で確認していない、 外部ソースから得た情報を共有するとき。",
+    "ex": "REPORTED hostile, bulls 320/15. (他からの報告：ブルズ320/15にホスタイル)",
+    "note": "自機センサーで確認した情報ではないことを 明示するためのコール。 確度は外部ソースに依存。",
+    "cat": "戦闘・対空"
+   },
+   {
+    "id": "reset",
+    "term": "RESET",
+    "yomi": "リセット",
+    "mean": "事前に指示された位置または作戦区域へ進出せよ。",
+    "use": "事前にブリーフィングされた 位置・作戦区域へ進出するよう指示するとき。",
+    "ex": "Reset to CAP alpha. (CAPアルファ位置へ進出せよ)",
+    "note": "事前ブリーフでRESET位置を共有しておく必要がある。",
+    "cat": "戦闘・共通"
+   },
+   {
+    "id": "retrograde",
+    "term": "RETROGRADE (ING)",
+    "yomi": "レトログレード",
+    "mean": "脅威に対抗しつつ前線から計画的に後退中。",
+    "use": "戦術的後退を行う時。",
+    "ex": "RETROGRADING west. (西へ計画的後退中)",
+    "note": "無秩序退避とは異なる。",
+    "cat": "戦闘・共通"
+   },
+   {
+    "id": "rifle",
+    "term": "RIFLE",
+    "yomi": "ライフル",
+    "mean": "短距離（100NM未満）の対地兵器の使用通告",
+    "use": "誤射防止・安全共有",
+    "ex": "Rifle, north target. (AGM発射。北側目標)",
+    "note": "方向/脅威名を添える。",
+    "cat": "戦闘・共通"
+   },
+   {
+    "id": "rolex",
+    "term": "ROLEX",
+    "yomi": "ロレックス",
+    "mean": "作戦タイムラインを指定分だけ遅らせる。",
+    "use": "タイムシフトが必要な時。",
+    "ex": "ROLEX plus 10. (タイムラインを10分遅延)",
+    "note": "常に遅らせる方向のみ。",
+    "cat": "戦闘・対空"
+   },
+   {
+    "id": "rollout",
+    "term": "ROLLOUT",
+    "yomi": "ロールアウト",
+    "mean": "旋回を終えて 水平（バンク0°）に戻し、 所定の方位・コースに乗る",
+    "use": "編隊内の姿勢・方位合わせ 手順フロー中の合図",
+    "ex": "Roll out heading two-seven-zero. （旋回終了。方位270で安定）",
+    "note": "誤解回避のため、完了報告はOn heading 270 / Established final などの定型表現で言い換えるのも有効",
+    "cat": "戦闘・対空"
+   },
+   {
+    "id": "rooster",
+    "term": "ROOSTER",
+    "yomi": "ルースター",
+    "mean": "敵側の対レーダーミサイル（ARM）を指す呼称。",
+    "use": "敵ARMの存在を共有したい時。",
+    "ex": "ROOSTER active north. (敵ARM、北で活動中)",
+    "note": "特定機種名ではなくARM全般の呼称。",
+    "cat": "戦闘・共通"
+   },
+   {
+    "id": "sam",
+    "term": "SAM [direction]",
+    "yomi": "サム",
+    "mean": "飛翔中の地対空ミサイルを視認した／発射点を確認した。",
+    "use": "目視でSAMを確認した時。",
+    "ex": "SAM south! (南にSAM！)",
+    "note": "方向を即付けることが重要。",
+    "cat": "戦闘・共通"
+   },
+   {
+    "id": "same",
+    "term": "SAME",
+    "yomi": "セイム",
+    "mean": "送られた情報と同一の認識を保持している。",
+    "use": "共有情報に同意する時。",
+    "ex": "SAME as briefed. (ブリーフィング通り、同認識)",
+    "note": "詳細の再確認は別に必要。",
+    "cat": "戦闘・共通"
+   },
+   {
+    "id": "sandwiched",
+    "term": "SANDWICHED",
+    "yomi": "サンドウィッチド",
+    "mean": "自機が複数脅威に挟まれている状態。",
+    "use": "前後左右から脅威に挟まれた時。",
+    "ex": "SANDWICHED, need help! (挟撃される、支援要請！)",
+    "note": "非常に危険な状況。",
+    "cat": "戦闘・共通"
+   },
+   {
+    "id": "saunter",
+    "term": "SAUNTER",
+    "yomi": "サンター",
+    "mean": "最大の航続時間を得られる速度で飛行せよ。",
+    "use": "燃料節約や滞空時間延長時。",
+    "ex": "SAUNTER to station. (持久速度でステーションへ)",
+    "note": "急ぎではない任務時に使用。",
+    "cat": "戦闘・共通"
+   },
+   {
+    "id": "scan",
+    "term": "SCAN",
+    "yomi": "スキャン",
+    "mean": "指定セクターを捜索し、 確認したCONTACTを報告せよ。",
+    "use": "特定範囲の捜索を行う時。",
+    "ex": "SCAN north sector. (北セクターを捜索せよ)",
+    "note": "過剰報告を避け、必要情報のみ。",
+    "cat": "戦闘・共通"
+   },
+   {
+    "id": "scorpion",
+    "term": "SCORPION",
+    "yomi": "スコーピオン",
+    "mean": "敵の携帯式防空ミサイルシステム （MANPADS）",
+    "use": "MANPADS脅威を知らせたい時。",
+    "ex": "SCORPION west ridge! (西の尾根にMANPADS！)",
+    "note": "方向即報告が重要。",
+    "cat": "戦闘・対空"
+   },
+   {
+    "id": "scram",
+    "term": "SCRAM [direction]",
+    "yomi": "スクラム",
+    "mean": "指定方向へ即時退避せよ。 味方資産への危険。",
+    "use": "即離脱が必要な時。",
+    "ex": "SCRAM east, now! (即時東へ退避！)",
+    "note": "絶対優先の退避指示。",
+    "cat": "戦闘・対地"
+   },
+   {
+    "id": "scramble",
+    "term": "SCRAMBLE",
+    "yomi": "スクランブル",
+    "mean": "可能な限り速やかに離陸せよ。",
+    "use": "即応発進指示。",
+    "ex": "SCRAMBLE, intercept bogey north. (緊急発進、北の不明機を迎撃せよ)",
+    "note": "ATCではなく戦術側のコール。",
+    "cat": "戦闘・共通"
+   },
+   {
+    "id": "sead",
+    "term": "SEAD",
+    "yomi": "シード",
+    "mean": "敵防空網制圧任務。",
+    "use": "敵SAM網を攻撃・無力化する任務を指す時。",
+    "ex": "Execute SEAD, target SA-6 north. (SEAD実施、北のSA-6を目標)",
+    "note": "事前にブリーフィングされた任務を 実施せよという指示コールであり、 単なる任務名の呼称ではない。",
+    "cat": "戦闘・共通"
+   },
+   {
+    "id": "separate",
+    "term": "SEPARATE",
+    "yomi": "セパレート",
+    "mean": "特定の交戦から離脱中。 再び交戦に戻るかどうかは不明。",
+    "use": "特定の交戦・攻撃・作戦から離脱し、 再交戦の意図が不明な状態を示すとき。",
+    "ex": "Two, SEPARATE south. (2番機、南へセパレート)",
+    "note": "味方機間の間隔確保（SEPARATION） とは別の意味。",
+    "cat": "戦闘・共通"
+   },
+   {
+    "id": "separation",
+    "term": "SEPARATION",
+    "yomi": "セパレーション",
+    "mean": "1.2つのGROUPS間の隔間を問い合わせる要求。 応答には後続GROUPSの 間隔・高度・補足情報が含まれる。 2. (距離／方位)SEPARATION：もしGROUPSおよびラベル内での 関係が定義されていなかった場合、 またはGROUPS間の関係が変化した場合に、 GROUPSの位置関係とその間隔を示す。",
+    "use": "GROUPS同士の隔間を 確認・報告したいとき。",
+    "ex": "Separation increasing. (GROUPS間の間隔が拡大中)",
+    "note": "数値があればなお良い。",
+    "cat": "戦闘・対空"
+   },
+   {
+    "id": "set",
+    "term": "SET",
+    "yomi": "セット",
+    "mean": "速度/高度/針路の設定指示",
+    "use": "編隊管理・計器合わせ",
+    "ex": "Set three-zero-zero knots. (速度300ノットにセット)",
+    "note": "Check=確認、Set=値合わせ。",
+    "cat": "戦闘・共通"
+   },
+   {
+    "id": "shack",
+    "term": "SHACK",
+    "yomi": "シャック",
+    "mean": "対地目標に直撃、または 所要精度内での有効命中",
+    "use": "投下/射撃後、自機または オブザーバが命中確認できたとき",
+    "ex": "Shack target, Bunker three. (ターゲット直撃、バンカー３)",
+    "note": "空対地の一般的な命中報告。確信が弱ければ “Good hits” や “Possible shack” のようにトーンを落とす。",
+    "cat": "戦闘・対空"
+   },
+   {
+    "id": "shoot",
+    "term": "SHOOT",
+    "yomi": "シュート",
+    "mean": "指定武器で攻撃せよ",
+    "use": "射撃実施の明確な指示。",
+    "ex": "SHOOT bandit north. (北の敵機を撃て)",
+    "note": "誤射防止のためターゲット明示。",
+    "cat": "戦闘・共通"
+   },
+   {
+    "id": "shooter",
+    "term": "SHOOTER",
+    "yomi": "シューター",
+    "mean": "特定目標への射撃・交戦責任を持つ機。",
+    "use": "担当射手を示す時。",
+    "ex": "Two is SHOOTER. (2番機が射手担当)",
+    "note": "SORT/SORTEDと併用が多い。",
+    "cat": "戦闘・対地"
+   },
+   {
+    "id": "shot",
+    "term": "SHOT",
+    "yomi": "ショット",
+    "mean": "対地射撃を実施した（弾丸が発射された）。",
+    "use": "地対地射撃を実施したことを報告するとき。",
+    "ex": "SHOT, splash in three zero. (射撃、着弾30秒後)",
+    "note": "武器種は場合により添える。",
+    "cat": "戦闘・対地"
+   },
+   {
+    "id": "singer",
+    "term": "SINGER",
+    "yomi": "シンガー",
+    "mean": "レーダー警戒受信機が SAMの発射を示している状態。",
+    "use": "ミサイル発射を受信した時。",
+    "ex": "SINGER SA-2 west! (SAM発射、SA-2、西方向！)",
+    "note": "SAM HUNT対処が必要。",
+    "cat": "戦闘・共通"
+   },
+   {
+    "id": "single",
+    "term": "SINGLE",
+    "yomi": "シングル",
+    "mean": "単一のGROUPまたは単機。",
+    "use": "1機だけ／1グループだけの時。",
+    "ex": "SINGLE group bull 290/20. (単一グループ、ブルズアイから290/20)",
+    "note": "複数時は改めて数を報告。",
+    "cat": "戦闘・対空"
+   },
+   {
+    "id": "skosh",
+    "term": "SKOSH",
+    "yomi": "スコッシュ",
+    "mean": "アクティブレーダー誘導ミサイルを 使い切った／使用不能。",
+    "use": "AMRAAM等を撃ち切った時。",
+    "ex": "GALM2, SKOSH (GALM2、ARH残弾なし)",
+    "note": "他兵装の残数も把握必要。",
+    "cat": "戦闘・対地"
+   },
+   {
+    "id": "slapshot",
+    "term": "SLAPSHOT [type, bearing]",
+    "yomi": "スラップショット",
+    "mean": "指定脅威方向へ最善判断で 即時ARM射撃せよ。",
+    "use": "緊急SEAD時。",
+    "ex": "SLAPSHOT SA-3, 270. (即時ARM射撃、SA-3、方位270)",
+    "note": "制御権限・友軍位置の確認必須。",
+    "cat": "戦闘・対空"
+   },
+   {
+    "id": "slice_sliceback",
+    "term": "SLICE / SLICEBACK [left/right]",
+    "yomi": "スライス スライスバック",
+    "mean": "高G降下旋回で180度転換する 防御・位置調整機動。",
+    "use": "素早く降下反転したい時。",
+    "ex": "SLICEBACK right! (右へスライスバック！)",
+    "note": "速度消費が大きい。",
+    "cat": "戦闘・共通"
+   },
+   {
+    "id": "slow",
+    "term": "SLOW",
+    "yomi": "スロー",
+    "mean": "対象が100〜250ノットの比較的低速。",
+    "use": "ヘリ等の低速機識別時。",
+    "ex": "Target is SLOW. (目標は低速)",
+    "note": "VERY SLOWとは別。",
+    "cat": "戦闘・共通"
+   },
+   {
+    "id": "snap",
+    "term": "SNAP",
+    "yomi": "スナップ",
+    "mean": "戦闘機から指定GROUPに対する即時の BRAA情報を要求するコール。 BRAA形式での応答が期待される。",
+    "use": "特定グループのBRAA情報を即座に欲しいとき。",
+    "ex": "SNAP north group. (北グループのBRAAを即時通報せよ)",
+    "note": "ターン指示の意味は含まない。 BRAA情報の即時提供を求めるコールのみ。",
+    "cat": "戦闘・対地"
+   },
+   {
+    "id": "snaplock",
+    "term": "SNAPLOCK [BRAA]",
+    "yomi": "スナップロック",
+    "mean": "戦闘機が、ブリーフィングで指定された脅威範囲内で レーダー反応を得たことを示す通報。 このとき目標のアスペクトは BEAM, FLANK, または HOT であり、その目標を自機の担当とすることを示唆する。",
+    "use": "ブリーフィング指定の脅威範囲内で レーダー反応を得て、自機担当を示唆したいとき。",
+    "ex": "SNAPLOCK, bull 300/30. (スナップロック、ブルズアイから300/30)",
+    "note": "「ロック」ではなく「レーダー反応取得」。 アスペクトはBEAM/FLANK/HOTのいずれか。 BRAA形式で続報。",
+    "cat": "戦闘・対空"
+   },
+   {
+    "id": "sniper",
+    "term": "SNIPER [type, location]",
+    "yomi": "スナイパー",
+    "mean": "特定脅威レーダーにARMを使用せよ。",
+    "use": "特定脅威へのARM射撃指示。",
+    "ex": "SNIPER SA-5 north. (北のSA-5にARM射撃)",
+    "note": "射程・方向確認が必須。",
+    "cat": "戦闘・対空"
+   },
+   {
+    "id": "sort",
+    "term": "SORT",
+    "yomi": "ソート",
+    "mean": "誰がどの目標を担当するか割り当てる。",
+    "use": "割り当て作業を行う時。",
+    "ex": "SORT targets by position. (位置で目標を割り当てよ)",
+    "note": "明確な区分が必要。",
+    "cat": "戦闘・共通"
+   },
+   {
+    "id": "sorted",
+    "term": "SORTED",
+    "yomi": "ソーテッド",
+    "mean": "目標割当が完了した状態",
+    "use": "役割/割当の共有",
+    "ex": "Sorted, lead on lead. (割当完了。リードは先頭目標担当)",
+    "note": "“Sort”は割当動作、“Sorted”は状態。",
+    "cat": "戦闘・対空"
+   },
+   {
+    "id": "spike",
+    "term": "SPIKE",
+    "yomi": "スパイク",
+    "mean": "自機がロックを受けている",
+    "use": "RWR警報の共有",
+    "ex": "Spike, twelve o'clock, Su-27. (ロックされた、12時方向、Su-27)",
+    "note": "方位・脅威タイプを添える。",
+    "cat": "戦闘・対空"
+   },
+   {
+    "id": "spin",
+    "term": "SPIN",
+    "yomi": "スピン",
+    "mean": "タイミング間隔を調整するための機動を実施中／実施せよ。",
+    "use": "間隔確保や時間調整時。",
+    "ex": "SPIN left, maintain angels 20. (左へスピン、高度20000ftを維持)",
+    "note": "交差や衝突に注意。",
+    "cat": "戦闘・対空"
+   },
+   {
+    "id": "spitter",
+    "term": "SPITTER [direction]",
+    "yomi": "スピッター",
+    "mean": "指定方向へ逃走・離脱している航空機。",
+    "use": "敵が交戦域から逃げる時。",
+    "ex": "SPITTER south. (南へ離脱中の航空機)",
+    "note": "追撃可否を即判断。",
+    "cat": "戦闘・対地"
+   },
+   {
+    "id": "splash",
+    "term": "SPLASH",
+    "yomi": "スプラッシュ",
+    "mean": "撃墜/破壊確認",
+    "use": "戦果報告",
+    "ex": "Splash one bandit. (敵機1機、撃墜)",
+    "note": "Kill宣言は訓練規約に依存。",
+    "cat": "戦闘・対空"
+   },
+   {
+    "id": "split",
+    "term": "SPLIT",
+    "yomi": "スプリット",
+    "mean": "編隊を離脱し別個攻撃に向かう。",
+    "use": "フォーメーションを分けたい時。",
+    "ex": "SPLIT east/west. (東西に編隊分離)",
+    "note": "VISUAL維持が難しくなる。",
+    "cat": "戦闘・対空"
+   },
+   {
+    "id": "spread",
+    "term": "SPREAD",
+    "yomi": "スプレッド",
+    "mean": "全ての目標がFLANKまたはHOTの アスペクトを維持するGROUPの機動。",
+    "use": "敵GROUPの全機が FLANKまたはHOTのアスペクトを 維持して機動しているとき。",
+    "ex": "Group SPREAD, all hot. (グループはスプレッド、全機ホット)",
+    "note": "敵GROUPの脅威機動を示すコール。 味方編隊の横幅指示とは別概念。",
+    "cat": "戦闘・対空"
+   },
+   {
+    "id": "status",
+    "term": "STATUS [phase]",
+    "yomi": "ステータス",
+    "mean": "戦術状況・燃料・兵装状態などの報告要求。",
+    "use": "状況確認をしたい時。",
+    "ex": "Two, STATUS. (2番機、状況を報告せよ)",
+    "note": "報告形式はSOP準拠。",
+    "cat": "戦闘・対空"
+   },
+   {
+    "id": "stiff_arm",
+    "term": "STIFF ARM",
+    "yomi": "スティッフアーム",
+    "mean": "本隊や脅威に近づきすぎないよう距離保持。",
+    "use": "迎撃フローを外へずらす時。",
+    "ex": "STIFF ARM north flow. (北方向のフローへ距離保持)",
+    "note": "過度離脱に注意。",
+    "cat": "戦闘・対地"
+   },
+   {
+    "id": "stranger",
+    "term": "STRANGER",
+    "yomi": "ストレンジャー",
+    "mean": "作戦に関係しない第三者未識別機。",
+    "use": "非ミッション航空機を報告。",
+    "ex": "STRANGER east, altitude unknown. (東にストレンジャー、高度不明)",
+    "note": "敵と誤識別しない。",
+    "cat": "戦闘・共通"
+   },
+   {
+    "id": "sunrise_sunset",
+    "term": "SUNRISE / SUNSET",
+    "yomi": "サンライズ サンセット",
+    "mean": "AWACS等の稼働/非稼働",
+    "use": "広域支援状況の共有",
+    "ex": "Sunrise at 10:30Z. (10:30Zに警戒レーダー稼働開始)",
+    "note": "管制の可否を早めに共有。",
+    "cat": "戦闘・対空"
+   },
+   {
+    "id": "support",
+    "term": "SUPPORT",
+    "yomi": "サポート",
+    "mean": "支援役（監視・護衛）",
+    "use": "2機編隊の役割分担",
+    "ex": "Two, support. (2番機、支援する)",
+    "note": "Engage/Supportは明確に。",
+    "cat": "戦闘・対空"
+   },
+   {
+    "id": "suspect",
+    "term": "SUSPECT",
+    "yomi": "サスペクト",
+    "mean": "敵の可能性が高いがHOSTILEではない。",
+    "use": "ID評価上敵寄りの時。",
+    "ex": "Contact SUSPECT. (コンタクト、敵対の疑い)",
+    "note": "誤射防止のため確定は別。",
+    "cat": "戦闘・対空"
+   },
+   {
+    "id": "sweet_sour",
+    "term": "SWEET / SOUR",
+    "yomi": "スウィート／サワー",
+    "mean": "IFFやリンクの状態 （良好/不良）",
+    "use": "IFF応答・リンク健全性",
+    "ex": "Link sixteen sweet. (リンク16良好)",
+    "note": "Bent＝故障/不具合を明確化。",
+    "cat": "戦闘・対空"
+   },
+   {
+    "id": "tally",
+    "term": "TALLY",
+    "yomi": "タリー",
+    "mean": "目標を目視捕捉（敵機）",
+    "use": "空対空で視認報告",
+    "ex": "Tally Two, one o'clock high. (敵機を2機目視確認、1時方向、高高度)",
+    "note": "味方視認は“Visual”。敵は“Tally”。",
+    "cat": "戦闘・対空"
+   },
+   {
+    "id": "targeted",
+    "term": "TARGETED",
+    "yomi": "ターゲテッド",
+    "mean": "戦闘機が割り当てられたGROUPを捕捉し、 その責任を引き受けた状態を示す通報。",
+    "use": "割り当てられたGROUPを捕捉し、 自機が交戦責任を担うことを宣言したいとき。",
+    "ex": "TARGETED north group. (北グループを捕捉、担当する)",
+    "note": "SORT/SORTEDで担当割り当てられた後の 責任引き受けを示す。 LOCKED（レーダーロック）やCAPTURED（センサー捕捉） とは別概念。",
+    "cat": "戦闘・対空"
+   },
+   {
+    "id": "terminate",
+    "term": "TERMINATE",
+    "yomi": "ターミネイト",
+    "mean": "訓練機動を中止し安全状態へ。",
+    "use": "模擬戦等を終了したい時。",
+    "ex": "TERMINATE, maintain safety. (訓練終了、安全状態を維持)",
+    "note": "KNOCK IT OFFより限定的。",
+    "cat": "戦闘・対空"
+   },
+   {
+    "id": "threat",
+    "term": "THREAT",
+    "yomi": "スレット",
+    "mean": "目標割り当てを受けていない HOSTILE、BANDIT、またはBOGEYが、 FRIENDLY航空機のブリーフィングで 定められた範囲内に存在している",
+    "use": "SORT等で担当を割り当てた目標以外の脅威が、 編隊の警戒範囲内に出現したことを 警告したいとき。",
+    "ex": "THREAT BRAA 270/55,25,HOT,HOSTILE (新たな脅威、270/55、高度25000、ホット、敵機)",
+    "note": "SORTで担当割り当てた目標とは別の脅威を示すコール。",
+    "cat": "戦闘・対空"
+   },
+   {
+    "id": "tiger",
+    "term": "TIGER",
+    "yomi": "タイガー",
+    "mean": "交戦に十分な燃料・武装が残っている。",
+    "use": "コミット可能状態を報告。",
+    "ex": "Two is TIGER. (2番機、交戦可能状態)",
+    "note": "実残量の把握は別で必要。",
+    "cat": "戦闘・対空"
+   },
+   {
+    "id": "timeout",
+    "term": "TIMEOUT",
+    "yomi": "タイムアウト",
+    "mean": "1. 発射機が、有効なBVR射撃パラメータが消滅したことを確認し、 ミサイルが終末段階に到達したと判断した状態。(A/A) 2. 弾薬の着弾が視認不能で、確認できず、 かつ飛翔時間が経過した状態。(A/G)",
+    "use": "ミサイルの目標到達時刻になったことを 知らせるとき",
+    "ex": "GALM2, TIMEOUT…TRASHED (GALM2、ARHがタイムアウト…回避された)",
+    "note": "PITBULL（自律誘導開始）後に到達する射撃評価のタイミング。 直後にSPLASH（命中）／TRASHED（外れ）等の 結果コールが続き、必要に応じて再攻撃判断に移る。",
+    "cat": "戦闘・共通"
+   },
+   {
+    "id": "track",
+    "term": "TRACK [direction]",
+    "yomi": "トラック",
+    "mean": "1. [A/A] GROUPまたはCONTACTSの飛行/移動方向。 2. [A/S] [S/S] 特定の対象または地域を、センサーまたは目視で監視 し続ける責任をアセットに割り当てる指示通報。 3. [A/S] 回転翼機に対する指示通報で、レーストラック航法を 確立せよという意味。 4. [A/S] [AIR-MAR] 移動中の車両またはCONTACTの 進行方向を示す情報通信。",
+    "use": "1. 目標の移動方向を共有したいとき 2. 特定対象の監視責任を割り当てたいとき 3. 回転翼機にレーストラック航法を指示したいとき 4. 移動車両の進行方向を通報したいとき",
+    "ex": "LEAD GROUP TRACK RIGHT. (先頭集団、右方向へ向かっている)",
+    "note": "文脈により4つの意味があるため、 付加情報で区別する。TRACKING（追尾維持）とは別概念",
+    "cat": "戦闘・共通"
+   },
+   {
+    "id": "tracking_or_tracking",
+    "term": "TRACKING or [system] TRACKING",
+    "yomi": "トラッキング",
+    "mean": "①IRロックオン ②敵防空が追跡維持。",
+    "use": "ロック維持を報告。",
+    "ex": "SA-6 TRACKING me. (SA-6が自機を追尾中)",
+    "note": "種類を付けると明確。",
+    "cat": "戦闘・対空"
+   },
+   {
+    "id": "trashed",
+    "term": "TRASHED",
+    "yomi": "トラッシュ",
+    "mean": "射撃したミサイルが無力化された もしくは外れた",
+    "use": "射撃効果が出なかった事実を 射手側が共有するとき",
+    "ex": "Shot trashed./ broke lock—shot trashed. (射撃無効) / (ロックが外れた、射撃無効)",
+    "note": "「外れ」の確定共有。 次手（再コミット/再ソート/プレスorポンプ）に即移る。",
+    "cat": "戦闘・対空"
+   },
+   {
+    "id": "tumbleweed",
+    "term": "TUMBLEWEED",
+    "yomi": "タンブルウィード",
+    "mean": "状況認識が制限される、 または喪失した際に行う情報要求通信 （例：NO JOY、BLIND）。",
+    "use": "状況認識を喪失し、 ピクチャー等の情報を要求したいとき。",
+    "ex": "TUMBLEWEED, request picture. (状況認識喪失、現況要求)",
+    "note": "嘘は危険、必ず正直に報告。",
+    "cat": "戦闘・共通"
+   },
+   {
+    "id": "vector",
+    "term": "VECTOR [heading]",
+    "yomi": "ベクター",
+    "mean": "指定針路へ進路変更せよ。",
+    "use": "適切な進路を指示する時。",
+    "ex": "VECTOR 270. (針路270へ変更)",
+    "note": "即応性が必要。",
+    "cat": "戦闘・対空"
+   },
+   {
+    "id": "very_fast",
+    "term": "VERY FAST",
+    "yomi": "ベリーファスト",
+    "mean": "速度900kt以上／M1.5以上の非常に高速。",
+    "use": "高速目標識別時。",
+    "ex": "Target VERY FAST. (目標は超高速)",
+    "note": "速度区分を誤らない。",
+    "cat": "戦闘・対空"
+   },
+   {
+    "id": "very_slow",
+    "term": "VERY SLOW",
+    "yomi": "ベリースロー",
+    "mean": "100kt未満の非常に低速。",
+    "use": "低速機識別時。",
+    "ex": "Target VERY SLOW. (目標は極低速)",
+    "note": "SLOWと区別。",
+    "cat": "戦闘・共通"
+   },
+   {
+    "id": "visual",
+    "term": "VISUAL",
+    "yomi": "ビジュアル",
+    "mean": "FRIENDLYの航空機、地上位置、 または艦艇を視認した状態。BLINDの反対。",
+    "use": "味方の航空機・地上位置・艦艇を 視認したことを報告するとき。",
+    "ex": "Visual Two. (2番機を視認した)",
+    "note": "敵機には使わない（敵は“Tally”）。",
+    "cat": "戦闘・対空"
+   },
+   {
+    "id": "what_luck",
+    "term": "WHAT LUCK",
+    "yomi": "ワットラック",
+    "mean": "任務の結果を問い合わせる。",
+    "use": "成果を尋ねたい時。",
+    "ex": "WHAT LUCK on strike? (打撃任務の結果は？)",
+    "note": "無線量に注意。",
+    "cat": "戦闘・共通"
+   },
+   {
+    "id": "what_state",
+    "term": "WHAT STATE",
+    "yomi": "ワットステート",
+    "mean": "残燃料・ミサイル数などの問い合わせ。",
+    "use": "兵装および燃料の残量確認時。",
+    "ex": "Two, WHAT STATE? (2番機、状態は？)",
+    "note": "返答はSOP準拠。",
+    "cat": "戦闘・共通"
+   },
+   {
+    "id": "winchester",
+    "term": "WINCHESTER",
+    "yomi": "ウィンチェスター",
+    "mean": "弾薬ゼロ（兵装切れ）",
+    "use": "継戦可否の判断共有",
+    "ex": "Winchester Fox-3./Winchester Missiles (ARHミサイルは残弾ゼロ)/(ミサイル残弾ゼロ)",
+    "note": "燃料（Joker/Bingo）と併せて判断。",
+    "cat": "戦闘・対空"
+   },
+   {
+    "id": "yellow",
+    "term": "YELLOW",
+    "yomi": "イエロー",
+    "mean": "任務継続に不十分になりつつある燃料・兵装状態。",
+    "use": "残量低下報告。",
+    "ex": "Fuel YELLOW. (燃料イエロー)",
+    "note": "基準は任務計画で定める。",
+    "cat": "戦闘・対空"
+   }
+  ],
+  "words": [
+   {
+    "id": "runway",
+    "en": "runway",
+    "ja": "滑走路",
+    "desc": "離着陸する道"
+   },
+   {
+    "id": "taxi",
+    "en": "taxi",
+    "ja": "タキシー",
+    "desc": "地上を自分で走って移動すること"
+   },
+   {
+    "id": "holdshort",
+    "en": "hold short",
+    "ja": "手前で止まって",
+    "desc": "滑走路などに入らず、手前で止まる"
+   },
+   {
+    "id": "holdpos",
+    "en": "hold position",
+    "ja": "その場で待って",
+    "desc": "今いる場所で止まる"
+   },
+   {
+    "id": "holdoutside",
+    "en": "hold outside the pattern",
+    "ja": "",
+    "desc": "基地の周りを回る経路の外で待つ"
+   },
+   {
+    "id": "parking",
+    "en": "apron",
+    "ja": "エプロン",
+    "desc": "機体を止めておく場所(駐機場)"
+   },
+   {
+    "id": "clearance",
+    "en": "clearance",
+    "ja": "出発の許可",
+    "desc": "目的地まで飛ぶ許可"
+   },
+   {
+    "id": "cto",
+    "en": "cleared for takeoff",
+    "ja": "離陸を許可します",
+    "desc": "離陸してよい"
+   },
+   {
+    "id": "ctl",
+    "en": "cleared to land",
+    "ja": "着陸を許可します",
+    "desc": "着陸してよい"
+   },
+   {
+    "id": "ready",
+    "en": "request takeoff",
+    "ja": "離陸の許可を求めます",
+    "desc": "滑走路の手前で、離陸の許可を頼む"
+   },
+   {
+    "id": "airborne",
+    "en": "airborne",
+    "ja": "",
+    "desc": "地面を離れた"
+   },
+   {
+    "id": "climbmaintain",
+    "en": "climb and maintain",
+    "ja": "",
+    "desc": "その高度まで上がって、保つ"
+   },
+   {
+    "id": "maintain",
+    "en": "maintain",
+    "ja": "",
+    "desc": "今の状態を保つ"
+   },
+   {
+    "id": "initial",
+    "en": "initial",
+    "ja": "イニシャル",
+    "desc": "滑走路の延長線上の、着陸の入口。ここで報告する"
+   },
+   {
+    "id": "break",
+    "en": "breaking",
+    "ja": "ブレイク開始",
+    "desc": "滑走路の真上で、急旋回を始める"
+   },
+   {
+    "id": "final",
+    "en": "on final",
+    "ja": "ファイナル",
+    "desc": "滑走路へまっすぐ向かう最後の区間"
+   },
+   {
+    "id": "straightin",
+    "en": "straight-in",
+    "ja": "直線進入",
+    "desc": "旋回せず、まっすぐ降りる着陸"
+   },
+   {
+    "id": "overhead",
+    "en": "overhead approach",
+    "ja": "オーバーヘッドアプローチ",
+    "desc": "滑走路の上を通ってから、回り込む着陸(軍で一般的)"
+   },
+   {
+    "id": "lowapp",
+    "en": "low approach",
+    "ja": "ローパス",
+    "desc": "着陸せず、低く通り過ぎる"
+   },
+   {
+    "id": "goaround",
+    "en": "go around",
+    "ja": "着陸をやり直して",
+    "desc": "着陸をやめて、上昇する"
+   },
+   {
+    "id": "goingaround",
+    "en": "going around",
+    "ja": "着陸をやり直します",
+    "desc": "着陸をやめて、上昇している"
+   },
+   {
+    "id": "pattern",
+    "en": "pattern",
+    "ja": "",
+    "desc": "基地の周りを回る決まった経路"
+   },
+   {
+    "id": "contact",
+    "en": "contact",
+    "ja": "連絡してください",
+    "desc": "次の局へ周波数を変えて話す"
+   },
+   {
+    "id": "push",
+    "en": "push",
+    "ja": "切り替え",
+    "desc": "周波数を変える(編隊の中で使う)"
+   },
+   {
+    "id": "squawk",
+    "en": "squawk",
+    "ja": "スコーク",
+    "desc": "機体を見分ける 4 桁の番号"
+   },
+   {
+    "id": "bullseye",
+    "en": "bullseye",
+    "ja": "ブルズアイ",
+    "desc": "全員が基準にする地図上の 1 点"
+   },
+   {
+    "id": "heading",
+    "en": "heading",
+    "ja": "方位",
+    "desc": "機首の向き"
+   },
+   {
+    "id": "bearing",
+    "en": "bearing",
+    "ja": "",
+    "desc": "相手や場所のある方向"
+   },
+   {
+    "id": "feet",
+    "en": "feet",
+    "ja": "メートル",
+    "desc": "高度の単位(日本語の文ではメートル)"
+   },
+   {
+    "id": "miles",
+    "en": "miles",
+    "ja": "マイル",
+    "desc": "距離の単位"
+   },
+   {
+    "id": "traffic",
+    "en": "traffic",
+    "ja": "別の機体",
+    "desc": "ほかの機体"
+   },
+   {
+    "id": "position",
+    "en": "position",
+    "ja": "位置",
+    "desc": "いる場所"
+   },
+   {
+    "id": "request",
+    "en": "request",
+    "ja": "",
+    "desc": "〜をお願いします"
+   },
+   {
+    "id": "report",
+    "en": "report",
+    "ja": "",
+    "desc": "〜したら知らせて"
+   },
+   {
+    "id": "roger",
+    "en": "roger",
+    "ja": "了解",
+    "desc": "聞き取れた(実施するかは含まない)"
+   },
+   {
+    "id": "wilco",
+    "en": "wilco",
+    "ja": "",
+    "desc": "了解し、そのとおり実施する"
+   },
+   {
+    "id": "copy",
+    "en": "copy",
+    "ja": "",
+    "desc": "聞き取れた"
+   },
+   {
+    "id": "unable",
+    "en": "unable",
+    "ja": "",
+    "desc": "できない"
+   },
+   {
+    "id": "sayagain",
+    "en": "say again",
+    "ja": "もう一度",
+    "desc": "もう一度言って"
+   },
+   {
+    "id": "standby",
+    "en": "stand by",
+    "ja": "待ってください",
+    "desc": "少し待って"
+   },
+   {
+    "id": "radiocheck",
+    "en": "radio check",
+    "ja": "無線の確認",
+    "desc": "聞こえるかの確認"
+   },
+   {
+    "id": "loud",
+    "en": "loud and clear",
+    "ja": "よく聞こえます",
+    "desc": "はっきり聞こえる"
+   },
+   {
+    "id": "flightof",
+    "en": "flight of",
+    "ja": "機編隊",
+    "desc": "〜機の編隊"
+   },
+   {
+    "id": "checkin",
+    "en": "check in",
+    "ja": "点呼",
+    "desc": "聞こえているか、順番に答える"
+   },
+   {
+    "id": "rejoin",
+    "en": "rejoin",
+    "ja": "集合",
+    "desc": "編隊に集まる"
+   },
+   {
+    "id": "visual",
+    "en": "visual",
+    "ja": "見えています",
+    "desc": "味方が見えている"
+   },
+   {
+    "id": "blind",
+    "en": "blind",
+    "ja": "見失いました",
+    "desc": "味方が見えない"
+   },
+   {
+    "id": "bingo",
+    "en": "bingo fuel",
+    "ja": "ビンゴ",
+    "desc": "帰投に必要な最低限の燃料。着いたら、すぐ帰投する"
+   },
+   {
+    "id": "minfuel",
+    "en": "minimum fuel",
+    "ja": "",
+    "desc": "燃料が少ない(優先してほしい)"
+   },
+   {
+    "id": "rtb",
+    "en": "RTB",
+    "ja": "帰投",
+    "desc": "基地へ帰る(Return To Base)"
+   },
+   {
+    "id": "mayday",
+    "en": "mayday",
+    "ja": "メーデー",
+    "desc": "緊急事態。3 回言う"
+   },
+   {
+    "id": "emergency",
+    "en": "emergency",
+    "ja": "緊急事態",
+    "desc": "緊急事態"
+   },
+   {
+    "id": "lineup",
+    "en": "line up and wait",
+    "ja": "滑走路に入って待機",
+    "desc": "滑走路に入って、離陸の許可を待つ"
+   },
+   {
+    "id": "base",
+    "en": "turning base",
+    "ja": "ベースターン開始",
+    "desc": "最後の旋回を始める"
+   },
+   {
+    "id": "pigeons",
+    "en": "pigeons",
+    "ja": "基地への方位と距離",
+    "desc": "基地までの方位と距離"
+   },
+   {
+    "id": "calm",
+    "en": "wind calm",
+    "ja": "風は静穏",
+    "desc": "風がほとんど無い"
+   },
+   {
+    "id": "goodluck",
+    "en": "good luck",
+    "ja": "健闘を祈る",
+    "desc": "別れのあいさつ"
+   }
+  ],
+  "atc": [
+   {
+    "id": "c.call",
+    "ja": "{S}、{C}。{X}",
+    "en": "{S}, {C}, {X}"
+   },
+   {
+    "id": "c.sayalt",
+    "ja": "{A} への変更を要請します",
+    "en": "request {A}"
+   },
+   {
+    "id": "c.saypos",
+    "ja": "位置、{B}",
+    "en": "Position, {B}"
+   },
+   {
+    "id": "c.saytaxi",
+    "ja": "{F}、タキシングを要請します",
+    "en": "{F}, request taxi"
+   },
+   {
+    "id": "c.standby",
+    "ja": "{C}、少し待ってください。",
+    "en": "{C}, stand by."
+   },
+   {
+    "id": "c.roger",
+    "ja": "{C}、了解。",
+    "en": "{C}, roger."
+   },
+   {
+    "id": "c.holdpos",
+    "ja": "{C}、その場で待ってください。",
+    "en": "{C}, hold position."
+   },
+   {
+    "id": "c.negative",
+    "ja": "{C}、違います。もう一度言います。{X}",
+    "en": "{C}, negative. I say again: {X}"
+   },
+   {
+    "id": "c.unknown",
+    "ja": "{C}、{S}。聞き取れません。再送してください。",
+    "en": "{C}, {S}, unreadable, say again."
+   },
+   {
+    "id": "c.again",
+    "ja": "{C}、再送してください。",
+    "en": "{C}, say again."
+   },
+   {
+    "id": "c.none",
+    "ja": "まだ何も伝えていません。",
+    "en": "No previous transmission."
+   },
+   {
+    "id": "c.rcheck",
+    "ja": "{C}、{S}。よく聞こえます。",
+    "en": "{C}, {S}, loud and clear."
+   },
+   {
+    "id": "c.wrong",
+    "ja": "{C}、それは {T} の担当です。{FQ} に合わせてください。",
+    "en": "{C}, contact {T} on {FQ} for that."
+   },
+   {
+    "id": "c.clr",
+    "ja": "{C}、出発を許可します。離陸後は {A} まで上昇、連絡先は {T} {FQ}。スコーク {Q}。準備ができたら、{NX}",
+    "en": "{C}, cleared as filed. After departure climb {A}, contact {T}, {FQ}. Squawk {Q}. When ready, {NX}"
+   },
+   {
+    "id": "c.clr2",
+    "ja": "タキシングを要請してください。",
+    "en": "Request taxi."
+   },
+   {
+    "id": "c.taxi",
+    "ja": "{C}、{F}{R}までタキシーしてください。滑走路の手前で待機。{Q}",
+    "en": "{C}, {F} taxi to {R}, hold short. {Q}"
+   },
+   {
+    "id": "c.taxi2",
+    "ja": "前に {N} 組います。",
+    "en": "{N} ahead of you."
+   },
+   {
+    "id": "c.holdpt",
+    "ja": "{C}、了解。{NX}",
+    "en": "{C}, roger. {NX}"
+   },
+   {
+    "id": "c.holdpt2",
+    "ja": "離陸の許可を要請してください。",
+    "en": "Request takeoff when ready."
+   },
+   {
+    "id": "c.wait",
+    "ja": "{C}、{R}の手前で待機。離陸は {N} 番目です。",
+    "en": "{C}, hold short of {R}. You are number {N} for takeoff."
+   },
+   {
+    "id": "c.cto",
+    "ja": "{C}、{F}{R}での離陸を許可します。風は静穏。離陸後は上昇し、600 メートルを維持してください。",
+    "en": "{C}, {F} {R}, cleared for takeoff. Wind calm. After departure, climb and maintain 2000 feet."
+   },
+   {
+    "id": "c.airborne",
+    "ja": "{C}、了解。{NX}",
+    "en": "{C}, copy. {NX}"
+   },
+   {
+    "id": "c.airborne2",
+    "ja": "健闘を祈る。",
+    "en": "Good luck."
+   },
+   {
+    "id": "c.depin",
+    "ja": "{C}、了解。上昇して {A} を維持。{NX}健闘を祈る。",
+    "en": "{C}, copy, climb and maintain {A}. {NX} Good luck."
+   },
+   {
+    "id": "c.depin2",
+    "ja": "{C}、了解。上昇して {A} を維持。健闘を祈る。",
+    "en": "{C}, copy, climb and maintain {A}. Good luck."
+   },
+   {
+    "id": "c.ovh",
+    "ja": "{C}、インバウンド了解。{R}へのオーバーヘッドアプローチを許可します。{H}着陸の順番は {N} 番目です。{NX}",
+    "en": "{C}, inbound copy. Cleared for the overhead approach {R}. {H} You are number {N}. {NX}"
+   },
+   {
+    "id": "c.str",
+    "ja": "{C}、インバウンド了解。{R}への直線進入を許可します。{H}着陸の順番は {N} 番目です。{NX}",
+    "en": "{C}, inbound copy. Cleared for the straight-in approach {R}. {H} You are number {N}. {NX}"
+   },
+   {
+    "id": "c.low",
+    "ja": "{C}、{R}、ローパスを受け付けました。{H}順番は {N} 番目です。{NX}",
+    "en": "{C}, {R}, low approach, sequence. {H} You are number {N}. {NX}"
+   },
+   {
+    "id": "c.hdg",
+    "ja": "方位 {VB}、標高 {E}。",
+    "en": "Heading {VB}, elevation {E}."
+   },
+   {
+    "id": "c.rep",
+    "ja": "{PT}で報告してください。",
+    "en": "Report {PT}."
+   },
+   {
+    "id": "c.repto",
+    "ja": "{PT}で {T} {FQ} に報告してください。",
+    "en": "Report {PT} to {T}, {FQ}."
+   },
+   {
+    "id": "c.ptovh",
+    "ja": "イニシャル",
+    "en": "initial"
+   },
+   {
+    "id": "c.ptstr",
+    "ja": "ファイナル",
+    "en": "final"
+   },
+   {
+    "id": "c.ptlow",
+    "ja": "ファイナル",
+    "en": "final"
+   },
+   {
+    "id": "c.init",
+    "ja": "{C}、了解。ファイナルで報告してください。",
+    "en": "{C}, roger. Report final."
+   },
+   {
+    "id": "c.late",
+    "ja": "{C}、滑走路に前の機体がいます。進入を続けて、許可を待ってください。許可が出なければ、着陸をやり直してください。",
+    "en": "{C}, traffic on the runway. Continue, expect late clearance. If not cleared, go around."
+   },
+   {
+    "id": "c.land",
+    "ja": "{C}、{R}、風は静穏。着陸を許可します。",
+    "en": "{C}, {R}, wind calm, cleared to land."
+   },
+   {
+    "id": "c.lowok",
+    "ja": "{C}、{R}、ローパスを許可します。通り過ぎたら知らせてください。",
+    "en": "{C}, {R}, cleared low pass. Report clear."
+   },
+   {
+    "id": "c.goaround",
+    "ja": "{C}、了解。まっすぐ上昇して、もう一度回ってきてください。ファイナルで報告してください。",
+    "en": "{C}, roger. Climb straight ahead, re-enter the pattern. Report final."
+   },
+   {
+    "id": "c.clear",
+    "ja": "{C}、確認しました。きれいな通過でした。",
+    "en": "{C}, roger, nice pass."
+   },
+   {
+    "id": "c.vacated",
+    "ja": "{C}、おかえりなさい。{NX}",
+    "en": "{C}, welcome back. {NX}"
+   },
+   {
+    "id": "c.vacated2",
+    "ja": "エプロンへタキシーしてください。",
+    "en": "Taxi to apron."
+   },
+   {
+    "id": "c.taxiin",
+    "ja": "{C}、エプロンへタキシーしてください。",
+    "en": "{C}, taxi to apron."
+   },
+   {
+    "id": "c.parked",
+    "ja": "{C}、了解。お疲れさまでした。",
+    "en": "{C}, roger. Good day."
+   },
+   {
+    "id": "c.cancel",
+    "ja": "{C}、取りやめ、了解しました。",
+    "en": "{C}, roger, cancelled."
+   },
+   {
+    "id": "c.emg",
+    "ja": "{C}、緊急事態、了解。最優先で{R}を空けます。全機、{C} の進入を優先してください。",
+    "en": "{C}, roger your emergency. {R} is yours, all other traffic hold."
+   },
+   {
+    "id": "c.info",
+    "ja": "{S}、{R}{H}。離陸待ち {N}、着陸待ち {M}、{U}。",
+    "en": "{S}, {R}{H}. {N} for departure, {M} inbound, {U}."
+   },
+   {
+    "id": "c.info2",
+    "ja": "、方位 {VB}、長さ {L} メートル、標高 {E}",
+    "en": ", heading {VB}, length {L} meters, elevation {E}"
+   },
+   {
+    "id": "c.use",
+    "ja": "使用中",
+    "en": "in use"
+   },
+   {
+    "id": "c.free",
+    "ja": "空いています",
+    "en": "clear"
+   },
+   {
+    "id": "c.checkin",
+    "ja": "{C}、{S}、了解しました。ときどき、ブルズアイからの位置を報告してください。",
+    "en": "{C}, {S}, loud and clear. Report your position from bullseye from time to time."
+   },
+   {
+    "id": "c.askalt",
+    "ja": "{C}、希望の高度を伝えてください。",
+    "en": "{C}, say requested altitude."
+   },
+   {
+    "id": "c.alt",
+    "ja": "{C}、{A} を維持してください。",
+    "en": "{C}, maintain {A}."
+   },
+   {
+    "id": "c.altocc",
+    "ja": "{C}、その高度は使われています。{A} を維持してください。",
+    "en": "{C}, unable, that level is occupied. Maintain {A}."
+   },
+   {
+    "id": "c.askpos",
+    "ja": "{C}、ブルズアイからの方位と距離を伝えてください。例: 270 の 40。",
+    "en": "{C}, say bearing and range from bullseye."
+   },
+   {
+    "id": "c.needpos",
+    "ja": "{C}、先に、ブルズアイからの位置を伝えてください。",
+    "en": "{C}, report your position from bullseye first."
+   },
+   {
+    "id": "c.pos",
+    "ja": "{C}、位置を確認しました。{X}",
+    "en": "{C}, copy your position. {X}"
+   },
+   {
+    "id": "c.near",
+    "ja": "近くに {X}、方位 {VB}、{VR} マイル。",
+    "en": "Traffic, {X}, bearing {VB}, {VR} miles."
+   },
+   {
+    "id": "c.old",
+    "ja": "{N} 分前の位置から、",
+    "en": "from your position {N} minutes ago,"
+   },
+   {
+    "id": "c.vec",
+    "ja": "{C}、{H}いちばん近いのは {T}、方位 {VB}、{VR} マイル。連絡先は {FQ} です。",
+    "en": "{C}, {H} nearest is {T}. Pigeons {VB}, {VR} miles. Approach on {FQ}."
+   },
+   {
+    "id": "c.nofld",
+    "ja": "{C}、飛行場の情報がありません。",
+    "en": "{C}, no airfield data."
+   },
+   {
+    "id": "c.rdv",
+    "ja": "{C}、{H}{X} は、方位 {VB}、{VR} マイル({U})。",
+    "en": "{C}, {H} {X} bears {VB}, {VR} miles, {U}."
+   },
+   {
+    "id": "c.now",
+    "ja": "今の位置",
+    "en": "current"
+   },
+   {
+    "id": "c.min",
+    "ja": "{N} 分前の位置",
+    "en": "{N} minutes old"
+   },
+   {
+    "id": "c.nordv",
+    "ja": "{C}、位置を伝えている仲間は、ほかにいません。",
+    "en": "{C}, no other positions reported."
+   },
+   {
+    "id": "c.pic",
+    "ja": "{C}、位置を伝えているのは {N} 組。{X}",
+    "en": "{C}, {N} positions. {X}"
+   },
+   {
+    "id": "c.pic1",
+    "ja": "{X} {VB} の {VR}",
+    "en": "{X} {VB} for {VR}"
+   },
+   {
+    "id": "c.freqs",
+    "ja": "{C}、{X}。",
+    "en": "{C}, {X}."
+   },
+   {
+    "id": "c.emgc",
+    "ja": "{C}、緊急事態、了解。{X}",
+    "en": "{C}, roger your emergency. {X}"
+   },
+   {
+    "id": "c.emgc2",
+    "ja": "位置を伝えてください。",
+    "en": "Report your position."
+   },
+   {
+    "id": "c.luw",
+    "ja": "{C}、{R}に進入し、ラインナップ後待機してください。",
+    "en": "{C}, line up and wait {R}."
+   },
+   {
+    "id": "s.clr",
+    "ja": "{S}、{C}。出発の許可を要請します。",
+    "en": "{S}, {C}, request clearance."
+   },
+   {
+    "id": "s.taxi",
+    "ja": "{S}、{C}、{F}エプロンに駐機中。{RT}タキシングを要請します。",
+    "en": "{S}, {C}, {F} parking at apron. Request taxi {RT}."
+   },
+   {
+    "id": "s.holdpt",
+    "ja": "{S}、{C}。{RT}手前で待機中。",
+    "en": "{S}, {C}, holding short {RT}."
+   },
+   {
+    "id": "s.ready",
+    "ja": "{S}、{C}。{RT}手前で待機中。離陸を要請します。",
+    "en": "{S}, {C}, holding short {RT}. Request takeoff."
+   },
+   {
+    "id": "s.airborne",
+    "ja": "{S}、{C}。離陸完了{Z}。では、さようなら。",
+    "en": "{S}, {C}, airborne {Z}. See you."
+   },
+   {
+    "id": "s.depin",
+    "ja": "{S}、{C}。離陸完了、上昇中{Z}。",
+    "en": "{S}, {C}, airborne, climbing {Z}."
+   },
+   {
+    "id": "s.ovh",
+    "ja": "{S}、{C}、{F}インバウンド{Z}。{RT}オーバーヘッドアプローチを要請します。",
+    "en": "{S}, {C}, {F} inbound {Z}, for overhead {RT}."
+   },
+   {
+    "id": "s.str",
+    "ja": "{S}、{C}、{F}インバウンド{Z}。{RT}直線進入を要請します。",
+    "en": "{S}, {C}, {F} inbound {Z}, for straight-in {RT}."
+   },
+   {
+    "id": "s.low",
+    "ja": "{S}、{C}。{RT}ローパスを要請します。",
+    "en": "{S}, {C}, request low pass {RT}."
+   },
+   {
+    "id": "s.init",
+    "ja": "{C}、{RT}イニシャル。",
+    "en": "{C}, initial {RT}."
+   },
+   {
+    "id": "s.brk",
+    "ja": "{C}、ブレイク開始。",
+    "en": "{C}, breaking."
+   },
+   {
+    "id": "s.base",
+    "ja": "{C}、ベースターン開始。",
+    "en": "{C}, turning base."
+   },
+   {
+    "id": "s.final",
+    "ja": "{C}、ファイナル。",
+    "en": "{C}, on final."
+   },
+   {
+    "id": "s.clear",
+    "ja": "{C}、ローパス完了。",
+    "en": "{C}, low pass complete."
+   },
+   {
+    "id": "s.vacated",
+    "ja": "{C}、滑走路{RN}を離脱済み。",
+    "en": "{C}, clear of runway {RN}."
+   },
+   {
+    "id": "s.goaround",
+    "ja": "{C}、着陸をやり直します。",
+    "en": "{C}, going around."
+   },
+   {
+    "id": "s.taxiin",
+    "ja": "{S}、{C}。滑走路{RN}を離脱済み。エプロンまでのタキシングを要請します。",
+    "en": "{S}, {C}, clear of runway {RN}, request taxi to apron."
+   },
+   {
+    "id": "s.parked",
+    "ja": "{C}、エプロンにてシャットダウン完了。",
+    "en": "{C}, shutdown complete at apron."
+   },
+   {
+    "id": "s.cancel",
+    "ja": "{S}、{C}。取りやめます。",
+    "en": "{S}, {C}, cancel request."
+   },
+   {
+    "id": "s.info",
+    "ja": "{S}、{C}。飛行場の情報を要請します。",
+    "en": "{S}, {C}, request airfield information."
+   },
+   {
+    "id": "s.checkin",
+    "ja": "{S}、{C}、{F}チェックイン{Z}。",
+    "en": "{S}, {C}, {F} checking in {Z}."
+   },
+   {
+    "id": "s.pos",
+    "ja": "{S}、{C}。位置、{B} {Z}。",
+    "en": "{S}, {C}, position, {B} {Z}."
+   },
+   {
+    "id": "s.alt",
+    "ja": "{S}、{C}。{A} への変更を要請します。",
+    "en": "{S}, {C}, request {A}."
+   },
+   {
+    "id": "s.vec",
+    "ja": "{S}、{C}。いちばん近い基地への方位と距離を要請します。",
+    "en": "{S}, {C}, request pigeons, nearest base."
+   },
+   {
+    "id": "s.rdv",
+    "ja": "{S}、{C}。いちばん近い味方への方位を要請します。",
+    "en": "{S}, {C}, request vector to nearest friendly."
+   },
+   {
+    "id": "s.pic",
+    "ja": "{S}、{C}。全体の状況を要請します。",
+    "en": "{S}, {C}, request picture."
+   },
+   {
+    "id": "s.twr",
+    "ja": "{S}、{C}。基地の周波数を教えてください。",
+    "en": "{S}, {C}, request base frequencies."
+   },
+   {
+    "id": "s.rpt",
+    "ja": "{S}、{C}。再送してください。",
+    "en": "{S}, {C}, say again."
+   },
+   {
+    "id": "s.rcheck",
+    "ja": "{S}、{C}。無線チェック。",
+    "en": "{S}, {C}, radio check."
+   },
+   {
+    "id": "s.emg",
+    "ja": "メーデー、メーデー、メーデー。{S}、{C} {Z}。",
+    "en": "Mayday, mayday, mayday. {S}, {C} {Z}."
+   },
+   {
+    "id": "s.posf",
+    "ja": "{C}。位置、{B} {Z}。",
+    "en": "{C}, position, {B} {Z}."
+   },
+   {
+    "id": "s.standby",
+    "ja": "{C}、待ってください。",
+    "en": "{C}, stand by."
+   },
+   {
+    "id": "s.unable",
+    "ja": "{C}、実施できません。",
+    "en": "{C}, unable."
+   },
+   {
+    "id": "s.zalt",
+    "ja": "、{A} を通過中",
+    "en": ", passing {A}"
+   },
+   {
+    "id": "s.zlev",
+    "ja": "、高度 {A}",
+    "en": ", {A}"
+   },
+   {
+    "id": "s.zinb",
+    "ja": "、{D} {VR} マイル",
+    "en": " from the {D}, {VR} miles"
+   },
+   {
+    "id": "s.zpos",
+    "ja": "、位置 {B}",
+    "en": ", position {B}"
+   },
+   {
+    "id": "s.zrw",
+    "ja": "{R}、",
+    "en": " {R}"
+   },
+   {
+    "id": "s.zto",
+    "ja": "{R}への",
+    "en": " to {R}"
+   },
+   {
+    "id": "s.zof",
+    "ja": "{R}の",
+    "en": " of {R}"
+   },
+   {
+    "id": "r.taxi",
+    "ja": "{R}までタキシー、滑走路の手前で待機了解。{C}。",
+    "en": "Taxi to {R}, hold short, {C}."
+   },
+   {
+    "id": "r.luw",
+    "ja": "{R}にラインナップ後待機、了解。{C}。",
+    "en": "Line up and wait {R}, {C}."
+   },
+   {
+    "id": "r.wait",
+    "ja": "{R}の手前で待機、了解。{C}。",
+    "en": "Hold short of {R}, {C}."
+   },
+   {
+    "id": "r.cto",
+    "ja": "{R}、離陸許可。{A}を維持。{C}。",
+    "en": "Cleared for takeoff {R}, climb and maintain {A}, {C}."
+   },
+   {
+    "id": "r.cto2",
+    "ja": "{R}、離陸許可。{C}。",
+    "en": "Cleared for takeoff {R}, {C}."
+   },
+   {
+    "id": "r.ovh",
+    "ja": "{R}、オーバーヘッドアプローチ許可。イニシャルで報告する。{C}。",
+    "en": "Cleared for the overhead approach {R}, will report initial, {C}."
+   },
+   {
+    "id": "r.str",
+    "ja": "{R}、直線進入許可。ファイナルで報告する。{C}。",
+    "en": "Cleared for the straight-in approach {R}, will report final, {C}."
+   },
+   {
+    "id": "r.low",
+    "ja": "了解。ファイナルで報告する。{C}。",
+    "en": "Wilco, will report final, {C}."
+   },
+   {
+    "id": "r.lowok",
+    "ja": "{R}、ローパス許可。{C}。",
+    "en": "Cleared low pass {R}, {C}."
+   },
+   {
+    "id": "r.land",
+    "ja": "{R}、着陸許可。{C}。",
+    "en": "Cleared to land {R}, {C}."
+   },
+   {
+    "id": "r.apron",
+    "ja": "エプロンへタキシー、了解。{C}。",
+    "en": "Taxi to apron, {C}."
+   },
+   {
+    "id": "r.clr",
+    "ja": "{A}、{FQ}、スコーク {Q}。{C}。",
+    "en": "{A}, {FQ}, squawk {Q}, {C}."
+   },
+   {
+    "id": "r.alt",
+    "ja": "{A} を維持。{C}。",
+    "en": "Maintain {A}, {C}."
+   },
+   {
+    "id": "r.climb",
+    "ja": "上昇して {A} を維持。{C}。",
+    "en": "Climb and maintain {A}, {C}."
+   },
+   {
+    "id": "r.freq",
+    "ja": "{FQ}、了解。{C}。",
+    "en": "{FQ}, {C}."
+   },
+   {
+    "id": "r.vec",
+    "ja": "方位 {VB}、{VR} マイル、了解。{C}。",
+    "en": "{VB}, {VR} miles, {C}."
+   },
+   {
+    "id": "r.fin",
+    "ja": "了解。ファイナルで報告する。{C}。",
+    "en": "Will report final, {C}."
+   },
+   {
+    "id": "r.ga",
+    "ja": "着陸をやり直します。{C}。",
+    "en": "Going around, {C}."
+   },
+   {
+    "id": "r.hold",
+    "ja": "その場で待機、了解。{C}。",
+    "en": "Hold position, {C}."
+   },
+   {
+    "id": "r.roger",
+    "ja": "了解。{C}。",
+    "en": "Roger, {C}."
+   }
+  ],
+  "menu": [
+   {
+    "id": "m.clr",
+    "ja": "出発の許可を要請",
+    "en": "Request clearance"
+   },
+   {
+    "id": "m.taxi",
+    "ja": "タキシングを要請",
+    "en": "Request taxi"
+   },
+   {
+    "id": "m.holdpt",
+    "ja": "滑走路の手前で待機中",
+    "en": "Holding short"
+   },
+   {
+    "id": "m.ready",
+    "ja": "離陸を要請",
+    "en": "Request takeoff"
+   },
+   {
+    "id": "m.airborne",
+    "ja": "離陸完了",
+    "en": "Airborne"
+   },
+   {
+    "id": "m.depin",
+    "ja": "離陸して上昇中",
+    "en": "Airborne, climbing"
+   },
+   {
+    "id": "m.ovh",
+    "ja": "オーバーヘッドアプローチを要請",
+    "en": "Inbound for overhead"
+   },
+   {
+    "id": "m.str",
+    "ja": "直線進入を要請",
+    "en": "Inbound for straight-in"
+   },
+   {
+    "id": "m.init",
+    "ja": "イニシャル通過",
+    "en": "Initial"
+   },
+   {
+    "id": "m.final",
+    "ja": "ファイナル",
+    "en": "On final"
+   },
+   {
+    "id": "m.finallp",
+    "ja": "ファイナル(ローパス)",
+    "en": "On final, low pass"
+   },
+   {
+    "id": "m.low",
+    "ja": "ローパスを求める",
+    "en": "Request low pass"
+   },
+   {
+    "id": "m.clear",
+    "ja": "通り過ぎた",
+    "en": "Low pass complete"
+   },
+   {
+    "id": "m.vacated",
+    "ja": "滑走路を離脱",
+    "en": "Clear of runway"
+   },
+   {
+    "id": "m.goaround",
+    "ja": "着陸をやり直す",
+    "en": "Going around"
+   },
+   {
+    "id": "m.taxiin",
+    "ja": "エプロンへのタキシングを要請",
+    "en": "Request taxi to apron"
+   },
+   {
+    "id": "m.parked",
+    "ja": "シャットダウン完了",
+    "en": "Shutdown complete"
+   },
+   {
+    "id": "m.cancel",
+    "ja": "取りやめる",
+    "en": "Cancel"
+   },
+   {
+    "id": "m.info",
+    "ja": "飛行場の情報",
+    "en": "Airfield information"
+   },
+   {
+    "id": "m.checkin",
+    "ja": "通信を始める",
+    "en": "Check in"
+   },
+   {
+    "id": "m.alt",
+    "ja": "巡航高度を求める",
+    "en": "Request cruise altitude"
+   },
+   {
+    "id": "m.pos",
+    "ja": "位置を伝える(ブルズアイから)",
+    "en": "Position report"
+   },
+   {
+    "id": "m.vec",
+    "ja": "いちばん近い基地への方位と距離",
+    "en": "Request pigeons"
+   },
+   {
+    "id": "m.rdv",
+    "ja": "いちばん近い仲間への針路",
+    "en": "Vector to nearest friendly"
+   },
+   {
+    "id": "m.pic",
+    "ja": "全体の状況を要請",
+    "en": "Request picture"
+   },
+   {
+    "id": "m.twr",
+    "ja": "基地の周波数",
+    "en": "Base frequencies"
+   },
+   {
+    "id": "m.rpt",
+    "ja": "再送を要求",
+    "en": "Say again"
+   },
+   {
+    "id": "m.rcheck",
+    "ja": "無線チェック",
+    "en": "Radio check"
+   },
+   {
+    "id": "m.emg",
+    "ja": "緊急事態",
+    "en": "Declare emergency"
+   },
+   {
+    "id": "m.brk",
+    "ja": "ブレイク開始",
+    "en": "Breaking"
+   },
+   {
+    "id": "m.base",
+    "ja": "ベースターン開始",
+    "en": "Turning base"
+   }
+  ],
+  "scenes": [
+   {
+    "id": "clr",
+    "st": "del",
+    "ja": "出発の許可",
+    "en": "Clearance",
+    "wait": "1",
+    "next": "taxi"
+   },
+   {
+    "id": "taxi",
+    "st": "gnd",
+    "ja": "タキシングの要請",
+    "en": "Taxi out",
+    "wait": "1",
+    "next": "hold"
+   },
+   {
+    "id": "hold",
+    "st": "gnd",
+    "ja": "滑走路の手前に着いた",
+    "en": "Holding short",
+    "wait": "0",
+    "next": "tko"
+   },
+   {
+    "id": "taxiin",
+    "st": "gnd",
+    "ja": "着陸後、エプロンへ",
+    "en": "Taxi in",
+    "wait": "0",
+    "next": "parked"
+   },
+   {
+    "id": "parked",
+    "st": "gnd",
+    "ja": "シャットダウン完了",
+    "en": "Shutdown complete",
+    "wait": "0",
+    "next": "clr"
+   },
+   {
+    "id": "tko",
+    "st": "twr",
+    "ja": "離陸の要請",
+    "en": "Takeoff",
+    "wait": "1",
+    "next": "air"
+   },
+   {
+    "id": "air",
+    "st": "twr",
+    "ja": "離陸完了の報告",
+    "en": "Airborne",
+    "wait": "0",
+    "next": "dep"
+   },
+   {
+    "id": "init",
+    "st": "twr",
+    "ja": "イニシャル通過",
+    "en": "Initial",
+    "wait": "1",
+    "next": "brk"
+   },
+   {
+    "id": "brk",
+    "st": "twr",
+    "ja": "ブレイク開始",
+    "en": "Breaking",
+    "wait": "0",
+    "next": "base"
+   },
+   {
+    "id": "base",
+    "st": "twr",
+    "ja": "ベースターン開始",
+    "en": "Turning base",
+    "wait": "0",
+    "next": "fin"
+   },
+   {
+    "id": "fin",
+    "st": "twr",
+    "ja": "ファイナルと着陸の許可",
+    "en": "On final",
+    "wait": "1",
+    "next": "vac"
+   },
+   {
+    "id": "ga",
+    "st": "twr",
+    "ja": "着陸をやり直す",
+    "en": "Go around",
+    "wait": "0",
+    "next": "fin"
+   },
+   {
+    "id": "low",
+    "st": "twr",
+    "ja": "ローパス",
+    "en": "Low pass",
+    "wait": "1",
+    "next": "dep"
+   },
+   {
+    "id": "vac",
+    "st": "twr",
+    "ja": "滑走路を出た",
+    "en": "Clear of runway",
+    "wait": "0",
+    "next": "taxiin"
+   },
+   {
+    "id": "dep",
+    "st": "app",
+    "ja": "離陸後、上昇中",
+    "en": "Departure check-in",
+    "wait": "0",
+    "next": "ctlin"
+   },
+   {
+    "id": "ovh",
+    "st": "app",
+    "ja": "帰ってきた(回り込む着陸)",
+    "en": "Recovery, overhead",
+    "wait": "1",
+    "next": "init"
+   },
+   {
+    "id": "str",
+    "st": "app",
+    "ja": "帰ってきた(まっすぐ着陸)",
+    "en": "Recovery, straight-in",
+    "wait": "1",
+    "next": "fin"
+   },
+   {
+    "id": "ctlin",
+    "st": "ctl",
+    "ja": "巡航を始める",
+    "en": "Cruise check-in",
+    "wait": "0",
+    "next": "calt"
+   },
+   {
+    "id": "calt",
+    "st": "ctl",
+    "ja": "高度を変える",
+    "en": "Altitude change",
+    "wait": "1",
+    "next": "cpos"
+   },
+   {
+    "id": "cpos",
+    "st": "ctl",
+    "ja": "位置を伝える",
+    "en": "Position report",
+    "wait": "0",
+    "next": "rtb"
+   },
+   {
+    "id": "rtb",
+    "st": "ctl",
+    "ja": "基地へ戻る",
+    "en": "RTB",
+    "wait": "0",
+    "next": "ovh"
+   },
+   {
+    "id": "vec",
+    "st": "ctl",
+    "ja": "帰る方向を聞く",
+    "en": "Request vector",
+    "wait": "0",
+    "next": "rtb"
+   },
+   {
+    "id": "fck",
+    "st": "flt",
+    "ja": "点呼",
+    "en": "Check-in",
+    "wait": "0",
+    "next": "ftaxi"
+   },
+   {
+    "id": "ftaxi",
+    "st": "flt",
+    "ja": "地上走行の隊形",
+    "en": "Taxi in trail",
+    "wait": "0",
+    "next": "flup"
+   },
+   {
+    "id": "flup",
+    "st": "flt",
+    "ja": "滑走路での並び",
+    "en": "Line up",
+    "wait": "0",
+    "next": "frun"
+   },
+   {
+    "id": "frun",
+    "st": "flt",
+    "ja": "離陸前のエンジン確認",
+    "en": "Run-up check",
+    "wait": "0",
+    "next": "froll"
+   },
+   {
+    "id": "froll",
+    "st": "flt",
+    "ja": "離陸の合図",
+    "en": "Release brakes",
+    "wait": "0",
+    "next": "fjoin"
+   },
+   {
+    "id": "fpush",
+    "st": "flt",
+    "ja": "周波数を変える",
+    "en": "Push frequency",
+    "wait": "0",
+    "next": "fform"
+   },
+   {
+    "id": "fform",
+    "st": "flt",
+    "ja": "編隊の形を変える",
+    "en": "Formation change",
+    "wait": "0",
+    "next": "fspd"
+   },
+   {
+    "id": "fspd",
+    "st": "flt",
+    "ja": "速度を決める",
+    "en": "Set speed",
+    "wait": "0",
+    "next": "fturn"
+   },
+   {
+    "id": "fturn",
+    "st": "flt",
+    "ja": "旋回する",
+    "en": "Turn",
+    "wait": "0",
+    "next": "falt"
+   },
+   {
+    "id": "falt",
+    "st": "flt",
+    "ja": "高度を変える",
+    "en": "Altitude",
+    "wait": "0",
+    "next": "fjoin"
+   },
+   {
+    "id": "fjoin",
+    "st": "flt",
+    "ja": "集まる",
+    "en": "Rejoin",
+    "wait": "0",
+    "next": "fpos"
+   },
+   {
+    "id": "fpos",
+    "st": "flt",
+    "ja": "位置についた(僚機から)",
+    "en": "In position (wingman)",
+    "wait": "0",
+    "next": ""
+   },
+   {
+    "id": "fblind",
+    "st": "flt",
+    "ja": "隊長機を見失った(僚機から)",
+    "en": "Blind (wingman)",
+    "wait": "0",
+    "next": "fjoin"
+   },
+   {
+    "id": "fbingo",
+    "st": "flt",
+    "ja": "燃料が帰りの分だけ(僚機から)",
+    "en": "Bingo (wingman)",
+    "wait": "0",
+    "next": ""
+   },
+   {
+    "id": "fegr",
+    "st": "flt",
+    "ja": "離脱",
+    "en": "Egress",
+    "wait": "0",
+    "next": ""
+   },
+   {
+    "id": "fstat",
+    "st": "flt",
+    "ja": "燃料と弾薬の確認",
+    "en": "Status",
+    "wait": "0",
+    "next": ""
+   },
+   {
+    "id": "ffence",
+    "st": "flt",
+    "ja": "戦闘の設定の確認",
+    "en": "Fence in / out",
+    "wait": "0",
+    "next": "fstat"
+   },
+   {
+    "id": "fbrk",
+    "st": "flt",
+    "ja": "ブレイクの指示",
+    "en": "Break order",
+    "wait": "0",
+    "next": ""
+   },
+   {
+    "id": "chk",
+    "st": "any",
+    "ja": "無線の確認",
+    "en": "Radio check",
+    "wait": "0",
+    "next": ""
+   },
+   {
+    "id": "say",
+    "st": "any",
+    "ja": "聞き取れなかった",
+    "en": "Say again",
+    "wait": "0",
+    "next": ""
+   },
+   {
+    "id": "bingo",
+    "st": "any",
+    "ja": "燃料が少ない",
+    "en": "Low fuel",
+    "wait": "0",
+    "next": ""
+   },
+   {
+    "id": "emg",
+    "st": "any",
+    "ja": "緊急事態",
+    "en": "Emergency",
+    "wait": "0",
+    "next": ""
+   }
+  ],
+  "lines": [
+   {
+    "id": "clr.0",
+    "ja": "{S}、{C}。{P}に駐機中。{D}まで、出発の許可を要請します。",
+    "en": "{s}, {c}, parking at {p}, request clearance to {d}."
+   },
+   {
+    "id": "clr.1",
+    "ja": "{CC}、{D}までの飛行を許可します。離陸後は {A} まで上昇。離陸後の連絡先は {FA}。スコーク {Q}。",
+    "en": "{cc}, cleared to {d}. After departure climb and maintain {a}. Departure frequency {FA}. Squawk {Q}."
+   },
+   {
+    "id": "clr.2",
+    "ja": "{CC}、出発の許可は準備中です。そのまま待ってください。",
+    "en": "{cc}, clearance on request, stand by."
+   },
+   {
+    "id": "clr.3",
+    "ja": "{D}まで、{A}、{FA}、スコーク {Q}。{CC}。",
+    "en": "Cleared to {d}, {a}, {FA}, squawk {Q}, {cc}."
+   },
+   {
+    "id": "clr.4",
+    "ja": "待ちます。{CC}。",
+    "en": "Standing by, {cc}."
+   },
+   {
+    "id": "taxi.0",
+    "ja": "{S}、{C}。{P}に駐機中。{R}へのタキシングを要請します。",
+    "en": "{s}, {c}, parking at {p}. Request taxi to {r}."
+   },
+   {
+    "id": "taxi.1",
+    "ja": "{CC}、{S}。{R}までタキシーしてください。滑走路の手前で待機。",
+    "en": "{cc}, {s}. Taxi to {r}, hold short."
+   },
+   {
+    "id": "taxi.2",
+    "ja": "{CC}、その場で待ってください。先に別の機体が通ります。",
+    "en": "{cc}, hold position. Traffic taxiing ahead of you."
+   },
+   {
+    "id": "taxi.3",
+    "ja": "{R}までタキシー、滑走路の手前で待機了解。{CC}。",
+    "en": "Taxi to {r}, hold short, {cc}."
+   },
+   {
+    "id": "taxi.4",
+    "ja": "その場で待ちます。{CC}。",
+    "en": "Holding position, {cc}."
+   },
+   {
+    "id": "hold.0",
+    "ja": "{S}、{C}。{R}の手前で待機中。",
+    "en": "{s}, {c}, holding short of {r}."
+   },
+   {
+    "id": "hold.1",
+    "ja": "{CC}、{T} {FT} に連絡してください。",
+    "en": "{cc}, contact {t}, {FT}."
+   },
+   {
+    "id": "hold.3",
+    "ja": "{FT}、{CC}。",
+    "en": "{FT}, {cc}."
+   },
+   {
+    "id": "tko.0",
+    "ja": "{S}、{C}。{R}の手前で待機中。離陸を要請します。",
+    "en": "{s}, {c}, holding short of {r}. Request takeoff."
+   },
+   {
+    "id": "tko.1",
+    "ja": "{CC}、{R}での離陸を許可します。風は静穏。離陸後は上昇し、600 メートルを維持してください。",
+    "en": "{cc}, {r}, cleared for takeoff. Wind calm. After departure, climb and maintain 2000 feet."
+   },
+   {
+    "id": "tko.2",
+    "ja": "{CC}、{R}に進入し、ラインナップ後待機してください。",
+    "en": "{cc}, line up and wait {r}."
+   },
+   {
+    "id": "tko.3",
+    "ja": "{R}、離陸許可。600 メートルを維持。{CC}。",
+    "en": "Cleared for takeoff {r}, climb and maintain 2000 feet, {cc}."
+   },
+   {
+    "id": "tko.4",
+    "ja": "{R}にラインナップ後待機、了解。{CC}。",
+    "en": "Line up and wait {r}, {cc}."
+   },
+   {
+    "id": "dep.0",
+    "ja": "{S}、{C}。離陸しました。{A} へ上昇中です。|{S}、{C}、{R}を離陸。{A} まで上がります。",
+    "en": "{s}, {c}, airborne, climbing {a}.|{s}, {c}, off {r}, passing for {a}."
+   },
+   {
+    "id": "dep.1",
+    "ja": "{CC}、確認しました。{A} まで上昇し、着いたら {U} {FU} へ。",
+    "en": "{cc}, roger. Climb and maintain {a}, then contact {u}, {FU}."
+   },
+   {
+    "id": "dep.3",
+    "ja": "{A}、その後 {FU}。{CC}。",
+    "en": "{a}, then {FU}, {cc}."
+   },
+   {
+    "id": "ctlin.0",
+    "ja": "{S}、{C}。{A}、{D}へ向かっています。",
+    "en": "{s}, {c}, level {a}, en route to {d}."
+   },
+   {
+    "id": "ctlin.1",
+    "ja": "{CC}、了解。{A} を保ってください。",
+    "en": "{cc}, roger, maintain {a}."
+   },
+   {
+    "id": "ctlin.3",
+    "ja": "{A} を保ちます。{CC}。",
+    "en": "Maintain {a}, {cc}."
+   },
+   {
+    "id": "calt.0",
+    "ja": "{S}、{C}。{A} への変更をお願いします。",
+    "en": "{s}, {c}, request {a}."
+   },
+   {
+    "id": "calt.1",
+    "ja": "{CC}、{A} を許可します。",
+    "en": "{cc}, climb or descend and maintain {a}."
+   },
+   {
+    "id": "calt.2",
+    "ja": "{CC}、今の高度を保ってください。その高度は、ほかの機体が使っています。",
+    "en": "{cc}, maintain present altitude. Requested level is occupied."
+   },
+   {
+    "id": "calt.3",
+    "ja": "{A} へ移ります。{CC}。",
+    "en": "Leaving for {a}, {cc}."
+   },
+   {
+    "id": "calt.4",
+    "ja": "今の高度を保ちます。{CC}。",
+    "en": "Maintaining present altitude, {cc}."
+   },
+   {
+    "id": "cpos.0",
+    "ja": "{S}、{C}。位置、{B}。{A}。",
+    "en": "{s}, {c}, position {b}, {a}."
+   },
+   {
+    "id": "cpos.1",
+    "ja": "{CC}、位置を確認しました。",
+    "en": "{cc}, copy your position."
+   },
+   {
+    "id": "vec.0",
+    "ja": "{S}、{C}。{B}。{D}への方位と距離を要請します。",
+    "en": "{s}, {c}, {b}, request pigeons to {d}."
+   },
+   {
+    "id": "vec.1",
+    "ja": "{CC}、{D}は 方位 {VB}、{VR} マイルです。",
+    "en": "{cc}, {d}, pigeons {VB}, {VR} miles."
+   },
+   {
+    "id": "vec.3",
+    "ja": "方位 {VB}、{VR} マイル。{CC}。",
+    "en": "{VB}, {VR} miles, {cc}."
+   },
+   {
+    "id": "rtb.0",
+    "ja": "{S}、{C}。{D}へ帰投します。周波数を変えます。",
+    "en": "{s}, {c}, RTB {d}, request frequency change."
+   },
+   {
+    "id": "rtb.1",
+    "ja": "{CC}、周波数の変更を許可します。{AD} {FD} に連絡してください。",
+    "en": "{cc}, frequency change approved. Contact {ad}, {FD}."
+   },
+   {
+    "id": "rtb.3",
+    "ja": "{FD}、{CC}。",
+    "en": "{FD}, {cc}."
+   },
+   {
+    "id": "ovh.0",
+    "ja": "{S}、{C}。インバウンド、{B}。{R}のオーバーヘッドアプローチを要請します。",
+    "en": "{s}, {c}, inbound, {b}, for overhead {r}."
+   },
+   {
+    "id": "ovh.1",
+    "ja": "{CC}、インバウンド了解。{R}へのオーバーヘッドアプローチを許可します。イニシャルで {T} {FT} に報告してください。",
+    "en": "{cc}, inbound copy. Cleared for the overhead approach {r}. Report initial to {t}, {FT}."
+   },
+   {
+    "id": "ovh.2",
+    "ja": "{CC}、基地の上空の手前で旋回して待ってください。着陸は {N} 番目です。",
+    "en": "{cc}, hold outside the pattern. You are number {N}."
+   },
+   {
+    "id": "ovh.3",
+    "ja": "{R}、オーバーヘッドアプローチ許可。イニシャルで報告する。{CC}。",
+    "en": "Cleared for the overhead approach {r}, will report initial, {cc}."
+   },
+   {
+    "id": "ovh.4",
+    "ja": "旋回して待ちます。{CC}。",
+    "en": "Holding, {cc}."
+   },
+   {
+    "id": "str.0",
+    "ja": "{S}、{C}。インバウンド、{B}。{R}への直線進入を要請します。",
+    "en": "{s}, {c}, inbound, {b}, for straight-in {r}."
+   },
+   {
+    "id": "str.1",
+    "ja": "{CC}、インバウンド了解。{R}への直線進入を許可します。ファイナルで {T} {FT} に報告してください。",
+    "en": "{cc}, inbound copy. Cleared for the straight-in approach {r}. Report final to {t}, {FT}."
+   },
+   {
+    "id": "str.2",
+    "ja": "{CC}、基地の手前で旋回して待ってください。着陸は {N} 番目です。",
+    "en": "{cc}, hold outside the pattern. You are number {N}."
+   },
+   {
+    "id": "str.3",
+    "ja": "{R}、直線進入許可。ファイナルで報告する。{CC}。",
+    "en": "Cleared for the straight-in approach {r}, will report final, {cc}."
+   },
+   {
+    "id": "str.4",
+    "ja": "旋回して待ちます。{CC}。",
+    "en": "Holding, {cc}."
+   },
+   {
+    "id": "init.0",
+    "ja": "{C}、{R}、イニシャル。",
+    "en": "{c}, initial {r}."
+   },
+   {
+    "id": "init.1",
+    "ja": "{CC}、了解。ファイナルで報告してください。",
+    "en": "{cc}, roger. Report final."
+   },
+   {
+    "id": "init.2",
+    "ja": "{CC}、そのまままっすぐ通り過ぎて、もう一度イニシャルに入ってください。",
+    "en": "{cc}, carry straight through, re-enter initial."
+   },
+   {
+    "id": "init.3",
+    "ja": "ファイナルで報告する。{CC}。",
+    "en": "Will report final, {cc}."
+   },
+   {
+    "id": "init.4",
+    "ja": "まっすぐ通過します。{CC}。",
+    "en": "Carrying through, {cc}."
+   },
+   {
+    "id": "base.0",
+    "ja": "{C}、ベースターン開始。",
+    "en": "{c}, turning base."
+   },
+   {
+    "id": "fin.0",
+    "ja": "{C}、ファイナル。",
+    "en": "{c}, on final."
+   },
+   {
+    "id": "fin.1",
+    "ja": "{CC}、{R}、風は静穏。着陸を許可します。",
+    "en": "{cc}, {r}, wind calm, cleared to land."
+   },
+   {
+    "id": "fin.2",
+    "ja": "{CC}、進入を続けて、許可を待ってください。前に機体がいます。",
+    "en": "{cc}, continue approach. Traffic ahead on the runway."
+   },
+   {
+    "id": "fin.3",
+    "ja": "{R}、着陸許可。{CC}。",
+    "en": "Cleared to land {r}, {cc}."
+   },
+   {
+    "id": "fin.4",
+    "ja": "進入を続けます。{CC}。",
+    "en": "Continuing, {cc}."
+   },
+   {
+    "id": "ga.0",
+    "ja": "{S}、{C}。着陸をやり直します。",
+    "en": "{s}, {c}, going around."
+   },
+   {
+    "id": "ga.1",
+    "ja": "{CC}、了解。まっすぐ上昇し、もう一度回ってきてください。ファイナルで報告してください。",
+    "en": "{cc}, roger. Climb straight ahead, re-enter the pattern. Report final."
+   },
+   {
+    "id": "ga.3",
+    "ja": "ファイナルで報告する。{CC}。",
+    "en": "Will report final, {cc}."
+   },
+   {
+    "id": "low.0",
+    "ja": "{S}、{C}。{R}でローパスをお願いします。",
+    "en": "{s}, {c}, request low approach {r}."
+   },
+   {
+    "id": "low.1",
+    "ja": "{CC}、{R}、ローパスを許可します。",
+    "en": "{cc}, {r}, cleared low approach."
+   },
+   {
+    "id": "low.2",
+    "ja": "{CC}、滑走路の外で待ってください。ローパスは {N} 番目です。",
+    "en": "{cc}, remain outside the pattern. You are number {N}."
+   },
+   {
+    "id": "low.3",
+    "ja": "{R}、ローパスします。{CC}。",
+    "en": "Cleared low approach {r}, {cc}."
+   },
+   {
+    "id": "low.4",
+    "ja": "外で待ちます。{CC}。",
+    "en": "Remaining outside, {cc}."
+   },
+   {
+    "id": "vac.0",
+    "ja": "{C}、{R}を離脱済み。",
+    "en": "{c}, clear of {r}."
+   },
+   {
+    "id": "vac.1",
+    "ja": "{CC}、おかえりなさい。{GN} {FG} に連絡してください。",
+    "en": "{cc}, welcome back. Contact {gn}, {FG}."
+   },
+   {
+    "id": "vac.3",
+    "ja": "{FG}、{CC}。",
+    "en": "{FG}, {cc}."
+   },
+   {
+    "id": "taxiin.0",
+    "ja": "{S}、{C}。{R}を離脱済み。{P}までのタキシングを要請します。",
+    "en": "{s}, {c}, clear of {r}, request taxi to {p}."
+   },
+   {
+    "id": "taxiin.1",
+    "ja": "{CC}、{P}へタキシーしてください。",
+    "en": "{cc}, taxi to {p}."
+   },
+   {
+    "id": "taxiin.3",
+    "ja": "{P}へタキシー、了解。{CC}。",
+    "en": "Taxi to {p}, {cc}."
+   },
+   {
+    "id": "parked.0",
+    "ja": "{C}、{P}にてシャットダウン完了。",
+    "en": "{c}, shutdown complete at {p}."
+   },
+   {
+    "id": "parked.1",
+    "ja": "{CC}、お疲れさまでした。",
+    "en": "{cc}, roger, good day."
+   },
+   {
+    "id": "fck.0",
+    "ja": "{FC}、チェック。",
+    "en": "{FC}, check."
+   },
+   {
+    "id": "fck.1",
+    "ja": "{W}。",
+    "en": "{w}."
+   },
+   {
+    "id": "fpush.0",
+    "ja": "{FC}、{FT} へ切り替え。",
+    "en": "{FC}, push {FT}."
+   },
+   {
+    "id": "fpush.1",
+    "ja": "{W}。",
+    "en": "{w}."
+   },
+   {
+    "id": "fform.0",
+    "ja": "{FC}、{FM} へ。",
+    "en": "{FC}, go {FM}."
+   },
+   {
+    "id": "fform.1",
+    "ja": "{W}。",
+    "en": "{w}."
+   },
+   {
+    "id": "fspd.0",
+    "ja": "{FC}、{SP} ノットまで加速。|{FC}、{SP} ノットへ減速。|{FC}、速度 {SP} ノット。",
+    "en": "{FC}, push up to {SP} knots.|{FC}, power back to {SP} knots.|{FC}, set {SP} knots."
+   },
+   {
+    "id": "fspd.1",
+    "ja": "{W}。",
+    "en": "{w}."
+   },
+   {
+    "id": "fturn.0",
+    "ja": "{FC}、方位 {HD} で旋回を終えろ。|{FC}、方位 {HD} へ旋回。",
+    "en": "{FC}, roll out heading {HD}.|{FC}, turn heading {HD}."
+   },
+   {
+    "id": "fturn.1",
+    "ja": "{W}。",
+    "en": "{w}."
+   },
+   {
+    "id": "falt.0",
+    "ja": "{FC}、{A} で水平飛行に移れ。",
+    "en": "{FC}, level off at {a}."
+   },
+   {
+    "id": "falt.1",
+    "ja": "{W}。",
+    "en": "{w}."
+   },
+   {
+    "id": "fjoin.0",
+    "ja": "{FC}、私に合流せよ。",
+    "en": "{FC}, rejoin on me."
+   },
+   {
+    "id": "fjoin.1",
+    "ja": "{W}、視認。合流します。",
+    "en": "{w}, visual, rejoining."
+   },
+   {
+    "id": "fpos.0",
+    "ja": "{WC}、所定の位置につきました。",
+    "en": "{WC}, in position."
+   },
+   {
+    "id": "fpos.1",
+    "ja": "了解。{FM} を維持せよ。",
+    "en": "Roger, maintain {FM}."
+   },
+   {
+    "id": "fblind.0",
+    "ja": "{WC}、見失いました。",
+    "en": "{WC}, blind."
+   },
+   {
+    "id": "fblind.1",
+    "ja": "{W}、そのまま方位 {HD} を保て。こちらから見えている。",
+    "en": "{w}, hold heading {HD}, I am visual."
+   },
+   {
+    "id": "fblind.3",
+    "ja": "{WC}、方位 {HD} を保ちます。",
+    "en": "{WC}, holding {HD}."
+   },
+   {
+    "id": "fbingo.0",
+    "ja": "{WC}、帰投燃料に到達。帰投を要求。",
+    "en": "{WC}, bingo fuel, request RTB."
+   },
+   {
+    "id": "fbingo.1",
+    "ja": "{W}、了解。帰投する。",
+    "en": "{w}, copy bingo, we are RTB."
+   },
+   {
+    "id": "chk.0",
+    "ja": "{S}、{C}。無線の確認です。聞こえますか。",
+    "en": "{s}, {c}, radio check."
+   },
+   {
+    "id": "chk.1",
+    "ja": "{CC}、{S}。よく聞こえます。",
+    "en": "{cc}, {s}, loud and clear."
+   },
+   {
+    "id": "say.0",
+    "ja": "{S}、{C}。再送してください。",
+    "en": "{s}, {c}, say again."
+   },
+   {
+    "id": "bingo.0",
+    "ja": "{S}、{C}。燃料が少なくなりました。{D}へ帰ります。先に降ろしてください。",
+    "en": "{s}, {c}, minimum fuel, returning to {d}, request priority."
+   },
+   {
+    "id": "bingo.1",
+    "ja": "{CC}、了解。最優先で案内します。位置を教えてください。",
+    "en": "{cc}, roger minimum fuel. You have priority. Say position."
+   },
+   {
+    "id": "bingo.3",
+    "ja": "位置、{B}。{CC}。",
+    "en": "Position {b}, {cc}."
+   },
+   {
+    "id": "emg.0",
+    "ja": "メーデー、メーデー、メーデー。{S}、{C}。【何が起きたか】。{B}。{D}へ向かいます。",
+    "en": "Mayday, mayday, mayday. {s}, {c}, [nature of emergency], {b}, proceeding to {d}."
+   },
+   {
+    "id": "emg.1",
+    "ja": "{CC}、メーデー、了解。{D}の滑走路を空けます。ほかの機体は、離れて待ってください。",
+    "en": "{cc}, roger mayday. Runway is yours. All other traffic, hold clear."
+   },
+   {
+    "id": "air.0",
+    "ja": "{S}、{C}。離陸完了、600 メートル通過中。では、さようなら。",
+    "en": "{s}, {c}, airborne, passing 2000 feet. See you."
+   },
+   {
+    "id": "air.1",
+    "ja": "{CC}、了解。健闘を祈る。",
+    "en": "{cc}, copy. Good luck."
+   },
+   {
+    "id": "brk.0",
+    "ja": "{C}、ブレイク開始。",
+    "en": "{c}, breaking."
+   },
+   {
+    "id": "ftaxi.0",
+    "ja": "{FC}、トレイル隊形でタキシー。",
+    "en": "{FC}, taxi in trail."
+   },
+   {
+    "id": "ftaxi.1",
+    "ja": "{W}。",
+    "en": "{w}."
+   },
+   {
+    "id": "flup.0",
+    "ja": "{FC}、右エシュロンでラインナップ。|{FC}、左エシュロンでラインナップ。",
+    "en": "{FC}, line up echelon right.|{FC}, line up echelon left."
+   },
+   {
+    "id": "flup.1",
+    "ja": "{W}。",
+    "en": "{w}."
+   },
+   {
+    "id": "frun.0",
+    "ja": "{FC}、ブレーキセット。ランナップチェック。",
+    "en": "{FC}, brakes set. Run-up check, set power, stabilize."
+   },
+   {
+    "id": "frun.1",
+    "ja": "{W}、セット、安定。",
+    "en": "{w}, set power, stabilized."
+   },
+   {
+    "id": "froll.0",
+    "ja": "{FC}、離陸出力にセット。ブレーキ解除用意、今。",
+    "en": "{FC}, set takeoff thrust. Release brakes ready, now."
+   },
+   {
+    "id": "froll.1",
+    "ja": "{W}、滑走開始。",
+    "en": "{w}, rolling."
+   },
+   {
+    "id": "fbrk.0",
+    "ja": "{FC}、右にブレイク、5 秒間隔。|{FC}、左にブレイク、5 秒間隔。",
+    "en": "{FC}, break right, 5 seconds.|{FC}, break left, 5 seconds."
+   },
+   {
+    "id": "fbrk.1",
+    "ja": "{W}。",
+    "en": "{w}."
+   },
+   {
+    "id": "ffence.0",
+    "ja": "{FC}、戦闘の設定を確認。|{FC}、巡航の設定に戻せ。",
+    "en": "{FC}, fence in check.|{FC}, fence out."
+   },
+   {
+    "id": "ffence.1",
+    "ja": "{W}、設定した。",
+    "en": "{w}, fence set."
+   },
+   {
+    "id": "fstat.0",
+    "ja": "{FC}、燃料と弾薬を報告せよ。",
+    "en": "{FC}, status."
+   },
+   {
+    "id": "fstat.1",
+    "ja": "{W}、続けられる。",
+    "en": "{w}, green."
+   },
+   {
+    "id": "fegr.0",
+    "ja": "{FC}、離脱、方位 {HD}。",
+    "en": "{FC}, egress, heading {HD}."
+   },
+   {
+    "id": "fegr.1",
+    "ja": "{W}。",
+    "en": "{w}."
+   }
+  ],
+  "labels": [
+   {
+    "id": "kw.fck",
+    "ja": "点呼",
+    "en": "Check in"
+   },
+   {
+    "id": "kw.fpush",
+    "ja": "周波数を変える",
+    "en": "Push"
+   },
+   {
+    "id": "kw.fform",
+    "ja": "形を変える",
+    "en": "Go"
+   },
+   {
+    "id": "kw.fspd",
+    "ja": "速度",
+    "en": "Set speed"
+   },
+   {
+    "id": "kw.fturn",
+    "ja": "旋回",
+    "en": "Turn"
+   },
+   {
+    "id": "kw.falt",
+    "ja": "高度",
+    "en": "Climb/descend"
+   },
+   {
+    "id": "kw.fjoin",
+    "ja": "集合",
+    "en": "Rejoin"
+   },
+   {
+    "id": "kw.fpos",
+    "ja": "位置についた",
+    "en": "In position"
+   },
+   {
+    "id": "kw.fblind",
+    "ja": "見失った",
+    "en": "Blind"
+   },
+   {
+    "id": "kw.fbingo",
+    "ja": "燃料が帰りの分だけ",
+    "en": "Bingo"
+   },
+   {
+    "id": "kw.clr",
+    "ja": "出発の許可",
+    "en": "Request clearance"
+   },
+   {
+    "id": "kw.taxi",
+    "ja": "タキシングの要請",
+    "en": "Request taxi"
+   },
+   {
+    "id": "kw.hold",
+    "ja": "手前に着いた",
+    "en": "Holding short"
+   },
+   {
+    "id": "kw.tko",
+    "ja": "手前で待機中・離陸の要請",
+    "en": "Holding short, request takeoff"
+   },
+   {
+    "id": "kw.dep",
+    "ja": "離陸した・上昇中",
+    "en": "Airborne, climbing"
+   },
+   {
+    "id": "kw.ctlin",
+    "ja": "巡航中",
+    "en": "Level, en route"
+   },
+   {
+    "id": "kw.calt",
+    "ja": "高度の変更",
+    "en": "Request altitude"
+   },
+   {
+    "id": "kw.cpos",
+    "ja": "位置の報告",
+    "en": "Position report"
+   },
+   {
+    "id": "kw.vec",
+    "ja": "基地への方位と距離",
+    "en": "Request pigeons"
+   },
+   {
+    "id": "kw.rtb",
+    "ja": "帰投・周波数の変更",
+    "en": "RTB, freq change"
+   },
+   {
+    "id": "kw.ovh",
+    "ja": "インバウンド・オーバーヘッド",
+    "en": "Inbound for overhead"
+   },
+   {
+    "id": "kw.str",
+    "ja": "インバウンド・直線進入",
+    "en": "Inbound for straight-in"
+   },
+   {
+    "id": "kw.init",
+    "ja": "イニシャル",
+    "en": "Initial"
+   },
+   {
+    "id": "kw.base",
+    "ja": "ベースターン開始",
+    "en": "Turning base"
+   },
+   {
+    "id": "kw.fin",
+    "ja": "ファイナル",
+    "en": "On final"
+   },
+   {
+    "id": "kw.ga",
+    "ja": "着陸のやり直し",
+    "en": "Going around"
+   },
+   {
+    "id": "kw.low",
+    "ja": "ローパスの許可",
+    "en": "Request low approach"
+   },
+   {
+    "id": "kw.vac",
+    "ja": "滑走路を出た",
+    "en": "Clear of runway"
+   },
+   {
+    "id": "kw.taxiin",
+    "ja": "エプロンまでのタキシング",
+    "en": "Request taxi to apron"
+   },
+   {
+    "id": "kw.parked",
+    "ja": "シャットダウン完了",
+    "en": "Shutdown complete"
+   },
+   {
+    "id": "kw.chk",
+    "ja": "聞こえますか",
+    "en": "Radio check"
+   },
+   {
+    "id": "kw.say",
+    "ja": "もう一度",
+    "en": "Say again"
+   },
+   {
+    "id": "kw.bingo",
+    "ja": "燃料が少ない・優先",
+    "en": "Minimum fuel, priority"
+   },
+   {
+    "id": "kw.emg",
+    "ja": "メーデー 3 回・何が起きたか",
+    "en": "Mayday x3, nature"
+   },
+   {
+    "id": "kw.air",
+    "ja": "離陸完了の報告",
+    "en": "Airborne"
+   },
+   {
+    "id": "kw.brk",
+    "ja": "ブレイク開始",
+    "en": "Breaking"
+   },
+   {
+    "id": "kw.ftaxi",
+    "ja": "地上走行の隊形",
+    "en": "Taxi in trail"
+   },
+   {
+    "id": "kw.flup",
+    "ja": "滑走路での並び",
+    "en": "Line up"
+   },
+   {
+    "id": "kw.frun",
+    "ja": "離陸前のエンジン確認",
+    "en": "Run-up check"
+   },
+   {
+    "id": "kw.froll",
+    "ja": "離陸の合図",
+    "en": "Release brakes"
+   },
+   {
+    "id": "kw.fbrk",
+    "ja": "ブレイクの指示",
+    "en": "Break order"
+   },
+   {
+    "id": "kw.ffence",
+    "ja": "戦闘の設定の確認",
+    "en": "Fence in / out"
+   },
+   {
+    "id": "kw.fstat",
+    "ja": "燃料と弾薬の確認",
+    "en": "Status"
+   },
+   {
+    "id": "kw.fegr",
+    "ja": "離脱",
+    "en": "Egress"
+   },
+   {
+    "id": "kg.fjoin",
+    "ja": "見えている・合流する",
+    "en": "Visual, joining"
+   },
+   {
+    "id": "kg.fpos",
+    "ja": "形を維持",
+    "en": "Maintain"
+   },
+   {
+    "id": "kg.fblind",
+    "ja": "そのまま・こちらから見えている",
+    "en": "Hold heading, visual"
+   },
+   {
+    "id": "kg.fbingo",
+    "ja": "了解・帰投する",
+    "en": "Copy, RTB"
+   },
+   {
+    "id": "kg.clr",
+    "ja": "飛行の許可",
+    "en": "Cleared"
+   },
+   {
+    "id": "kg.taxi",
+    "ja": "走行の許可・手前で停止",
+    "en": "Taxi, hold short"
+   },
+   {
+    "id": "kg.hold",
+    "ja": "タワーへ連絡",
+    "en": "Contact tower"
+   },
+   {
+    "id": "kg.tko",
+    "ja": "離陸の許可",
+    "en": "Cleared for takeoff"
+   },
+   {
+    "id": "kg.dep",
+    "ja": "上昇を続ける",
+    "en": "Climb and maintain"
+   },
+   {
+    "id": "kg.ctlin",
+    "ja": "高度を保つ",
+    "en": "Maintain"
+   },
+   {
+    "id": "kg.calt",
+    "ja": "高度の許可",
+    "en": "Climb/descend"
+   },
+   {
+    "id": "kg.cpos",
+    "ja": "了解",
+    "en": "Copied"
+   },
+   {
+    "id": "kg.vec",
+    "ja": "方位と距離",
+    "en": "Bearing and range"
+   },
+   {
+    "id": "kg.rtb",
+    "ja": "周波数の変更を許可",
+    "en": "Change approved"
+   },
+   {
+    "id": "kg.ovh",
+    "ja": "オーバーヘッドの許可・イニシャルでタワーへ",
+    "en": "Cleared overhead, report initial"
+   },
+   {
+    "id": "kg.str",
+    "ja": "直線進入の許可・ファイナルでタワーへ",
+    "en": "Cleared straight-in, report final"
+   },
+   {
+    "id": "kg.init",
+    "ja": "ファイナルで報告",
+    "en": "Report final"
+   },
+   {
+    "id": "kg.fin",
+    "ja": "着陸の許可",
+    "en": "Cleared to land"
+   },
+   {
+    "id": "kg.ga",
+    "ja": "まっすぐ上昇・ファイナルで報告",
+    "en": "Climb, report final"
+   },
+   {
+    "id": "kg.low",
+    "ja": "ローパスの許可",
+    "en": "Cleared low approach"
+   },
+   {
+    "id": "kg.vac",
+    "ja": "グラウンドへ連絡",
+    "en": "Contact ground"
+   },
+   {
+    "id": "kg.taxiin",
+    "ja": "エプロンへ",
+    "en": "Taxi to apron"
+   },
+   {
+    "id": "kg.parked",
+    "ja": "了解",
+    "en": "Roger"
+   },
+   {
+    "id": "kg.chk",
+    "ja": "よく聞こえる",
+    "en": "Loud and clear"
+   },
+   {
+    "id": "kg.bingo",
+    "ja": "優先する・位置を聞く",
+    "en": "Priority, say position"
+   },
+   {
+    "id": "kg.emg",
+    "ja": "了解・滑走路を空ける・ほかは待機",
+    "en": "Roger, runway yours, others hold"
+   },
+   {
+    "id": "kg.air",
+    "ja": "了解",
+    "en": "Copy, good luck"
+   },
+   {
+    "id": "kg.frun",
+    "ja": "安定",
+    "en": "Stabilized"
+   },
+   {
+    "id": "kg.froll",
+    "ja": "滑走開始",
+    "en": "Rolling"
+   },
+   {
+    "id": "kg.ffence",
+    "ja": "設定した",
+    "en": "Fence set"
+   },
+   {
+    "id": "kg.fstat",
+    "ja": "続けられる",
+    "en": "Green"
+   },
+   {
+    "id": "kh.clr",
+    "ja": "待つように伝える",
+    "en": "Stand by"
+   },
+   {
+    "id": "kh.taxi",
+    "ja": "その場で待機",
+    "en": "Hold position"
+   },
+   {
+    "id": "kh.tko",
+    "ja": "滑走路に入って待機",
+    "en": "Line up and wait"
+   },
+   {
+    "id": "kh.calt",
+    "ja": "今の高度を保つ",
+    "en": "Maintain present"
+   },
+   {
+    "id": "kh.ovh",
+    "ja": "外で旋回して待機",
+    "en": "Hold outside"
+   },
+   {
+    "id": "kh.str",
+    "ja": "外で旋回して待機",
+    "en": "Hold outside"
+   },
+   {
+    "id": "kh.init",
+    "ja": "まっすぐ通過",
+    "en": "Carry through"
+   },
+   {
+    "id": "kh.fin",
+    "ja": "進入を続けて待つ",
+    "en": "Continue"
+   },
+   {
+    "id": "kh.low",
+    "ja": "外で待機",
+    "en": "Remain outside"
+   }
+  ],
+  "chat": [
+   {
+    "id": "f.wilco",
+    "ja": "了解、実施する",
+    "en": "Wilco."
+   },
+   {
+    "id": "f.roger",
+    "ja": "了解",
+    "en": "Roger."
+   },
+   {
+    "id": "f.affirm",
+    "ja": "はい、その通り",
+    "en": "Affirm."
+   },
+   {
+    "id": "f.negative",
+    "ja": "いいえ",
+    "en": "Negative."
+   },
+   {
+    "id": "f.unable",
+    "ja": "実施できない",
+    "en": "Unable."
+   },
+   {
+    "id": "f.standby",
+    "ja": "待て",
+    "en": "Stand by."
+   },
+   {
+    "id": "f.sayagain",
+    "ja": "再送せよ",
+    "en": "Say again."
+   },
+   {
+    "id": "f.visual",
+    "ja": "味方を視認",
+    "en": "Visual."
+   },
+   {
+    "id": "f.blind",
+    "ja": "味方を視認できない",
+    "en": "Blind."
+   },
+   {
+    "id": "f.tally",
+    "ja": "敵機を視認",
+    "en": "Tally."
+   },
+   {
+    "id": "f.nojoy",
+    "ja": "敵機を視認できない",
+    "en": "No joy."
+   },
+   {
+    "id": "f.inpos",
+    "ja": "所定の位置についた",
+    "en": "In position."
+   },
+   {
+    "id": "f.joining",
+    "ja": "合流中",
+    "en": "Rejoining."
+   },
+   {
+    "id": "f.push",
+    "ja": "周波数を切り替える",
+    "en": "Switching frequency."
+   },
+   {
+    "id": "f.joker",
+    "ja": "予定より早い帰投の目安の燃料",
+    "en": "Joker."
+   },
+   {
+    "id": "f.bingo",
+    "ja": "帰投燃料に到達。帰投を要求",
+    "en": "Bingo fuel. Request RTB."
+   },
+   {
+    "id": "f.winchester",
+    "ja": "弾薬なし",
+    "en": "Winchester."
+   },
+   {
+    "id": "f.engaged",
+    "ja": "交戦中",
+    "en": "Engaged."
+   },
+   {
+    "id": "f.defensive",
+    "ja": "防御機動中。支援を頼む",
+    "en": "Defensive."
+   },
+   {
+    "id": "f.missile",
+    "ja": "ミサイル接近",
+    "en": "Missile inbound!"
+   },
+   {
+    "id": "f.spike",
+    "ja": "ロックされた",
+    "en": "Spike."
+   },
+   {
+    "id": "f.splash",
+    "ja": "敵機を撃墜",
+    "en": "Splash one."
+   },
+   {
+    "id": "f.fencein",
+    "ja": "戦闘の設定に切り替え",
+    "en": "Fence in."
+   },
+   {
+    "id": "f.fenceout",
+    "ja": "巡航の設定に戻す",
+    "en": "Fence out."
+   },
+   {
+    "id": "f.egress",
+    "ja": "離脱する",
+    "en": "Egress."
+   },
+   {
+    "id": "f.rtb",
+    "ja": "帰投する",
+    "en": "RTB."
+   }
+  ],
+  "names": [
+   {
+    "id": "n.del",
+    "ja": "デリバリー",
+    "en": "Clearance"
+   },
+   {
+    "id": "n.gnd",
+    "ja": "グラウンド",
+    "en": "Ground"
+   },
+   {
+    "id": "n.twr",
+    "ja": "タワー",
+    "en": "Tower"
+   },
+   {
+    "id": "n.app",
+    "ja": "アプローチ",
+    "en": "Approach"
+   },
+   {
+    "id": "n.ctl",
+    "ja": "センター",
+    "en": "Center"
+   },
+   {
+    "id": "n.aw",
+    "ja": "マジック(AWACS)",
+    "en": "Magic"
+   }
+  ],
+  "fields": [
+   {
+    "id": "青軍飛行場",
+    "en": "Blue Base"
+   },
+   {
+    "id": "赤軍飛行場",
+    "en": "Red Base"
+   },
+   {
+    "id": "空母",
+    "en": "Carrier"
+   }
+  ],
+  "parts": [
+   {
+    "id": "p.rw",
+    "ja": "滑走路 {NO}",
+    "en": "runway {NO}"
+   },
+   {
+    "id": "p.deck",
+    "ja": "甲板",
+    "en": "deck"
+   },
+   {
+    "id": "p.deck2",
+    "ja": "甲板",
+    "en": "the deck"
+   },
+   {
+    "id": "p.flt",
+    "ja": "{N} 機編隊",
+    "en": "flight of {N}"
+   },
+   {
+    "id": "p.alt",
+    "ja": "{A} メートル",
+    "en": "{A} feet"
+   },
+   {
+    "id": "p.bull",
+    "ja": "ブルズアイ {VB}、{VR} マイル",
+    "en": "bullseye {VB} for {VR}"
+   },
+   {
+    "id": "p.park",
+    "ja": "エプロン",
+    "en": "apron"
+   },
+   {
+    "id": "p.to",
+    "ja": "{T} {FQ} に連絡してください。",
+    "en": "Contact {T}, {FQ}."
+   },
+   {
+    "id": "p.ang",
+    "ja": "{A} メートル",
+    "en": "angels {N}"
+   }
+  ],
+  "callsigns": [
+   {
+    "id": "Viper"
+   },
+   {
+    "id": "Eagle"
+   },
+   {
+    "id": "Falcon"
+   },
+   {
+    "id": "Hornet"
+   },
+   {
+    "id": "Cobra"
+   },
+   {
+    "id": "Raven"
+   },
+   {
+    "id": "Ghost"
+   },
+   {
+    "id": "Tiger"
+   },
+   {
+    "id": "Shark"
+   },
+   {
+    "id": "Wolf"
+   },
+   {
+    "id": "Dagger"
+   },
+   {
+    "id": "Saber"
+   },
+   {
+    "id": "Phantom"
+   },
+   {
+    "id": "Dragon"
+   },
+   {
+    "id": "Hawk"
+   },
+   {
+    "id": "Thunder"
+   },
+   {
+    "id": "Colt"
+   },
+   {
+    "id": "Jester"
+   },
+   {
+    "id": "Uzi"
+   },
+   {
+    "id": "Enfield"
+   }
+  ],
+  "forms": [
+   {
+    "id": "fing",
+    "ja": "フィンガーフォー(右)",
+    "en": "FINGER FOUR R",
+    "desc": "いちばん基本の 4 機編隊。指先の並びに似た形。2 番機が左、3・4 番機が右"
+   },
+   {
+    "id": "fingl",
+    "ja": "フィンガーフォー(左)",
+    "en": "FINGER FOUR L",
+    "desc": "左右が逆のフィンガーフォー。左へ長く伸びる"
+   },
+   {
+    "id": "echr",
+    "ja": "エシュロン(右)",
+    "en": "ECHELON R",
+    "desc": "右後ろへ斜めに 1 列。着陸前の進入や、眺めの良い撮影に"
+   },
+   {
+    "id": "echl",
+    "ja": "エシュロン(左)",
+    "en": "ECHELON L",
+    "desc": "左後ろへ斜めに 1 列"
+   },
+   {
+    "id": "vic",
+    "ja": "ヴィック(V 字)",
+    "en": "VIC",
+    "desc": "隊長を先頭にした V 字。大人数でも、そのまま左右に伸ばせる"
+   },
+   {
+    "id": "diam",
+    "ja": "ダイヤモンド",
+    "en": "DIAMOND",
+    "desc": "ひし形。4 番機は隊長の真後ろ(少し下)"
+   },
+   {
+    "id": "delta",
+    "ja": "デルタ(三角)",
+    "en": "DELTA",
+    "desc": "三角形にびっしり並べる。6 機・10 機・15 機で、きれいな形になる"
+   },
+   {
+    "id": "arrow",
+    "ja": "アローヘッド(矢じり)",
+    "en": "ARROWHEAD",
+    "desc": "V 字に、中央の縦の 2 機を足した形"
+   },
+   {
+    "id": "cross",
+    "ja": "クロス(十字)",
+    "en": "CROSS",
+    "desc": "上から見ると十字に見える"
+   },
+   {
+    "id": "trail",
+    "ja": "トレイル(縦 1 列)",
+    "en": "TRAIL",
+    "desc": "前の機体の真後ろ。後流を避けて、少し下か上にずらす"
+   },
+   {
+    "id": "stag",
+    "ja": "スタガードトレイル(互い違い)",
+    "en": "STAGGERED",
+    "desc": "左右へ半分ずらした縦列。後流に入りにくく、長距離でも楽"
+   },
+   {
+    "id": "abr",
+    "ja": "ラインアブレスト(横 1 列)",
+    "en": "LINE ABREAST",
+    "desc": "全員が真横に並ぶ。速度のずれが、すぐ前後のずれに出る"
+   },
+   {
+    "id": "wall",
+    "ja": "ウォール(4 機の横隊)",
+    "en": "WALL",
+    "desc": "4 機の横 1 列。間隔を広く取る"
+   },
+   {
+    "id": "spread",
+    "ja": "コンバットスプレッド",
+    "en": "COMBAT SPREAD",
+    "desc": "2 機が真横に大きく離れて、互いの後ろを見張る(間隔 1500 m くらい)"
+   },
+   {
+    "id": "fwing",
+    "ja": "ファイティングウィング",
+    "en": "FIGHTING WING",
+    "desc": "隊長の斜め後ろの、ゆるい位置。自由に動ける"
+   },
+   {
+    "id": "fluid",
+    "ja": "フルイドフォー",
+    "en": "FLUID FOUR",
+    "desc": "2 機組が 2 つ、横に離れて並ぶ"
+   },
+   {
+    "id": "box",
+    "ja": "ボックス",
+    "en": "BOX",
+    "desc": "2 機組が前後に並ぶ四角形"
+   },
+   {
+    "id": "obox",
+    "ja": "オフセットボックス",
+    "en": "OFFSET BOX",
+    "desc": "後ろの組を、半分横へずらした四角形"
+   },
+   {
+    "id": "pair",
+    "ja": "ペアの縦列",
+    "en": "PAIRS IN TRAIL",
+    "desc": "2 機ずつ並んで続く。大人数の長距離飛行に"
+   },
+   {
+    "id": "strm",
+    "ja": "4 機組の縦列(大編隊)",
+    "en": "FLIGHTS IN TRAIL",
+    "desc": "フィンガーフォーの組が、何組も後ろに続く。40 機でも作れる"
+   },
+   {
+    "id": "ivic",
+    "ja": "逆 V 字",
+    "en": "INVERTED V",
+    "desc": "隊長が最後尾。隊長が全員を見ながら飛べるので、撮影や引率に"
+   }
+  ],
+  "hear": [
+   {
+    "id": "niner|nina|nyner",
+    "to": "9"
+   },
+   {
+    "id": "tree",
+    "to": "3"
+   },
+   {
+    "id": "fife",
+    "to": "5"
+   },
+   {
+    "id": "fower",
+    "to": "4"
+   },
+   {
+    "id": "tatches|taxy|taxie|tax e|attack see|texi|taksi",
+    "to": "taxi"
+   },
+   {
+    "id": "and bound|unbound|in bound|and bond|in bond|unbounded",
+    "to": "inbound"
+   },
+   {
+    "id": "over head|overhand|overhaul|over had",
+    "to": "overhead"
+   },
+   {
+    "id": "crew altitude|cruise at altitude|cruz altitude|crews altitude",
+    "to": "cruise altitude"
+   },
+   {
+    "id": "carance|clarance|clearence|clarence|clear ance",
+    "to": "clearance"
+   },
+   {
+    "id": "read for departure|ready for the parture|ready for departer|ready for the departure|red for departure",
+    "to": "ready for departure"
+   },
+   {
+    "id": "folding shirt|holding shirt|fold short|hold sure|whole short|holding shot|holding sure|holding shore|folding short|holding sort|hold in short|hold shot",
+    "to": "holding short"
+   },
+   {
+    "id": "run way|runaway|one way 0|runways|ran way",
+    "to": "runway"
+   },
+   {
+    "id": "air born|air bone|airbone|air borne|a born|hair borne",
+    "to": "airborne"
+   },
+   {
+    "id": "in issue|in initial|an initial|inishal|initials",
+    "to": "initial"
+   },
+   {
+    "id": "steer down|tear down|you down|beer down|geared down|gear dawn|gere down|gear town|gift down|year down|gia down",
+    "to": "gear down"
+   },
+   {
+    "id": "going round|go in around|going a round|go round",
+    "to": "going around"
+   },
+   {
+    "id": "straightin|straight end|strait in|street in|straight and",
+    "to": "straight in"
+   },
+   {
+    "id": "bolt at|bol at|bulls eye|bull's eye|bullsai|bowls eye|bolsa|bull eye|bulls i|bullseyes",
+    "to": "bullseye"
+   },
+   {
+    "id": "rate check|radio chick|radio jack|radio cheque|radio checks",
+    "to": "radio check"
+   },
+   {
+    "id": "may day|maiday|mayay|made a|mede",
+    "to": "mayday"
+   },
+   {
+    "id": "flight a|flight of a",
+    "to": "flight of"
+   },
+   {
+    "id": "mirror space|nearer space|near us base|nearest space|nearest bass|nearest basis",
+    "to": "nearest base"
+   },
+   {
+    "id": "through to mirror|director to|vecter|vecta|victor to",
+    "to": "vector to"
+   },
+   {
+    "id": "clear a runway|clear or runway|clear the runway|clear on runway",
+    "to": "clear of runway"
+   },
+   {
+    "id": "request back home|request back to home|request that home|requested back home",
+    "to": "request vector home"
+   },
+   {
+    "id": "get down|your down|here down",
+    "to": "gear down"
+   },
+   {
+    "id": "final memory|final one was",
+    "to": "final runway"
+   },
+   {
+    "id": "request action|requests action|request taxis|requests taxi|quest taxi|request tax|request tactic|request patch",
+    "to": "request taxi"
+   },
+   {
+    "id": "saygan|say gain|check again|day again|said again|say a gain",
+    "to": "say again"
+   },
+   {
+    "id": "may they|made it made it made it|made it made it",
+    "to": "mayday"
+   },
+   {
+    "id": "both i won|both i went|both i want|boss i won|bulls i won|fold i won|poles i won|bullseye won|bullseye want",
+    "to": "bullseye one"
+   },
+   {
+    "id": "both i|boss i|poles i|fold i",
+    "to": "bullseye"
+   },
+   {
+    "id": "poles and|positioned",
+    "to": "position"
+   },
+   {
+    "id": "taxi departing|taxi department|tech department|taxi to part|taxi to parting|to parking",
+    "to": "taxi to parking"
+   },
+   {
+    "id": "the old red|the over red|over red",
+    "to": "the overhead"
+   },
+   {
+    "id": "full stock|fullstop|foolstop|full stopped",
+    "to": "full stop"
+   },
+   {
+    "id": "low past|low pas|lopass|low path",
+    "to": "low pass"
+   }
+  ],
+  "say": [
+   {
+    "id": "clr",
+    "en": "request clearance|requesting clearance to",
+    "ja": "出発の許可|クリアランス"
+   },
+   {
+    "id": "taxi",
+    "en": "request taxi|ready to taxi|taxi for departure|parking at apron request taxi",
+    "ja": "地上走行|タキシー|タクシーを|滑走路まで|タキシング"
+   },
+   {
+    "id": "holdpt",
+    "en": "holding short runway|holding short of runway|holding short",
+    "ja": "手前に着|手前で待機|ホールドショート"
+   },
+   {
+    "id": "ready",
+    "en": "ready for departure|ready for takeoff|number ready|ready to go|request takeoff|holding short request takeoff",
+    "ja": "離陸の準備|離陸準備|離陸の許可|離陸許可|レディ|離陸を要請|離陸を許可"
+   },
+   {
+    "id": "airborne",
+    "en": "airborne|airborne passing|airborne see you",
+    "ja": "離陸しました|エアボーン|離陸完了"
+   },
+   {
+    "id": "depin",
+    "en": "airborne climbing|passing feet|airborne passing",
+    "ja": "上昇中"
+   },
+   {
+    "id": "ovh",
+    "en": "request overhead|inbound for the overhead|the overhead|overhead full stop|inbound for overhead runway|for overhead runway|overhead approach",
+    "ja": "オーバーヘッド|回り込|オーバーヘッドアプローチ"
+   },
+   {
+    "id": "str",
+    "en": "straight in|request straight in|straight in full stop|request landing|inbound for straight in|for straight in runway",
+    "ja": "着陸をお願い|着陸の許可|着陸許可|直線進入|ストレートイン|着陸したい"
+   },
+   {
+    "id": "init",
+    "en": "initial|mile initial|initial runway",
+    "ja": "イニシャル"
+   },
+   {
+    "id": "final",
+    "en": "base gear down|final gear down|gear down full stop|final runway|gear down|on final",
+    "ja": "脚よし|ギアダウン|最終進入|ファイナル"
+   },
+   {
+    "id": "low",
+    "en": "request low pass|low pass|low approach",
+    "ja": "ローパス|低空通過"
+   },
+   {
+    "id": "clear",
+    "en": "low pass complete",
+    "ja": "通り過ぎました|ローパス完了"
+   },
+   {
+    "id": "vacated",
+    "en": "clear of runway|runway vacated",
+    "ja": "滑走路を出|滑走路を離れ|滑走路クリア|離脱済み"
+   },
+   {
+    "id": "goaround",
+    "en": "going around",
+    "ja": "着陸をやり直|ゴーアラウンド|着陸復行"
+   },
+   {
+    "id": "taxiin",
+    "en": "taxi to parking|request taxi to parking|taxi to apron|request taxi to apron",
+    "ja": "駐機場まで|エプロンまで|エプロンへ"
+   },
+   {
+    "id": "parked",
+    "en": "parked|shutting down|shutdown complete|shutdown complete at apron",
+    "ja": "駐機しました|駐機完了|シャットダウン"
+   },
+   {
+    "id": "cancel",
+    "en": "cancel request",
+    "ja": "取りやめます|キャンセルします"
+   },
+   {
+    "id": "twr",
+    "en": "base frequencies|tower frequency",
+    "ja": "基地の周波数"
+   },
+   {
+    "id": "info",
+    "en": "airfield information|runway in use",
+    "ja": "飛行場の情報|使用滑走路"
+   },
+   {
+    "id": "checkin",
+    "en": "checking in",
+    "ja": "通信を始め|チェックイン"
+   },
+   {
+    "id": "alt",
+    "en": "request cruise altitude|request flight level",
+    "ja": "高度|フライトレベル"
+   },
+   {
+    "id": "vec",
+    "en": "request vector to nearest base|request vector home|request vector|request pigeons|pigeons nearest base",
+    "ja": "針路を|近い基地|帰投します|ピジョンズ"
+   },
+   {
+    "id": "rdv",
+    "en": "vector to nearest friendly|rejoin friendly",
+    "ja": "仲間への針路|合流したい"
+   },
+   {
+    "id": "pic",
+    "en": "request picture",
+    "ja": "全員の位置|ピクチャー"
+   },
+   {
+    "id": "rpt",
+    "en": "say again",
+    "ja": "もう一度お願い|もう一度言って|再送"
+   },
+   {
+    "id": "rcheck",
+    "en": "radio check",
+    "ja": "無線の確認|ラジオチェック|無線チェック"
+   },
+   {
+    "id": "emg",
+    "en": "mayday mayday mayday|declaring emergency",
+    "ja": "メーデー|緊急事態"
+   },
+   {
+    "id": "brk",
+    "en": "breaking",
+    "ja": "ブレイク|ブレーク"
+   },
+   {
+    "id": "base",
+    "en": "turning base",
+    "ja": "ベースターン"
+   },
+   {
+    "id": "pos",
+    "en": "",
+    "ja": "ブルズアイ|位置、"
+   }
+  ],
+  "cards": [
+   {
+    "id": "alpha",
+    "title": "無線: アルファベットと数字",
+    "text": "#アルファベット\nA  Alpha  アルファ\nB  Bravo  ブラボー\nC  Charlie  チャーリー\nD  Delta  デルタ\nE  Echo  エコー\nF  Foxtrot  フォックストロット\nG  Golf  ゴルフ\nH  Hotel  ホテル\nI  India  インディア\nJ  Juliett  ジュリエット\nK  Kilo  キロ\nL  Lima  リマ\nM  Mike  マイク\nN  November  ノーベンバー\nO  Oscar  オスカー\nP  Papa  パパ\nQ  Quebec  ケベック\nR  Romeo  ロメオ\nS  Sierra  シエラ\nT  Tango  タンゴ\nU  Uniform  ユニフォーム\nV  Victor  ビクター\nW  Whiskey  ウィスキー\nX  X-ray  エックスレイ\nY  Yankee  ヤンキー\nZ  Zulu  ズールー\n#数字\n0  Zero  ゼロ\n1  One  ワン\n2  Two  トゥー\n3  Three  スリー（トゥリー）\n4  Four  フォー（フォウア）\n5  Five  ファイフ\n6  Six  シックス\n7  Seven  セブン\n8  Eight  エイト\n9  Nine  ナイナー\n#値の読み方\nOne two one decimal eight / 121.8（ワントゥーワン・デシマル・エイト）\nAltitude one thousand / 高度1,000ft（ワン・サウザンド）\nAltitude five thousand / 高度5,000ft\nFlight level one eight zero / FL180(高度18,000ft)\nTime one two three zero Zulu / 時刻1230Z（ズールー）"
+   },
+   {
+    "id": "talk1",
+    "title": "無線の会話: 交戦の前",
+    "text": "#1. チェックイン＆戦域入り\n1番機: Fence in check.\n   各機、戦闘設定を確認\n2番機: Two. Fence in.\n   2番機、戦闘設定\n#2. Picture／Declare（敵味方識別の基本）\n1番機: Request picture.\n   全体概況を要求\nAWACS: Two groups, bulls 360/30, hot, fast.\n   2グループ、ブルズアイから360/30,ホット,高速\n1番機: Declare, bullseye 090/22, angels 15.\n   ブルズアイから090/22、高度15000ft、識別要請\nAWACS: Bandit.\n   敵性機\n#3. Pre-merge セットアップ（役割分担）\n1番機: Commit north group.\n   北グループにコミット\n1番機: Sorted, lead on lead. Two, support.\n   割当完了。１番機は先頭、2番機は支援\n2番機: Two,Support.\n   ２番機、支援了解\n#4. BRAA 迎撃ベクターの交信\nAWACS: BRAA 330/22, angels 16, hot\n   方位330/距離22nm, 高度16,000ft, ホット\n1番機: One, tally one, high.\n   1番機が1機目視、高高度\n2番機: Two,No joy, request vector.\n   ２番機、視認できない、誘導願う"
+   },
+   {
+    "id": "talk2",
+    "title": "無線の会話: 発射と回避",
+    "text": "#5. ミサイル発射\n1番機: Lead group,Fox-Three\n   先頭集団へARH発射\n1番機: One,Crank left.\n   1番機、クランクを左にとる\n1番機: One,Pitbull.\n   1番機、ミサイル自律誘導開始\n#6. 被発射（AAM）への即応\n1番機: Missile inbound, break right — flares!\n   ミサイル接近、右へブレイク——フレア！\n2番機: Defensive, missile twelve, notching left, chaff.\n   防御機動中、12時方向にミサイル。左にノッチング、チャフ散布\n#7. 被発射（SAM）への即応\n1番機: Mud spike, defending — notching right!\n   SA-6にロックされた、防御機動——右へノッチング！\n1番機: SINGER SA-6, twelve o'clock — break left, chaff!\n   SINGER、SA-6発射検知、12時方向——左へブレイク、チャフ散布！\n2番機: Naked now.\n   現在、RWR反応なし\n#8. 視認/未視認のすれ違い管理\n1番機: One,Tally bandit, one o’clock high.\n   1番機、敵機目視、1時方向、高高度\n2番機: Two,No joy.\n   2番機、視認できない\n1番機: bandit,two o’clock high.\n   敵機、2時方向、高高度\n2番機: Two,Tally one Bandit.\n   2番機、敵機1機視認した"
+   },
+   {
+    "id": "talk3",
+    "title": "無線の会話: 対地・帰投",
+    "text": "#9. 誤ロック回避（Raygun／Buddy spike）\n撃つ側: Raygun, bulls 270/15, angels 15.\n   識別照会、ブルズアイから270/15nm、高度15000ft\n味方: Buddy spike, bulls 270/15.\n   味方の誤ロックだ！ 現在位置、ブルズアイから270/15nm\n撃つ側: Roger, breaking lock.\n   了解、ロック解除する\n#10. A/G アタックラン（In/Off/Dry と評価）\n1番機: One,In from the west.\n   1番機、西から突入\n1番機: Off dry / Bombs away / Rifle / Magnum\n   投弾せずに離脱) / (AGM発射) / (HARM発射\nFAC/JTAC: Shack, CONTINUE.\n   直撃、攻撃継続\n1番機: Shack target.\n   直撃\n#11. 離脱・再編・帰投\n1番機: Egress west, reset north.\n   西へ離脱、北で立て直し\n1番機: Request Pigeons.\n   基地までの方位/距離を求む\nAWACS: Pigeons 270/35.\n   方位270、距離35\n#12. 編隊・機体操作の素早い指示\n1番機: Push up to three-five-zero.\n   350ノットまで加速\n1番機: Power back to two-five-zero.\n   250ノットへ減速\n1番機: Level off at one-zero thousand.\n   10,000ftで水平飛行に移行\n1番機: Roll out heading two-seven-zero.\n   方位270で旋回終了"
+   },
+   {
+    "id": "seq_dep1",
+    "title": "交信の手順: 1 機で離陸",
+    "text": "XX=滑走路 YY=誘導路 ZZ=マイル C/S=呼び名\n自分: (基地) tower, (C/S), single ship (機種). parking at Apron 〇 Request taxi to Runway [XX]\n管制: (C/S), (基地)tower. Taxi to Runway [XX] via [YY], Hold Short.\n自分: Taxi to Runway [XX] via [YY] Hold short, (C/S)\n#タキシング完了\n#ラインナップ開始\n自分: (基地)Tower, (C/S), holding short of Runway [XX] at [YY]. Request takeoff.\n管制: (C/S), line up and wait Runway [XX].\n自分: Line up and wait Runway [XX], (C/S).\n#ラインナップ完了\n#離陸準備\n管制: (C/S), Runway [XX] cleared for takeoff. Wind calm. After departure, Climb and maintain 2,000.\n自分: Cleared for takeoff Runway [XX], climb and maintain 2,000, (C/S).\n#離陸\n自分: (基地) Tower, (C/S), airborne, passing 2,000. See you.\n管制: (C/S), copy. Good luck.\n#離陸完了"
+   },
+   {
+    "id": "seq_arr1",
+    "title": "交信の手順: 1 機で着陸",
+    "text": "XX=滑走路 YY=誘導路 ZZ=マイル C/S=呼び名\n#アプローチ申請\n自分: (基地) Tower, (C/S), single ship (機種), inbound from the [north] [ZZ] miles, for overhead Runway [XX].\n管制: (C/S), (基地) Tower. Inbound copy, Expect Runway [XX] via overhead approach.\n自分: Expect Runway [XX] via overhead approach, (C/S).\n#アプローチ許可\n管制: (C/S), cleared for the overhead approach Runway [XX]. Report initial.\n自分: Cleared for the overhead approach Runway [XX], will report initial, (C/S).\n#イニシャル通過\n自分: (C/S), initial Runway [XX].\n#ブレイクポイント(タッチダウンポイント直上)通過でブレイク\n自分: (C/S), breaking.\n#ベースターン開始\n自分: (C/S), turning base.\n#ファイナル開始\n自分: (C/S), on final.\n#着陸許可\n管制: (C/S), Runway [XX], wind calm, cleared to land.\n自分: Cleared to land. Runway [XX], (C/S).\n#着陸後\n管制: (C/S), welcome back. Exit [right] on [YY], taxi to Apron 〇.\n自分: Exit [right] on [YY], taxi to Apron 〇, (C/S).\n自分: (C/S), clear of Runway [XX] at [YY].\n#駐機(エプロン)の指示\n管制: (C/S), taxi to Apron 〇 via [YY], [Y]\n自分: Taxi to Apron 〇 via [YY], [Y], (C/S)\n#駐機完了(任意)\n自分: (C/S), shutdown complete at Apron 〇."
+   },
+   {
+    "id": "seq_dep2",
+    "title": "交信の手順: 編隊で離陸",
+    "text": "XX=滑走路 YY=誘導路 ZZ=マイル C/S=呼び名\n1番機: (基地) tower, [Falcon] Flight of [ 2 ] parking at Apron 〇 Request taxi to Runway [XX]\n管制: [Falcon] Flight, (基地)tower. Taxi to Runway [XX] via [YY], Hold Short.\n1番機: Taxi to Runway [XX] via [YY] Hold short, [Falcon] Flight\n1番機→編隊: [Falcon] 2, taxi in trail\n2番機: Two.\n#タキシング完了\n1番機: (基地)Tower, [Falcon] Flight, holding short of Runway [XX] at [YY]. Request takeoff.\n管制: [Falcon] Flight, line up and wait Runway [XX].\n1番機: Line up and wait Runway [XX], [Falcon] Flight.\n1番機→編隊: [Falcon] 2, line up Echelon [Right].\n2番機: Two.\n#ラインナップ完了\n管制: [Falcon] Flight, Runway [XX] cleared for takeoff. Wind calm. After departure, Climb and maintain 2,000.\n1番機: Cleared for takeoff Runway [XX], climb and maintain 2,000, [Falcon] Flight.\n1番機→編隊: Brakes set.\n2番機: Two. Brakes set.\n1番機→編隊: Run-up check... set power [83]… stabilize.\n2番機: Two.set power [83]…stabilized.\n1番機→編隊: Run-up check complete. Set takeoff thrust.\n2番機: Two. Thrust set.\n1番機→編隊: Release brakes ready…NOW.\n2番機: Two.\n1番機→編隊: One, Rolling.\n2番機: Two, Rolling\n1番機: (基地) Tower, [Falcon] Flight, airborne, passing 2,000. See you.\n管制: [Falcon] Flight, copy. Good luck.\n#離陸完了\n1番機→編隊: Two, Rejoin on me, [right] side.\n2番機: Two.\n1番機→編隊: Three, Four, rejoin [Left] side. Form fingertip\n2番機: Three. / Four.\n#合流と隊形構成(任意)\n2番機: Two, One, visual.\n1番機→編隊: One, Two visual. Continue rejoin.\n2番機: Two, in position.\n1番機→編隊: Roger, maintain echelon [Right].\n#完了"
+   },
+   {
+    "id": "seq_arr2",
+    "title": "交信の手順: 編隊で着陸",
+    "text": "XX=滑走路 YY=誘導路 ZZ=マイル C/S=呼び名\n1番機: (基地) Tower, [Falcon] Flight of [ 2 ], inbound from the [north] [ZZ] miles, for overhead Runway [XX].\n管制: [Falcon] Flight, (基地) Tower. Inbound copy, Expect Runway [XX] via overhead approach.\n1番機: Expect Runway [XX] via overhead approach, [Falcon] Flight.\n管制: [Falcon] Flight, cleared for the overhead approach Runway [XX]. Report initial.\n1番機: Cleared for the overhead approach Runway [XX], will report initial, [Falcon] Flight.\n1番機: [Falcon] 1-1, initial Runway [XX].\n1番機→編隊: Two, break [right], 5 seconds.\n2番機: Two.\n#ブレイクポイント(タッチダウンポイント直上)通過でブレイク (※2番機以降は指定のカウント経過後)\n1番機: [Falcon]1-1, breaking.\n2番機: [Falcon]1-2, breaking.\n#ベースターン開始\n1番機: [Falcon]1-1, turning base.\n2番機: [Falcon]1-2, turning base.\n#ファイナル開始(1番機)\n1番機: [Falcon]1-1, on final.\n#着陸許可(1番機)\n管制: [Falcon]1-1, Runway [XX], wind calm, cleared to land.\n1番機: Cleared to land. Runway [XX], [Falcon]1-1.\n管制: [Falcon]1-1, welcome back. Exit [right] on [YY], taxi to Apron 〇.\n1番機: Exit [right] on [YY], taxi to Apron 〇, [Falcon]1-1.\n#ファイナル開始(2番機)\n2番機: [Falcon]1-2, on final.\n#着陸許可(2番機)\n管制: [Falcon]1-2, Runway [XX], wind calm, cleared to land.\n2番機: Cleared to land. Runway [XX], [Falcon]1-2.\n#着陸後(2番機)\n管制: [Falcon]1-2, welcome back. Exit [right] on [YY], taxi to Apron 〇.\n2番機: Exit [right] on [YY], taxi to Apron 〇, [Falcon]1-2.\n1番機: [Falcon]1-1, clear of Runway [XX] at [YY].\n2番機: [Falcon]1-2, clear of Runway [XX] at [YY].\n#駐機(エプロン)の指示\n管制: [Falcon] Flight, taxi to Apron 〇 via [YY], [Y]\n1番機: Taxi to Apron 〇 via [YY], [Y], [Falcon] Flight\n#駐機完了(任意)\n1番機: [Falcon] Flight, shutdown complete at Apron 〇."
+   }
+  ],
+  "editors": [],
+  "set": [
+   {
+    "id": "lineup",
+    "val": "12",
+    "desc": "離陸の許可の前に「line up and wait」と言い、この秒数のあとに許可を出す(0 = すぐに許可)"
+   },
+   {
+    "id": "lock",
+    "val": "phr freq",
+    "desc": "許可が無い人には変えさせないもの。phr = 定型文・呼び名 / freq = 周波数と使う局。データベースは、いつも許可が必要"
+   }
+  ]
+ }
+}
