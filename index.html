@@ -178,7 +178,7 @@ footer{border-top:1px solid var(--line);margin-top:26px;padding-top:16px;color:v
 <script>
 /* 配布先のURLが決まったら、ここに入れる(空のままだと「準備中」と表示) */
 /* リリースするときは、ここの2つだけ書き換える。VER=アプリの版(大.中.小)、TAG=GitHubのリリースのタグ */
-var VER="1.1.31",TAG="v1.0";
+var VER="1.1.32",TAG="v1.0";
 /* 最初のミッションの版。更新したら、ここと NEWS の先頭に k:"mission" で1件足す(説明書を直したときは k:"readme" で1件)。ミッションを増やすときは、下の MISSIONS に1件足す */
 var MVER="1.2.23",MFILE="DCS4YA-style_Coop-mission_blue_v"+MVER+".blk";
 var M1VER="1.1.0",M1FILE="Coop01_v"+M1VER+".blk";   /* Coop01 の版 */
@@ -191,6 +191,10 @@ var GFORM="https://docs.google.com/forms/d/e/1FAIpQLSdYngct9r8FrhxCV4lT8Sosy3zO5
 var GENTRY={kind:"entry.1371133371",role:"entry.762483678",mode:"entry.894816735",where:"entry.250444585",what:"entry.1421680029",steps:"entry.1917121406",want:"entry.326128816",env:"entry.926829010",ver:"entry.592079994"};
 var BASE="https://github.com/imaima-coop/WT_MapRadio/releases/download/"+TAG+"/";
 var NEWS=[
+  {d:"2026-12-30",k:"app",v:"v1.1.32",t:"公開した直後につながらないときの案内を直しました",items:[
+   "公開したアドレスが使えるまでの待ち時間を、ホストの画面に出すようにしました。Cloudflare 側の遅れで、数分〜20 分ほどかかることがあります。公開をやめずに待ってください",
+   "参加コードでつなぐ人は、アドレスの準備ができしだい、自動でつながります。準備の途中でも、届くときは先につなぎます",
+   "飛行場で止まっている機体を、駐機中として地図に残すようにしました"]},
   {d:"2026-12-30",k:"app",v:"v1.1.31",t:"飛行場チャートを追加。AI 管制が、誘導路の名前で案内します",items:[
    "青軍ベースの呼び名が「SteinVik(ステインヴィーク)」になり、滑走路・誘導路・スタンドの図が入りました。地図とニーボードから見られます",
    "AI 管制が、通る誘導路・手前で止まる滑走路・着陸後の出口・スタンドの番号を言うようになりました。言われた道順は、地図とニーボードに青い線で出ます",
