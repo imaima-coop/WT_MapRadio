@@ -1,8 +1,8 @@
 {
  "app": "WT_MapRadio data",
  "schema": 1,
- "rev": 4,
- "ver": "2026-12-30 04:34",
+ "rev": 5,
+ "ver": "2026-12-30 04:58",
  "note": "",
  "t": {
   "gloss": [
@@ -6145,6 +6145,11 @@
    {
     "id": "NWOC-BFMG-NH6U-3RLJ",
     "name": "SIDEN-KAI",
+    "scope": "all"
+   },
+   {
+    "id": "RZJU-A6AO-ASZ4-2TCX",
+    "name": "ima ima",
     "scope": "all"
    }
   ],
