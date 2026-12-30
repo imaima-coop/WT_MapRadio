@@ -1000,9 +1000,59 @@ li{margin:3px 0}
 <ul>
 <li>灯火には<strong>専用のアセット</strong>を使います。入れていない人の画面では、灯火の一部しか見えません。<strong>参加する全員</strong>が入れてください。</li>
 <li>入れ方(かんたん): ランチャーの「選んで入れる」で「クルーズ飛行 3 種と、灯火のアセット」を選びます。</li>
-<li>入れ方(手で): 配布ページの <code>steinvik_cruise_lights.zip</code> を開き、中の <code>content</code> と <code>UserMissions</code> を、War Thunder のフォルダ(<code>launcher.exe</code> がある所)にそのまま重ねます。</li>
+<li>入れ方(手で): 下の「灯火のアセットを手で入れる」を見てください。</li>
 <li>どちらの場合も、入れたあとに War Thunder を開き直してください。</li>
 <li>やめるときは、<code>content\pkg_local\res\pkg_local_cruise_lights_fx.grp</code> を消します。</li>
+</ul>
+<h4 id="灯火のアセットを手で入れる">灯火のアセットを手で入れる</h4>
+<ol>
+<li>War Thunder を閉じます。</li>
+<li>配布ページの <code>steinvik_cruise_lights.zip</code> をダウンロードし、右クリックして「すべて展開」を選びます。</li>
+<li>War Thunder のフォルダを開きます(<code>launcher.exe</code> がある所。開き方は下の表)。</li>
+<li>展開した中の <code>content</code> と <code>UserMissions</code> の 2 つを、War Thunder のフォルダへコピーします。「置き換えますか」と聞かれたら、置き換えます。前からある <code>content</code> の中身は消えません。</li>
+<li>War Thunder を起動します。</li>
+</ol>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>War Thunder を入れた方法</th>
+<th>フォルダの開き方</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Gaijin のランチャー</td>
+<td>エクスプローラーのアドレス欄に <code>%LOCALAPPDATA%\WarThunder</code> を貼って Enter。別の場所に入れた人は、その場所を開きます</td>
+</tr>
+<tr>
+<td>Steam</td>
+<td>ライブラリの War Thunder を右クリックし、「管理」→「ローカルファイルを閲覧」</td>
+</tr>
+</tbody>
+</table></div>
+<p>次の場所にファイルがあれば、正しく入っています。</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>確かめる場所(War Thunder のフォルダの中)</th>
+<th>もの</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>content\pkg_local\res\pkg_local_cruise_lights_fx.grp</code></td>
+<td>灯火のアセット</td>
+</tr>
+<tr>
+<td><code>UserMissions\cruise_dawn_mp.blk</code> など 3 つ</td>
+<td>ミッション</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>灯火が見えないとき</strong>: <code>War Thunder\steinvik_cruise_lights\content\…</code> のように、zip のフォルダごと入れていないか確かめます。<code>content</code> は、War Thunder のフォルダのすぐ下に重ねます。</li>
+<li><strong>自分には見えるのに、仲間には見えないとき</strong>: 仲間の PC にも入れてもらいます。</li>
+<li>新しい版が出たら、同じ手順で上書きします。</li>
 </ul>
 <h3 id="飛行計画">飛行計画</h3>
 <p>ホストが作って配ります。</p>
@@ -1490,13 +1540,31 @@ li{margin:3px 0}
 <h3 id="ウイルス対策ソフトに止められる">ウイルス対策ソフトに止められる</h3>
 <p>ランチャーとアプリは、署名のない自作の exe です。起動するときに部品をフォルダへ取り出すため、ノートンなどが怪しい動きと見て、部品や exe を消すことがあります。Python を入れても直りません。</p>
 <p>除外は、守りを弱める設定です。<strong>配布ページからダウンロードした exe</strong> だけにして、気になる人は使わない判断をしてください。</p>
-<p><strong>ノートンの場合</strong>(版によって、名前や場所が少し違います)
-1. ノートンの「検疫」(セキュリティ履歴)に、<code>WT_MapRadio</code> の exe が入っていれば、「例外を作成して復元」を選びます。
-2. ノートンを開き、「セキュリティ」→「高度なセキュリティ」→「コンピュータ」→「ウイルス対策」→「除外」タブ →「追加」を選びます。
-3. 次の 2 つのフォルダを追加します。
-   - ランチャーとアプリを入れたフォルダ
-   - <code>C:\Users\(自分の名前)\AppData\Local\WT_MapRadio</code>(見つからないときは、エクスプローラーのアドレス欄に <code>%LOCALAPPDATA%</code> と入れると開けます。まだ無ければ、<code>WT_MapRadio</code> という名前で作ります)
-4. exe が消えていたら、ダウンロードし直して開きます。</p>
+<p><strong>ノートンの場合</strong>(版によって、名前や場所が少し違います)</p>
+<ol>
+<li>ノートンの「検疫」(セキュリティ履歴)に、<code>WT_MapRadio</code> の exe が入っていれば、「例外を作成して復元」を選びます。</li>
+<li>ノートンを開き、「セキュリティ」→「高度なセキュリティ」→「コンピュータ」→「ウイルス対策」→「除外」タブ →「追加」を選びます。</li>
+<li>下の表の 2 つのフォルダを追加します。</li>
+<li>exe が消えていたら、ダウンロードし直して開きます。</li>
+</ol>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>除外するフォルダ</th>
+<th>開き方</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ランチャーとアプリを入れたフォルダ</td>
+<td>自分で決めた場所です</td>
+</tr>
+<tr>
+<td><code>C:\Users\(自分の名前)\AppData\Local\WT_MapRadio</code></td>
+<td>エクスプローラーのアドレス欄に <code>%LOCALAPPDATA%</code> と入れると、1 つ上のフォルダが開きます。<code>WT_MapRadio</code> がまだ無ければ作ります</td>
+</tr>
+</tbody>
+</table></div>
 <ul>
 <li>2 つ目のフォルダが効くのは、アプリ v1.1.43・ランチャー v1.2.1 からです。それより前の版は、部品を一時フォルダに取り出すため、除外しきれません。</li>
 <li>ウイルス対策ソフトを丸ごと切る必要はありません。</li>

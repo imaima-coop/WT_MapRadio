@@ -908,7 +908,7 @@ function dlCard(box,title,btn,href,sub){
  dlCard(app,"ランチャー(おすすめ・次からは自動で更新)","ランチャーをダウンロード",BASE+"WT_MapRadio_Launcher.exe","今まで使っていたフォルダに入れて開くと、設定を引き継ぎます");
  dlCard(app,"アプリ本体だけ(手で更新する人向け)","exe をダウンロード",BASE+"WT_MapRadio_v"+VER+".exe","WT_MapRadio_v"+VER+".exe");
  dlCard(app,"README.html(使い方・画像入り)","README をダウンロード",BASE+"README.html");
- var zs={};MISSIONS.forEach(function(m){if(!m.zip)return dlCard(mis,m.name,"ダウンロード",(m.base||BASE)+m.file,m.file);if(zs[m.zip])return;zs[m.zip]=1;dlCard(mis,"クルーズ飛行 3 種と、灯火のアセット","まとめてダウンロード(zip)",BASE+m.zip,m.zip+" ・ ランチャーの「選んで入れる」なら、自動で正しい場所に入ります")});
+ var zs={};MISSIONS.forEach(function(m){if(!m.zip)return dlCard(mis,m.name,"ダウンロード",(m.base||BASE)+m.file,m.file);if(zs[m.zip])return;zs[m.zip]=1;dlCard(mis,"クルーズ飛行 3 種と、灯火のアセット","まとめてダウンロード(zip)",BASE+m.zip,m.zip+" ・ ランチャーの「選んで入れる」なら、自動で正しい場所に入ります。手で入れる人は、中の README.txt を見てください")});
 })();
 (function(){
  var $=function(i){return document.getElementById(i)};
