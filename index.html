@@ -178,9 +178,9 @@ footer{border-top:1px solid var(--line);margin-top:26px;padding-top:16px;color:v
 <script>
 /* 配布先のURLが決まったら、ここに入れる(空のままだと「準備中」と表示) */
 /* リリースするときは、ここの2つだけ書き換える。VER=アプリの版(大.中.小)、TAG=GitHubのリリースのタグ */
-var VER="1.1.42",TAG="v1.0";
+var VER="1.1.43",TAG="v1.0";
 /* ランチャーの版。wt_launcher.py の LVER と同じ数字(ランチャーは、リリースの exe とこのページの NEWS を見て更新する) */
-var LVER="1.2.0";
+var LVER="1.2.1";
 /* 最初のミッションの版。更新したら、ここと NEWS の先頭に k:"mission" で1件足す(説明書を直したときは k:"readme" で1件)。ミッションを増やすときは、下の MISSIONS に1件足す */
 var MVER="1.2.23",MFILE="DCS4YA-style_Coop-mission_blue_v"+MVER+".blk";
 var M1VER="1.1.0",M1FILE="Coop01_v"+M1VER+".blk";   /* Coop01 の版 */
@@ -194,6 +194,10 @@ var GFORM="https://docs.google.com/forms/d/e/1FAIpQLSdYngct9r8FrhxCV4lT8Sosy3zO5
 var GENTRY={kind:"entry.1371133371",role:"entry.762483678",mode:"entry.894816735",where:"entry.250444585",what:"entry.1421680029",steps:"entry.1917121406",want:"entry.326128816",env:"entry.926829010",ver:"entry.592079994"};
 var BASE="https://github.com/imaima-coop/WT_MapRadio/releases/download/"+TAG+"/";
 var NEWS=[
+  {d:"2026-12-31",k:"app",v:"v1.1.43",t:"ウイルス対策ソフトに止められたとき、除外できるようにしました",items:[
+   "起動のたびに取り出す部品の場所を、決まったフォルダ(%LOCALAPPDATA%\\WT_MapRadio)にしました。ノートンなどで、このフォルダとアプリのフォルダを除外すれば、起動できます",
+   "「Failed to start embedded python interpreter」と出る人は、README の「ウイルス対策ソフトに止められる」を見てください",
+   "使い終わった部品が残らないように、起動のときに片付けます"]},
   {d:"2026-12-31",k:"mission",mid:"cruise",v:"更新",t:"クルーズ用のミッションを更新し、灯火のアセットの配布を始めました",items:[
    "機体の灯火を見るには、参加する全員に「灯火のアセット」が必要です。ミッション 3 種と一緒に、1 つの zip にまとめました",
    "ランチャーの「選んで入れる」なら、ミッションも灯火も自動で正しい場所に入ります。手で入れるときは、zip の中身を War Thunder のフォルダに、そのまま重ねてください",
