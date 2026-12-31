@@ -181,11 +181,11 @@ footer{border-top:1px solid var(--line);margin-top:26px;padding-top:16px;color:v
 var VER="1.1.50",TAG="v1.0";
 /* ランチャーの版。wt_launcher.py の LVER と同じ数字(ランチャーは、リリースの exe とこのページの NEWS を見て更新する) */
 var LVER="1.3.1";
-/* 最初のミッションの版。更新したら、ここと NEWS の先頭に k:"mission" で1件足す(説明書を直したときは k:"readme" で1件)。ミッションを増やすときは、下の MISSIONS に1件足す */
-var MVER="1.2.23",MFILE="DCS4YA-style_Coop-mission_blue_v"+MVER+".blk";
+/* 最初のミッションの版。新しい版を配るときは、publish.bat が、ここの数字と NEWS(k:"mission")を自動で書き換える(変更点の文は SHARED/MISSION_NEWS.md から。説明書を直したときは k:"readme" で1件)。ミッションを増やすときは、下の MISSIONS に1件足す */
+var MVER="1.2.30",MFILE="DCS4YA-style_Coop-mission_blue_v"+MVER+".blk";
 var M1VER="1.1.0",M1FILE="Coop01_v"+M1VER+".blk";   /* Coop01 の版 */
-var MRVER="1.0.18",MRFILE="DCS4YA-style_Coop-mission_red_v"+MRVER+".blk";   /* 赤軍版の版 */
-var MPVER="1.0.3",MPFILE="DCS4YA-style_PvP-mission_v"+MPVER+".blk";   /* 対戦(PvP)版の版 */
+var MRVER="1.0.25",MRFILE="DCS4YA-style_Coop-mission_red_v"+MRVER+".blk";   /* 赤軍版の版 */
+var MPVER="1.0.9",MPFILE="DCS4YA-style_PvP-mission_v"+MPVER+".blk";   /* 対戦(PvP)版の版 */
 var MCFILE="cruise_dawn_mp.blk",MNFILE="cruise_night_mp.blk",MFFILE="cruise_free_mp.blk";   /* クルーズ用(名前に版は付かない) */
 var MCZIP="steinvik_cruise_lights.zip";   /* クルーズ 3 種と灯火のアセット(content/…)をまとめた zip。リリースには、これだけを上げる(ランチャーもこれを見る) */
 /* Google フォームの設定。URL は「送信」→リンクの、…/viewform の形(?usp=… は不要)。ENTRY は「事前入力したURLを取得」で出る entry.数字(書かない項目は空のまま)。
@@ -194,6 +194,39 @@ var GFORM="https://docs.google.com/forms/d/e/1FAIpQLSdYngct9r8FrhxCV4lT8Sosy3zO5
 var GENTRY={kind:"entry.1371133371",role:"entry.762483678",mode:"entry.894816735",where:"entry.250444585",what:"entry.1421680029",steps:"entry.1917121406",want:"entry.326128816",env:"entry.926829010",ver:"entry.592079994"};
 var BASE="https://github.com/imaima-coop/WT_MapRadio/releases/download/"+TAG+"/";
 var NEWS=[
+  {d:"2027-01-01",k:"mission",mid:"coop",v:"v1.2.30",t:"飛行場の配置を直し、出撃地点と補給の区域を増やしました",items:[
+   "テルハーデンを、新しい場所と向きに移しました。滑走路は 04/22 から 01/19 に変わりました。ふだんは離陸も着陸も 19 を使います(01 は緊急の着陸だけ)",
+   "出撃地点を、駐機場の線に合わせて直しました。ステインヴィークは 10 → 20 か所、テルハーデンとブレイダーレンは 6 → 12 か所、ヴィエストフィーエルは 10 → 11 か所です。飛行場の外にはみ出していた地点は、なくしました",
+   "補給の区域を、駐機場に合わせて置き直しました。ステインヴィークとヴィエストフィーエルは 2 か所、ダールストランドも 2 か所、レイブンホルトは 4 か所に増えています",
+   "案内文の飛行場の名前を、アプリと配布ページに合わせました(例: Sandholm Air Base を占領せよ)",
+   "出撃地点の一覧では、飛行場が略称で出ます: SVK = SteinVik、SDH = Sandholm、DRL = Darlstrand、SUO = Suonpera、THD = Tellharden、BDL = Breidalen、VST = Viestfiell、STP = Stonepass、RVH = Ravenholt",
+   "アプリは v1.1.50 以降を使ってください。新しい配置のチャートと、滑走路の向きに対応しています",
+   "ファイルの名前が、DCS4YA-style_Coop-mission_blue_v1.2.30.blk になりました。全員が、新しいファイルに入れ替えてください"]},
+  {d:"2027-01-01",k:"mission",mid:"coopred",v:"v1.0.25",t:"飛行場の配置を直し、出撃地点と補給の区域を増やしました",items:[
+   "本拠のテルハーデンを、新しい場所と向きに移しました。滑走路は 04/22 から 01/19 に変わりました。ふだんは離陸も着陸も 19 を使います(01 は緊急の着陸だけ)。ブルズアイの場所も、一緒に動いています",
+   "出撃地点を、駐機場の線に合わせて直しました。テルハーデンとブレイダーレンは 6 → 12 か所、ヴィエストフィーエルは 10 → 11 か所です。飛行場の外にはみ出していた地点は、なくしました",
+   "補給の区域を、駐機場に合わせて置き直しました。ヴィエストフィーエルとダールストランドは 2 か所、レイブンホルトは 4 か所に増えています",
+   "案内文の飛行場の名前を、アプリと配布ページに合わせました(例: Suonpera Air Base を占領せよ)",
+   "出撃地点の一覧では、飛行場が略称で出ます: THD = Tellharden、SUO = Suonpera、RVH = Ravenholt、BDL = Breidalen、VST = Viestfiell、STP = Stonepass、DRL = Darlstrand、SDH = Sandholm",
+   "アプリは v1.1.50 以降を使ってください。新しい配置のチャートと、滑走路の向きに対応しています",
+   "ファイルの名前が、DCS4YA-style_Coop-mission_red_v1.0.25.blk になりました。全員が、新しいファイルに入れ替えてください"]},
+  {d:"2027-01-01",k:"mission",mid:"pvp",v:"v1.0.9",t:"飛行場の配置を直し、占領した飛行場で補給できるようにしました",items:[
+   "赤チームの本拠テルハーデンを、新しい場所と向きに移しました。滑走路は 04/22 から 01/19 に変わりました。ふだんは離陸も着陸も 19 を使います(01 は緊急の着陸だけ)",
+   "本拠の出撃地点を増やしました。ステインヴィークは 10 → 20 か所、テルハーデンは 6 → 12 か所です",
+   "中立の飛行場(ダールストランド・ストーンパス・スオンペラ・レイブンホルト)に、補給の区域を置きました。使えるのは、占領しているチームだけです。占領して少しすると開き、奪われると閉じます",
+   "案内文の飛行場の名前を、アプリと配布ページに合わせました",
+   "出撃地点の一覧では、飛行場が略称で出ます: SVK = SteinVik、THD = Tellharden、DRL = Darlstrand、STP = Stonepass、SUO = Suonpera、RVH = Ravenholt",
+   "アプリは v1.1.50 以降を使ってください。新しい配置のチャートと、滑走路の向きに対応しています",
+   "ファイルの名前が、DCS4YA-style_PvP-mission_v1.0.9.blk になりました。全員が、新しいファイルに入れ替えてください"]},
+  {d:"2027-01-01",k:"mission",mid:"cruise",v:"v1.1.5",t:"飛行場の配置を直し、出撃地点と灯火の地点を変えました",items:[
+   "テルハーデンを、新しい場所と向きに移しました。滑走路は 04/22 から 01/19 に変わりました。ふだんは離陸も着陸も 19 を使います(01 は緊急の着陸だけ)",
+   "灯火が付くテルハーデンの地点が変わりました: 03 F-2A、06 F-15系、09 F-16C、10 F/A-18E/F。ステインヴィークの 01〜11 は、前と同じ機種です",
+   "F/A-18E/F の着陸灯に、機首の下の照り返しを足しました",
+   "出撃地点と補給の区域を、駐機場の線に合わせて直しました。テルハーデンとブレイダーレンは 12 か所、ヴィエストフィーエルは 11 か所になりました",
+   "出撃地点の一覧では、飛行場が略称で出ます: SVK = SteinVik、SDH = Sandholm、DRL = Darlstrand、SUO = Suonpera、THD = Tellharden、BDL = Breidalen、VST = Viestfiell、STP = Stonepass、RVH = Ravenholt",
+   "灯火のアセットは前と同じなので、もう入れている人は、アセットを入れ直さなくてかまいません",
+   "アプリは v1.1.50 以降を使ってください。新しい配置のチャートと、滑走路の向きに対応しています",
+   "入れ直すときは、ランチャーか、ダウンロードの zip を使ってください"]},
   {d:"2027-01-01",k:"app",v:"v1.1.50",t:"飛行場の名前とチャート 9 枚・用語の検索・ATC の流れの予習・自由な文の翻訳・復唱と聞き取りの修正",items:[
    "飛行場の名前を 9 つにそろえました。SteinVik・Tellharden・Sandholm・Darlstrand・Stonepass・Suonpera・Ravenholt・Viestfiell・Breidalen です。地図・無線・読み上げ・MFD・ニーボードのすべてで、この名前になります(前の「A 飛行場」「Alpha Base」などは出ません)。名前と周波数は場所で決まるので、青軍版・赤軍版・対戦・クルーズのどれでも同じです",
    "9 か所すべてのチャートと、全体を 1 枚にしたエリアチャートが入りました。AI 管制は、どの飛行場でも、スタンドから滑走路、滑走路からスタンドや Rearm zone までの誘導路を言って案内します。地図・ニーボードでも見られます",
@@ -901,7 +934,7 @@ var MISSIONS=[
   about:[
    ["内容","敵のいない早朝の空を、自由に飛ぶミッションです。目標や占領はありません。編隊での長距離飛行、定期便、景色めぐりや撮影に使えます。"],
    ["出撃できる場所","すべての飛行場(9 か所)、空母 USS Nimitz、ヘリパッドです。青軍で参加してください。"],
-   ["機体の灯火","SteinVik Air Base(01〜04 F-15系、05・06 F-16C、07〜09 F/A-18E/F、10・11 F-2A)か Tellharden Air Base(01 F-16C、02 F/A-18E/F、03 F-15系、04 F-2A)の「〇〇 専用(灯火あり)」の地点から、その機種で出ると、航法灯や着陸灯が付きます。見るには、参加する全員に灯火のアセットが必要です(ダウンロードの zip に入っています)。ほかの機種・地点でも飛べます(灯火は付きません)。"],
+   ["機体の灯火","SteinVik Air Base(01〜04 F-15系、05・06 F-16C、07〜09 F/A-18E/F、10・11 F-2A)か Tellharden Air Base(4 機種が 1 か所ずつ)の「〇〇 専用(灯火あり)」の地点から、その機種で出ると、航法灯や着陸灯が付きます。見るには、参加する全員に灯火のアセットが必要です(ダウンロードの zip に入っています)。ほかの機種・地点でも飛べます(灯火は付きません)。"],
    ["アプリ","固定ステアポイントは出ません。クルーズの画面で飛行計画を作って配ると、経路が全員の地図と MFD に出ます。AI 管制・編隊ガイド・飛行証明も使えます。"]
   ]},
  {id:"cruisenight",name:"クルーズ飛行(夜・灯火あり)",ver:"",zip:MCZIP,file:MNFILE,
