@@ -1,9 +1,9 @@
 {
  "app": "WT_MapRadio data",
  "schema": 1,
- "rev": 10,
- "ver": "2026-12-31 08:23",
- "note": "交信の文を公式文書(FAA JO 7110.65・Multi-Service Brevity Codes 2025)に合わせた",
+ "rev": 11,
+ "ver": "2026-12-31 18:17",
+ "note": "管制の聞き返し・確認・訂正の文を足した",
  "t": {
   "gloss": [
    {
@@ -4461,6 +4461,26 @@
     "id": "s.t_vec",
     "ja": "{S}、{C}、{X}への方位を要請します。",
     "en": "{S}, {C}, request vector to {X}."
+   },
+   {
+    "id": "c.confrw",
+    "ja": "{C}、{R}と聞こえました。案内は{X}です。どちらですか。",
+    "en": "{C}, confirm {R}? You were assigned {X}."
+   },
+   {
+    "id": "c.fixed",
+    "ja": "{C}、了解。前の内容は取り消します。用件をどうぞ。",
+    "en": "{C}, roger, disregard my last. Say your request."
+   },
+   {
+    "id": "s.neg",
+    "ja": "違います。{C}。",
+    "en": "Negative, {C}."
+   },
+   {
+    "id": "s.fix",
+    "ja": "違います。前の内容は取り消してください。{C}。",
+    "en": "Negative, disregard my last, {C}."
    }
   ],
   "menu": [
