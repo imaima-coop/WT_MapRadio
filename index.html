@@ -178,7 +178,7 @@ footer{border-top:1px solid var(--line);margin-top:26px;padding-top:16px;color:v
 <script>
 /* 配布先のURLが決まったら、ここに入れる(空のままだと「準備中」と表示) */
 /* リリースするときは、ここの2つだけ書き換える。VER=アプリの版(大.中.小)、TAG=GitHubのリリースのタグ */
-var VER="1.1.47",TAG="v1.0";
+var VER="1.1.49",TAG="v1.0";
 /* ランチャーの版。wt_launcher.py の LVER と同じ数字(ランチャーは、リリースの exe とこのページの NEWS を見て更新する) */
 var LVER="1.3.1";
 /* 最初のミッションの版。更新したら、ここと NEWS の先頭に k:"mission" で1件足す(説明書を直したときは k:"readme" で1件)。ミッションを増やすときは、下の MISSIONS に1件足す */
@@ -194,6 +194,24 @@ var GFORM="https://docs.google.com/forms/d/e/1FAIpQLSdYngct9r8FrhxCV4lT8Sosy3zO5
 var GENTRY={kind:"entry.1371133371",role:"entry.762483678",mode:"entry.894816735",where:"entry.250444585",what:"entry.1421680029",steps:"entry.1917121406",want:"entry.326128816",env:"entry.926829010",ver:"entry.592079994"};
 var BASE="https://github.com/imaima-coop/WT_MapRadio/releases/download/"+TAG+"/";
 var NEWS=[
+  {d:"2026-12-31",k:"app",v:"v1.1.49",t:"カスタムバトルに貼るリンクを、開ける置き場所に変えました",items:[
+   "「カスタムバトルに貼るリンク」で、ゲームがミッションをダウンロードできないことがあったため、リンクの置き場所を変えました。前のリンク(github.io で始まるもの)を登録した人は、新しいリンクをコピーして入れ直してください(1 回だけ)"]},
+  {d:"2026-12-31",k:"app",v:"v1.1.48",t:"MFD を 2 枚・着弾時刻(試験)・言いたいことを英語に・聞き取りの改善",items:[
+   "MFD を、ゲーム画面に同時に 2 枚まで出せます。種類・ページ・位置は別々に覚えます。ブラウザでも F-16 と F/A-18 を 2 枚並べられます",
+   "F-16 に HARM と TOT、F/A-18 風に TOT のページを足しました(試験中)。AGM-88C / G の着弾までの秒数、撃つ時刻、ステアポイントや選んだ地点までの時間が出ます。測っていない高度・速度では、秒数を出しません",
+   "「言いたいことを英語に」: 日本語で打つか話すと、無線で使う英語の文にします。いまの局・自分の呼び名も入ります。押すと、そのまま読む・送る文になります",
+   "ゲーム中は「翻訳のキー」を押しながら日本語で話すと、英語の文がゲーム画面に出ます(その声は無線に流れません)。訳すのはホストの PC の中だけで、外のサービスは使いません",
+   "AI 管制が、1 人ずつ、いまの段階(地上・離陸・飛行中・着陸)と、出した指示・滑走路・経路を覚えます。途中で別の話に飛ばないようにしました",
+   "聞き返しへの返事は、聞かれた本人の、聞かれた内容への答えとして受け取ります。流れに合わない用件に聞こえたときは、進める前に確かめます",
+   "AI が違う内容で返したときは「Negative」「違う、離陸です」のように言うと、取り消して元の流れに戻ります。ゲーム中の選択肢にも「違うと伝える」があります",
+   "聞き取った声を、無線の単語に直して見せます。カタカナの並びではなく「Ground, Viper 2, request taxi for departure」のように出ます。単語に直した文は、用件の見分けにも使います",
+   "マイクの音の変え方を直しました。前は高い音が濁り、s や t が聞き取りにくくなっていました。キーを押すのと同時に話しても頭が切れにくく、音が一瞬とぎれても 2 つに分かれません",
+   "局名とコールサインを、参加している人と飛行場の名前に合わせて聞き取ります",
+   "縦長のモニターでは、地図を上に大きく出し、操作はその下に段組みで並べます(地図・AWACS・クルーズ・ニーボード・飛行の記録など。ブラウザでも 1 つの窓でも同じ)",
+   "1 つの窓の高さが幅より大きくなると、メニューが下に移り、SPLIT は上下に分かれます。境目の位置は、縦と横で別々に覚えます",
+   "1 つの窓は、前に閉じた場所・大きさ・最大化のまま開きます。別のモニターに置いていても同じです",
+   "ニーボードの紙と一覧が、せまい画面で重なっていたのを直しました",
+   "MFD の重ね表示を閉じたときに、まれにアプリごと落ちるおそれがあったのを直しました"]},
   {d:"2026-12-31",k:"app",v:"v1.1.47",t:"ミッションのリンクを http: に・前の版の窓が出るのを直しました",items:[
    "カスタムバトルに貼るリンクを、http:// で始まる形でコピーするようにしました(https:// では、ゲームが受け付けません)",
    "前の版の窓が開いたままだと、新しい版を起動しても古い画面が前に出ていました。古い窓は自動で閉じて、新しい画面を開きます",
@@ -937,7 +955,7 @@ function newsList(box,list,showM){
 /* カスタムバトルの「URL のミッション」に貼るリンク。中身は publish.bat が m/ に置く(名前は変えない) */
 var MLINK={coop:"coop-blue",coopred:"coop-red",pvp:"pvp",cruise:"cruise-dawn",cruisenight:"cruise-night",cruisefree:"cruise-free"};
 (function(){
- var mis=document.getElementById("dlMis"),B=/\.github\.io$/.test(location.hostname)?new URL("m/",location.href).href:"https://raw.githubusercontent.com/imaima-coop/WT_MapRadio/main/m/";
+ var mis=document.getElementById("dlMis"),B="https://raw.githubusercontent.com/imaima-coop/WT_MapRadio/main/m/";
  var c=document.createElement("div");c.className="card";c.style.cssText="margin-top:14px";
  var b=document.createElement("b");b.textContent="カスタムバトルに貼るリンク(部屋を作る人向け)";c.appendChild(b);
  var p=document.createElement("p");p.style.cssText="font-size:13px;color:var(--mute);margin:4px 0 8px";p.textContent="ゲームの「カスタムバトル」→「部屋を作る」→「URL のミッション」→「ミッションを追加」に、名前とリンクを入れます。リンクは変わらず、中身だけが新しい版になるので、登録は 1 回だけです。http:// で始まる形のまま入れてください(https:// では、ゲームが受け付けません)。";c.appendChild(p);
