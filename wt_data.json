@@ -1,9 +1,9 @@
 {
  "app": "WT_MapRadio data",
  "schema": 1,
- "rev": 11,
- "ver": "2026-12-31 18:17",
- "note": "管制の聞き返し・確認・訂正の文を足した",
+ "rev": 12,
+ "ver": "2027-01-01 04:25",
+ "note": "番号の無い Rearm zone の言い方を足した",
  "t": {
   "gloss": [
    {
@@ -6546,6 +6546,11 @@
     "id": "p.rearm",
     "ja": "Rearm zone のスタンド {ST}",
     "en": "rearm zone, stand {ST}"
+   },
+   {
+    "id": "p.rearmz",
+    "ja": "Rearm zone",
+    "en": "the rearm zone"
    },
    {
     "id": "p.atst",
