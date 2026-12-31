@@ -1,9 +1,9 @@
 {
  "app": "WT_MapRadio data",
  "schema": 1,
- "rev": 8,
- "ver": "2026-12-30 18:30",
- "note": "用語集を、無線交信ハンドブック Ver.2.0 に替えた",
+ "rev": 10,
+ "ver": "2026-12-31 08:23",
+ "note": "交信の文を公式文書(FAA JO 7110.65・Multi-Service Brevity Codes 2025)に合わせた",
  "t": {
   "gloss": [
    {
@@ -2675,6 +2675,66 @@
     "ex": "Fuel YELLOW. (燃料イエロー)",
     "note": "基準は任務計画で定める。 (使う場面: A/A)",
     "cat": "戦闘・燃料・兵装"
+   },
+   {
+    "id": "std_extend",
+    "term": "Extend",
+    "yomi": "",
+    "mean": "いったん離れて速度や距離を稼ぐ。戻るつもりはある",
+    "use": "",
+    "ex": "",
+    "note": "出典: Multi-Service Brevity Codes(2025)",
+    "cat": "ブレビティ(公式)"
+   },
+   {
+    "id": "std_merged",
+    "term": "Merged",
+    "yomi": "",
+    "mean": "味方と目標が、目で見える距離に入った",
+    "use": "",
+    "ex": "",
+    "note": "出典: Multi-Service Brevity Codes(2025)",
+    "cat": "ブレビティ(公式)"
+   },
+   {
+    "id": "std_miller_time",
+    "term": "Miller Time",
+    "yomi": "",
+    "mean": "対地攻撃の投下がすべて終わった",
+    "use": "",
+    "ex": "",
+    "note": "出典: Multi-Service Brevity Codes(2025)",
+    "cat": "ブレビティ(公式)"
+   },
+   {
+    "id": "std_feet_wet",
+    "term": "Feet Wet",
+    "yomi": "",
+    "mean": "海の上を飛んでいる",
+    "use": "",
+    "ex": "",
+    "note": "出典: Multi-Service Brevity Codes(2025)",
+    "cat": "ブレビティ(公式)"
+   },
+   {
+    "id": "std_feet_dry",
+    "term": "Feet Dry",
+    "yomi": "",
+    "mean": "陸の上を飛んでいる",
+    "use": "",
+    "ex": "",
+    "note": "出典: Multi-Service Brevity Codes(2025)",
+    "cat": "ブレビティ(公式)"
+   },
+   {
+    "id": "std_yardstick",
+    "term": "Yardstick",
+    "yomi": "",
+    "mean": "編隊内の距離を、空対空 TACAN で測る",
+    "use": "",
+    "ex": "",
+    "note": "出典: Multi-Service Brevity Codes(2025)",
+    "cat": "ブレビティ(公式)"
    }
   ],
   "words": [
@@ -3090,7 +3150,7 @@
    {
     "id": "c.clr",
     "ja": "{C}、申請どおりの飛行を許可します。離陸後は {A} まで上昇し、{T} {FQ} に連絡してください。スコーク {Q}。準備ができたら、{NX}",
-    "en": "{C}, cleared as filed. After departure climb {A}, contact {T}, {FQ}. Squawk {Q}. When ready, {NX}"
+    "en": "{C}, cleared as filed. Climb and maintain {A}. Departure frequency {FQ}. Squawk {Q}. When ready, {NX}"
    },
    {
     "id": "c.clr2",
@@ -3100,12 +3160,12 @@
    {
     "id": "c.taxic",
     "ja": "{C}、{S}。{V} 経由で{R}までタキシーしてください。滑走路の手前で待機。{Q}",
-    "en": "{C}, {S}. Taxi to {R} via {V}, hold short. {Q}"
+    "en": "{C}, {S}. {R}, taxi via {V}. {Q}"
    },
    {
     "id": "c.taxix",
     "ja": "{C}、{S}。{V} 経由で{R}までタキシーしてください。{X}の手前で待機。{Q}",
-    "en": "{C}, {S}. Taxi to {R} via {V}, hold short of {X}. {Q}"
+    "en": "{C}, {S}. {R}, taxi via {V}, hold short of {X}. {Q}"
    },
    {
     "id": "c.cross",
@@ -3129,18 +3189,18 @@
    },
    {
     "id": "c.exit",
-    "ja": "{V} で滑走路を{D}離脱してください。",
-    "en": "Exit {D} on {V}."
+    "ja": "{V} で{D}曲がって離脱してください。",
+    "en": "Turn {D} on {V}."
    },
    {
     "id": "c.luwb",
     "ja": "{C}、{R}を端まで逆走し、ラインナップ後待機してください。",
-    "en": "{C}, backtrack {R}, line up and wait."
+    "en": "{C}, {R}, back-taxi, line up and wait."
    },
    {
     "id": "c.ctob",
     "ja": "{C}、{R}の逆走と、そのあとの離陸を許可します。風は静穏。離陸後は上昇し、2,000 フィートを維持してください。",
-    "en": "{C}, backtrack approved, {R}, cleared for takeoff. Wind calm. After departure, climb and maintain 2000 feet."
+    "en": "{C}, {R}, back-taxi approved, wind calm, cleared for takeoff. Climb and maintain 2000 feet."
    },
    {
     "id": "c.taxi",
@@ -3165,12 +3225,12 @@
    {
     "id": "c.wait",
     "ja": "{C}、{R}の手前で待機。離陸は {N} 番目です。",
-    "en": "{C}, hold short of {R}. You are number {N} for takeoff."
+    "en": "{C}, hold short of {R}. You are number {N} for departure."
    },
    {
     "id": "c.cto",
     "ja": "{C}、{R}での離陸を許可します。風は静穏。離陸後は上昇し、2,000 フィートを維持してください。",
-    "en": "{C}, {R}, cleared for takeoff. Wind calm. After departure, climb and maintain 2000 feet."
+    "en": "{C}, {R}, wind calm, cleared for takeoff. Climb and maintain 2000 feet."
    },
    {
     "id": "c.airborne",
@@ -3239,8 +3299,8 @@
    },
    {
     "id": "c.init",
-    "ja": "{C}、了解。ファイナルで報告してください。",
-    "en": "{C}, roger. Report final."
+    "ja": "{C}、了解。ファイナルで報告、脚下げを確認してください。",
+    "en": "{C}, roger. Report final, check wheels down."
    },
    {
     "id": "c.late",
@@ -3255,7 +3315,7 @@
    {
     "id": "c.lowok",
     "ja": "{C}、{R}、ローパスを許可します。通り過ぎたら知らせてください。",
-    "en": "{C}, {R}, cleared low pass. Report clear."
+    "en": "{C}, {R}, cleared low approach. Report clear."
    },
    {
     "id": "c.goaround",
@@ -3350,7 +3410,7 @@
    {
     "id": "c.pos",
     "ja": "{C}、位置を確認しました。{X}",
-    "en": "{C}, copy your position. {X}"
+    "en": "{C}, copy your posit. {X}"
    },
    {
     "id": "c.near",
@@ -3365,7 +3425,7 @@
    {
     "id": "c.vec",
     "ja": "{C}、{H}いちばん近いのは {T}、方位 {VB}、{VR} マイル。連絡先は {FQ} です。",
-    "en": "{C}, {H} nearest is {T}. Pigeons {VB}, {VR} miles. Approach on {FQ}."
+    "en": "{C}, {H} nearest is {T}. Pigeons {VB}, {VR}. Approach on {FQ}."
    },
    {
     "id": "c.nofld",
@@ -3415,12 +3475,12 @@
    {
     "id": "c.emgc2",
     "ja": "位置を伝えてください。",
-    "en": "Report your position."
+    "en": "Say posit."
    },
    {
     "id": "c.luw",
     "ja": "{C}、{R}に進入し、ラインナップ後待機してください。",
-    "en": "{C}, line up and wait {R}."
+    "en": "{C}, {R}, line up and wait."
    },
    {
     "id": "s.clr",
@@ -3465,7 +3525,7 @@
    {
     "id": "s.low",
     "ja": "{S}、{C}。{RT}ローパスを要請します。",
-    "en": "{S}, {C}, request low pass {RT}."
+    "en": "{S}, {C}, request low approach {RT}."
    },
    {
     "id": "s.init",
@@ -3484,13 +3544,13 @@
    },
    {
     "id": "s.final",
-    "ja": "{C}、ファイナル。",
-    "en": "{C}, on final."
+    "ja": "{C}、ファイナル、脚下げ。",
+    "en": "{C}, final, gear down."
    },
    {
     "id": "s.clear",
     "ja": "{C}、ローパス完了。",
-    "en": "{C}, low pass complete."
+    "en": "{C}, low approach complete."
    },
    {
     "id": "s.vacated",
@@ -3630,7 +3690,7 @@
    {
     "id": "r.luw",
     "ja": "{R}にラインナップ後待機、了解。{C}。",
-    "en": "Line up and wait {R}, {C}."
+    "en": "{R}, line up and wait, {C}."
    },
    {
     "id": "r.wait",
@@ -3640,12 +3700,12 @@
    {
     "id": "r.cto",
     "ja": "{R}、離陸許可。{A}を維持。{C}。",
-    "en": "Cleared for takeoff {R}, climb and maintain {A}, {C}."
+    "en": "{R}, cleared for takeoff, climb and maintain {A}, {C}."
    },
    {
     "id": "r.cto2",
     "ja": "{R}、離陸許可。{C}。",
-    "en": "Cleared for takeoff {R}, {C}."
+    "en": "{R}, cleared for takeoff, {C}."
    },
    {
     "id": "r.ovh",
@@ -3665,12 +3725,12 @@
    {
     "id": "r.lowok",
     "ja": "{R}、ローパス許可。{C}。",
-    "en": "Cleared low pass {R}, {C}."
+    "en": "{R}, cleared low approach, {C}."
    },
    {
     "id": "r.land",
     "ja": "{R}、着陸許可。{C}。",
-    "en": "Cleared to land. {R}, {C}."
+    "en": "{R}, cleared to land, {C}."
    },
    {
     "id": "r.apron",
@@ -3704,8 +3764,8 @@
    },
    {
     "id": "r.fin",
-    "ja": "ファイナルで報告する。{C}。",
-    "en": "Will report final, {C}."
+    "ja": "了解、脚下げ。{C}。",
+    "en": "Wilco, wheels down, {C}."
    },
    {
     "id": "r.ga",
@@ -3750,12 +3810,12 @@
    {
     "id": "r.taxic",
     "ja": "{V} 経由で{R}までタキシー、滑走路の手前で待機了解。{C}。",
-    "en": "Taxi to {R} via {V}, hold short, {C}."
+    "en": "{R}, taxi via {V}, {C}."
    },
    {
     "id": "r.taxix",
     "ja": "{V} 経由で{R}までタキシー、{X}の手前で待機了解。{C}。",
-    "en": "Taxi to {R} via {V}, hold short of {X}, {C}."
+    "en": "{R}, taxi via {V}, hold short of {X}, {C}."
    },
    {
     "id": "r.cross",
@@ -3775,7 +3835,7 @@
    {
     "id": "r.luwb",
     "ja": "{R}を端まで逆走し、ラインナップ後待機、了解。{C}。",
-    "en": "Backtrack {R}, line up and wait, {C}."
+    "en": "{R}, back-taxi, line up and wait, {C}."
    },
    {
     "id": "c.ovhc",
@@ -3805,7 +3865,602 @@
    {
     "id": "r.landx",
     "ja": "{R}、着陸許可。{V} で{D}離脱。{C}。",
-    "en": "Cleared to land. {R}, exit {D} on {V}, {C}."
+    "en": "{R}, cleared to land, turn {D} on {V}, {C}."
+   },
+   {
+    "id": "c.conf",
+    "ja": "{C}、{S}。{X}、で合っていますか。",
+    "en": "{C}, {S}, confirm {X}?"
+   },
+   {
+    "id": "c.sayrw",
+    "ja": "{C}、滑走路をもう一度どうぞ。",
+    "en": "{C}, say again runway."
+   },
+   {
+    "id": "c.rbhold",
+    "ja": "{C}、{X}の手前で待つことを、復唱してください。",
+    "en": "{C}, read back hold short of {X}."
+   },
+   {
+    "id": "s.aff",
+    "ja": "その通りです。{X}。{C}。",
+    "en": "Affirmative, {X}, {C}."
+   },
+   {
+    "id": "s.arw",
+    "ja": "{R}です。{C}。",
+    "en": "{R}, {C}."
+   },
+   {
+    "id": "s.ahold",
+    "ja": "{R}の手前で待機します。{C}。",
+    "en": "Hold short of {R}, {C}."
+   },
+   {
+    "id": "s.ils",
+    "ja": "{S}、{C}、{F}インバウンド{Z}。{RT}ILS アプローチを要請します。",
+    "en": "{S}, {C}, {F} inbound {Z}, request ILS approach {RT}."
+   },
+   {
+    "id": "c.ils",
+    "ja": "{C}、{S}。インバウンド了解。{R}での ILS アプローチを予定してください。ILS の周波数は {FQ}。{Q}",
+    "en": "{C}, {S}. Inbound copy. Expect {R} via ILS approach. ILS frequency {FQ}. {Q}"
+   },
+   {
+    "id": "c.ilsc",
+    "ja": "{C}、{R}への ILS アプローチを許可します。{NX}",
+    "en": "{C}, cleared for the ILS approach {R}. {NX}"
+   },
+   {
+    "id": "r.ilsx",
+    "ja": "{R}、ILS アプローチを予定、周波数 {FQ}。{C}。",
+    "en": "Expect {R} via ILS approach, frequency {FQ}, {C}."
+   },
+   {
+    "id": "r.ils",
+    "ja": "{R}、ILS アプローチ許可。{C}。",
+    "en": "Cleared for the ILS approach {R}, {C}."
+   },
+   {
+    "id": "c.ptils",
+    "ja": "ファイナル",
+    "en": "final"
+   },
+   {
+    "id": "c.x_abort",
+    "ja": "{C}、了解、離陸中止。安全に止まったら滑走路を離れて、意向を知らせてください。",
+    "en": "{C}, roger, takeoff aborted. Exit the runway when able, say intentions."
+   },
+   {
+    "id": "c.x_delay",
+    "ja": "{C}、了解。滑走路の手前で待機し、準備ができたら知らせてください。",
+    "en": "{C}, roger. Hold short, advise when ready."
+   },
+   {
+    "id": "c.x_delay2",
+    "ja": "{C}、了解。その場で待機。準備ができたら知らせてください。",
+    "en": "{C}, approved, hold position on the runway. Advise when ready."
+   },
+   {
+    "id": "c.x_delay3",
+    "ja": "{C}、できません。着陸機がいます。滑走路を離れて、手前で待機してください。",
+    "en": "{C}, unable, traffic on final. Exit the runway and hold short."
+   },
+   {
+    "id": "c.x_imm",
+    "ja": "{C}、了解。あなたを先頭にします。離陸の用意をしてください。",
+    "en": "{C}, roger, you are number one. Be ready for immediate departure."
+   },
+   {
+    "id": "c.x_imm2",
+    "ja": "{C}、着陸機がいるため、すぐには出せません。その次に出します。",
+    "en": "{C}, unable, traffic on final. You are next for departure."
+   },
+   {
+    "id": "c.x_ctoi",
+    "ja": "{C}、{R}、風は静穏。すぐに離陸してください。離陸を許可します。",
+    "en": "{C}, {R}, wind calm, cleared for immediate takeoff."
+   },
+   {
+    "id": "c.x_nodly",
+    "ja": "着陸機が近づいています。急いでください。",
+    "en": "Traffic on base, no delay."
+   },
+   {
+    "id": "c.x_tng",
+    "ja": "{C}、了解、タッチアンドゴー。ファイナルで報告してください。",
+    "en": "{C}, roger, touch-and-go approved. Report final."
+   },
+   {
+    "id": "c.x_ctg",
+    "ja": "{C}、{R}、風は静穏。タッチアンドゴーを許可します。上がったら報告してください。",
+    "en": "{C}, {R}, wind calm, cleared touch-and-go. Report airborne."
+   },
+   {
+    "id": "c.x_full",
+    "ja": "{C}、了解、フルストップ。ファイナルで報告してください。",
+    "en": "{C}, roger, full stop. Report final."
+   },
+   {
+    "id": "c.x_closed",
+    "ja": "{C}、左回りの場周を許可します。ベースで報告してください。",
+    "en": "{C}, left closed traffic approved. Report base."
+   },
+   {
+    "id": "c.x_closed2",
+    "ja": "{C}、離陸後の左回りの場周を許可します。",
+    "en": "{C}, left closed traffic approved after departure."
+   },
+   {
+    "id": "c.x_360",
+    "ja": "{C}、左 360 度旋回を許可します。{NX}ファイナルで報告してください。",
+    "en": "{C}, left three-sixty approved. {NX}Report final."
+   },
+   {
+    "id": "c.x_360n",
+    "ja": "着陸は {N} 番目になります。",
+    "en": "You are now number {N}. "
+   },
+   {
+    "id": "c.x_vis",
+    "ja": "{C}、{R}への目視進入を許可します。{NX}",
+    "en": "{C}, cleared visual approach {R}. {NX}"
+   },
+   {
+    "id": "c.x_tfc",
+    "ja": "{C}、了解。目視で間隔を保ってください。",
+    "en": "{C}, roger, maintain visual separation."
+   },
+   {
+    "id": "c.x_neg",
+    "ja": "{C}、了解。前にいるのは {X} です。見えたら知らせてください。",
+    "en": "{C}, roger. Traffic is {X}, ahead of you. Report in sight."
+   },
+   {
+    "id": "c.x_neg2",
+    "ja": "{C}、了解。いまは、ほかの機体の報告はありません。",
+    "en": "{C}, roger, no other reported traffic."
+   },
+   {
+    "id": "c.x_seqa",
+    "ja": "{C}、着陸は {N} 番目です。{NX}",
+    "en": "{C}, you are number {N} to land. {NX}"
+   },
+   {
+    "id": "c.x_seqd",
+    "ja": "{C}、離陸は {N} 番目です。{NX}",
+    "en": "{C}, you are number {N} for departure. {NX}"
+   },
+   {
+    "id": "c.x_seqf",
+    "ja": "{X} に続いてください。",
+    "en": "Follow {X}."
+   },
+   {
+    "id": "c.x_seq0",
+    "ja": "{C}、前にはだれもいません。",
+    "en": "{C}, no traffic ahead of you."
+   },
+   {
+    "id": "c.x_wind",
+    "ja": "{C}、風は静穏です。使用滑走路は、離陸 {D}、着陸 {L}。",
+    "en": "{C}, wind calm. Departing runway {D}, landing runway {L}."
+   },
+   {
+    "id": "c.x_freq",
+    "ja": "{C}、周波数の変更を許可します。{NX}",
+    "en": "{C}, frequency change approved. {NX}"
+   },
+   {
+    "id": "c.x_fuel",
+    "ja": "{C}、了解、ミニマムフューエル。{R}、あなたが 1 番目です。ファイナルで報告してください。",
+    "en": "{C}, roger minimum fuel. {R}, you are number one. Report final."
+   },
+   {
+    "id": "c.x_fuelg",
+    "ja": "{C}、了解。駐機場へ戻ることを許可します。補給してください。",
+    "en": "{C}, roger. Taxi back to parking approved."
+   },
+   {
+    "id": "c.x_fail",
+    "ja": "{C}、了解、{X}。{R}を優先で使ってください。風は静穏。救難車両が待機しています。残りの燃料を知らせてください。",
+    "en": "{C}, roger, {X}. {R} is yours, wind calm. Emergency equipment standing by. Say fuel remaining."
+   },
+   {
+    "id": "c.x_failg",
+    "ja": "{C}、了解、{X}。その場で停止し、エンジンを切ってください。救難車両が向かいます。",
+    "en": "{C}, roger, {X}. Hold position and shut down. Emergency equipment is on the way."
+   },
+   {
+    "id": "c.x_failr",
+    "ja": "{C}、了解、{X}。{R}の低空通過を許可します。僚機に脚を見てもらい、結果を知らせてください。",
+    "en": "{C}, roger, {X}. Cleared low approach {R} for a gear check. Have your wingman look, and report."
+   },
+   {
+    "id": "c.x_emgc",
+    "ja": "{C}、了解、緊急事態を解除します。そのまま続けてください。",
+    "en": "{C}, roger, emergency cancelled. Continue."
+   },
+   {
+    "id": "c.x_prog",
+    "ja": "{C}、了解。その場で停止して、いる誘導路かスタンドの番号を教えてください。",
+    "en": "{C}, roger. Hold position, say your taxiway or stand number."
+   },
+   {
+    "id": "c.x_un",
+    "ja": "{C}、了解。どうしたいか知らせてください。",
+    "en": "{C}, roger, say intentions."
+   },
+   {
+    "id": "c.x_unt",
+    "ja": "{C}、了解。その場で待機。通りたい誘導路を知らせてください。",
+    "en": "{C}, roger, hold position. Say preferred taxiway."
+   },
+   {
+    "id": "c.x_und",
+    "ja": "{C}、了解、離陸の許可を取り消します。{R}の手前で待機し、準備ができたら知らせてください。",
+    "en": "{C}, roger, takeoff clearance cancelled. Hold short of {R}, advise when ready."
+   },
+   {
+    "id": "c.x_unl",
+    "ja": "{C}、了解、着陸復行してください。2000 フィートまで上昇し、ファイナルで報告してください。",
+    "en": "{C}, roger, go around. Climb and maintain 2000 feet, report final."
+   },
+   {
+    "id": "c.x_una",
+    "ja": "{C}、了解。希望する進入の形を知らせてください。オーバーヘッド、直線、ILS が使えます。",
+    "en": "{C}, roger, say type of approach. Overhead, straight-in or ILS available."
+   },
+   {
+    "id": "c.x_haz",
+    "ja": "{C}、了解、助かります。ほかの機体にも伝えます。",
+    "en": "{C}, roger, thanks. We will advise other traffic."
+   },
+   {
+    "id": "c.x_hazw",
+    "ja": "滑走路に障害物の報告があります。注意してください。",
+    "en": "Caution, debris reported on the runway."
+   },
+   {
+    "id": "c.x_form",
+    "ja": "{C}、編隊離陸を許可します。準備ができたら知らせてください。",
+    "en": "{C}, formation takeoff approved. Advise when ready."
+   },
+   {
+    "id": "c.x_thx",
+    "ja": "{C}、お疲れさまでした。良い一日を。",
+    "en": "{C}, you're welcome. Good day."
+   },
+   {
+    "id": "c.x_ga",
+    "ja": "{C}、着陸復行してください。滑走路に機体がいます。2000 フィートまで上昇し、ファイナルで報告してください。",
+    "en": "{C}, go around, traffic on the runway. Climb and maintain 2000 feet, report final."
+   },
+   {
+    "id": "c.x_cair",
+    "ja": "{C}、離陸しましたか?",
+    "en": "{C}, confirm airborne?"
+   },
+   {
+    "id": "c.x_cvac",
+    "ja": "{C}、滑走路を出ましたか?",
+    "en": "{C}, confirm clear of the runway?"
+   },
+   {
+    "id": "c.t_rep",
+    "ja": "{C}、了解。{X}、{B}。",
+    "en": "{C}, copy, {X}, {B}."
+   },
+   {
+    "id": "c.t_repu",
+    "ja": "{C}、了解。{X}の位置を更新、{B}。",
+    "en": "{C}, copy, {X} updated, {B}."
+   },
+   {
+    "id": "c.t_warn",
+    "ja": "{C}、注意。{X}の報告、方位 {VB}、{VR} マイル。",
+    "en": "{C}, {T}, reported {X}, BRAA {VB}, {VR}."
+   },
+   {
+    "id": "c.t_dope",
+    "ja": "{C}、いちばん近いのは {X}。方位 {VB}、{VR} マイル、{U}。",
+    "en": "{C}, reported {X}, BRAA {VB}, {VR}, {U}."
+   },
+   {
+    "id": "c.t_clean",
+    "ja": "{C}、相手の報告は届いていません。",
+    "en": "{C}, picture clean, no reported contacts."
+   },
+   {
+    "id": "c.t_pic",
+    "ja": "{C}、{N} グループの報告があります。{X}",
+    "en": "{C}, picture, {N} reported. {X}"
+   },
+   {
+    "id": "c.t_grp",
+    "ja": "{X}、{B}。",
+    "en": "{X}, {B}."
+   },
+   {
+    "id": "c.t_dfr",
+    "ja": "{C}、フレンドリー。{X} がその位置を報告しています。",
+    "en": "{C}, friendly. {X} reported there."
+   },
+   {
+    "id": "c.t_dho",
+    "ja": "{C}、ホスタイル。{X}の報告と一致します。",
+    "en": "{C}, hostile, matches reported {X}."
+   },
+   {
+    "id": "c.t_dbo",
+    "ja": "{C}、判別できません。ボギーとして扱ってください。",
+    "en": "{C}, unable, bogey."
+   },
+   {
+    "id": "c.t_splash",
+    "ja": "{C}、撃墜を確認。{X}",
+    "en": "{C}, copy splash. {X}"
+   },
+   {
+    "id": "c.t_left",
+    "ja": "残りの報告は {N} です。",
+    "en": "{N} contacts remaining."
+   },
+   {
+    "id": "c.t_none",
+    "ja": "ほかの報告はありません。",
+    "en": "Picture clean."
+   },
+   {
+    "id": "c.t_win",
+    "ja": "{C}、了解、ウィンチェスター。{X}",
+    "en": "{C}, copy winchester. {X}"
+   },
+   {
+    "id": "c.t_bingo",
+    "ja": "{C}、了解、ビンゴ。{X}",
+    "en": "{C}, copy bingo. {X}"
+   },
+   {
+    "id": "c.t_rtb",
+    "ja": "{C}、了解、RTB。{X}",
+    "en": "{C}, copy RTB. {X}"
+   },
+   {
+    "id": "c.t_home",
+    "ja": "いちばん近い基地は {T}、方位 {VB}、{VR} マイル。{FQ} に連絡してください。",
+    "en": "Pigeons {T}, {VB}, {VR}. Contact approach, {FQ}."
+   },
+   {
+    "id": "c.t_posit",
+    "ja": "ブルズアイからの位置を知らせてください。",
+    "en": "Say posit from bullseye."
+   },
+   {
+    "id": "c.t_on",
+    "ja": "{C}、了解、オンステーション。{X}",
+    "en": "{C}, copy, on station. {X}"
+   },
+   {
+    "id": "c.t_def",
+    "ja": "{C}、了解。いちばん近い味方は {X}、方位 {VB}、{VR} マイル。",
+    "en": "{C}, copy defensive. Nearest friendly {X}, {VB} for {VR}."
+   },
+   {
+    "id": "c.t_def2",
+    "ja": "{C}、了解。近くに味方の報告はありません。基地の方へ離脱してください。",
+    "en": "{C}, copy defensive. No friendlies reported nearby, extend toward home."
+   },
+   {
+    "id": "c.t_sup",
+    "ja": "{C}、{X} が援護を求めています。方位 {VB}、{VR} マイル。",
+    "en": "{C}, {X} requests support, {VB} for {VR}."
+   },
+   {
+    "id": "c.t_commit",
+    "ja": "{C}、了解、コミット。{X}",
+    "en": "{C}, copy, commit. {X}"
+   },
+   {
+    "id": "c.t_alpha",
+    "ja": "{C}、最後の報告では {B}、{U}。",
+    "en": "{C}, your last posit, {B}, {U}."
+   },
+   {
+    "id": "c.t_down",
+    "ja": "{C}、了解、{B}。位置を記録しました。周囲の脅威を知らせてください。",
+    "en": "{C}, copy friendly down, {B}. Position marked. Say threats in the area."
+   },
+   {
+    "id": "c.t_vec",
+    "ja": "{C}、{X}は方位 {VB}、{VR} マイル。",
+    "en": "{C}, {X} bears {VB}, {VR} miles."
+   },
+   {
+    "id": "c.t_vecn",
+    "ja": "{C}、{X}の位置は分かりません。",
+    "en": "{C}, no position on {X}."
+   },
+   {
+    "id": "c.t_pici",
+    "ja": "{N} グループの報告があります。",
+    "en": "{N} contacts reported."
+   },
+   {
+    "id": "s.x_abort",
+    "ja": "{S}、{C}、離陸を中止します。",
+    "en": "{S}, {C}, aborting takeoff."
+   },
+   {
+    "id": "s.x_delay",
+    "ja": "{S}、{C}、少し時間をください。",
+    "en": "{S}, {C}, request two minutes delay."
+   },
+   {
+    "id": "s.x_imm",
+    "ja": "{S}、{C}、即時離陸を要請します。",
+    "en": "{S}, {C}, request immediate departure."
+   },
+   {
+    "id": "s.x_tng",
+    "ja": "{S}、{C}、タッチアンドゴーを要請します。",
+    "en": "{S}, {C}, request touch-and-go."
+   },
+   {
+    "id": "s.x_full",
+    "ja": "{S}、{C}、今回は着陸して止まります。",
+    "en": "{S}, {C}, this will be a full stop."
+   },
+   {
+    "id": "s.x_closed",
+    "ja": "{S}、{C}、場周飛行を要請します。",
+    "en": "{S}, {C}, request closed traffic."
+   },
+   {
+    "id": "s.x_360",
+    "ja": "{S}、{C}、間隔のため、360 度旋回を要請します。",
+    "en": "{S}, {C}, request a three sixty for spacing."
+   },
+   {
+    "id": "s.x_vis",
+    "ja": "{S}、{C}、飛行場を視認しました。",
+    "en": "{S}, {C}, field in sight."
+   },
+   {
+    "id": "s.x_tfc",
+    "ja": "{S}、{C}、トラフィックを視認しました。",
+    "en": "{S}, {C}, traffic in sight."
+   },
+   {
+    "id": "s.x_neg",
+    "ja": "{S}、{C}、トラフィックを視認できません。",
+    "en": "{S}, {C}, negative contact, looking."
+   },
+   {
+    "id": "s.x_seq",
+    "ja": "{S}、{C}、順番を教えてください。",
+    "en": "{S}, {C}, say my sequence."
+   },
+   {
+    "id": "s.x_wind",
+    "ja": "{S}、{C}、風を教えてください。",
+    "en": "{S}, {C}, request wind check."
+   },
+   {
+    "id": "s.x_freq",
+    "ja": "{S}、{C}、周波数の変更を要請します。",
+    "en": "{S}, {C}, request frequency change."
+   },
+   {
+    "id": "s.x_fuel",
+    "ja": "{S}、{C}、ミニマムフューエル。優先をお願いします。",
+    "en": "{S}, {C}, minimum fuel, request priority."
+   },
+   {
+    "id": "s.x_fail",
+    "ja": "{S}、{C}、緊急事態。機体に不具合があります。",
+    "en": "{S}, {C}, declaring an emergency, aircraft problem."
+   },
+   {
+    "id": "s.x_emgc",
+    "ja": "{S}、{C}、緊急事態を取り消します。",
+    "en": "{S}, {C}, cancel emergency."
+   },
+   {
+    "id": "s.x_prog",
+    "ja": "{S}、{C}、道順の案内をお願いします。",
+    "en": "{S}, {C}, request progressive taxi."
+   },
+   {
+    "id": "s.x_unable",
+    "ja": "{S}、{C}、できません。",
+    "en": "{S}, {C}, unable."
+   },
+   {
+    "id": "s.x_haz",
+    "ja": "{S}、{C}、滑走路に障害物があります。",
+    "en": "{S}, {C}, debris on the runway."
+   },
+   {
+    "id": "s.x_form",
+    "ja": "{S}、{C}、編隊離陸を要請します。",
+    "en": "{S}, {C}, request formation takeoff."
+   },
+   {
+    "id": "s.x_thx",
+    "ja": "{S}、{C}、ありがとうございました。",
+    "en": "{S}, {C}, thanks for the help, good day."
+   },
+   {
+    "id": "s.t_rep",
+    "ja": "{S}、{C}、コンタクト、{B}、{X}。",
+    "en": "{S}, {C}, contact, {B}, {X}."
+   },
+   {
+    "id": "s.t_sam",
+    "ja": "{S}、{C}、SAM の脅威、{B}。",
+    "en": "{S}, {C}, SAM threat, {B}."
+   },
+   {
+    "id": "s.t_dope",
+    "ja": "{S}、{C}、ボギードープを要請します。",
+    "en": "{S}, {C}, bogey dope."
+   },
+   {
+    "id": "s.t_decl",
+    "ja": "{S}、{C}、ディクレア、{B}。",
+    "en": "{S}, {C}, declare, {B}."
+   },
+   {
+    "id": "s.t_splash",
+    "ja": "{S}、{C}、スプラッシュ・ワン。",
+    "en": "{S}, {C}, splash one."
+   },
+   {
+    "id": "s.t_win",
+    "ja": "{S}、{C}、ウィンチェスター。",
+    "en": "{S}, {C}, winchester."
+   },
+   {
+    "id": "s.t_bingo",
+    "ja": "{S}、{C}、ビンゴフューエル。",
+    "en": "{S}, {C}, bingo fuel."
+   },
+   {
+    "id": "s.t_rtb",
+    "ja": "{S}、{C}、RTB します。",
+    "en": "{S}, {C}, RTB."
+   },
+   {
+    "id": "s.t_on",
+    "ja": "{S}、{C}、オンステーション。",
+    "en": "{S}, {C}, on station."
+   },
+   {
+    "id": "s.t_def",
+    "ja": "{S}、{C}、ディフェンシブ。",
+    "en": "{S}, {C}, defensive, request support."
+   },
+   {
+    "id": "s.t_commit",
+    "ja": "{S}、{C}、コミット。",
+    "en": "{S}, {C}, committing."
+   },
+   {
+    "id": "s.t_alpha",
+    "ja": "{S}、{C}、アルファチェック。",
+    "en": "{S}, {C}, alpha check."
+   },
+   {
+    "id": "s.t_down",
+    "ja": "{S}、{C}、味方機が墜落、{B}。",
+    "en": "{S}, {C}, friendly down, {B}."
+   },
+   {
+    "id": "s.t_vec",
+    "ja": "{S}、{C}、{X}への方位を要請します。",
+    "en": "{S}, {C}, request vector to {X}."
    }
   ],
   "menu": [
@@ -3856,23 +4511,23 @@
    },
    {
     "id": "m.final",
-    "ja": "ファイナル",
-    "en": "On final"
+    "ja": "ファイナル、脚下げ",
+    "en": "Final, gear down"
    },
    {
     "id": "m.finallp",
-    "ja": "ファイナル(ローパス)",
-    "en": "On final, low pass"
+    "ja": "ファイナル(低空進入)",
+    "en": "Final, low approach"
    },
    {
     "id": "m.low",
-    "ja": "ローパスを求める",
-    "en": "Request low pass"
+    "ja": "低空進入(ローパス)を要請",
+    "en": "Request low approach"
    },
    {
     "id": "m.clear",
-    "ja": "ローパス完了",
-    "en": "Low pass complete"
+    "ja": "低空進入(ローパス)完了",
+    "en": "Low approach complete"
    },
    {
     "id": "m.vacated",
@@ -3968,6 +4623,186 @@
     "id": "m.base",
     "ja": "ベースターン開始",
     "en": "Turning base"
+   },
+   {
+    "id": "m.ils",
+    "ja": "ILS 進入を要請",
+    "en": "Request ILS approach"
+   },
+   {
+    "id": "m.x_abort",
+    "ja": "離陸を中止",
+    "en": "Abort takeoff"
+   },
+   {
+    "id": "m.x_delay",
+    "ja": "少し待ってほしい",
+    "en": "Need a delay"
+   },
+   {
+    "id": "m.x_imm",
+    "ja": "すぐに離陸したい",
+    "en": "Immediate departure"
+   },
+   {
+    "id": "m.x_tng",
+    "ja": "タッチアンドゴー",
+    "en": "Touch-and-go"
+   },
+   {
+    "id": "m.x_full",
+    "ja": "今度は止まる",
+    "en": "Full stop"
+   },
+   {
+    "id": "m.x_closed",
+    "ja": "周回したい",
+    "en": "Closed traffic"
+   },
+   {
+    "id": "m.x_360",
+    "ja": "一周して間をあける",
+    "en": "Three-sixty for spacing"
+   },
+   {
+    "id": "m.x_vis",
+    "ja": "飛行場が見えた",
+    "en": "Field in sight"
+   },
+   {
+    "id": "m.x_tfc",
+    "ja": "前の機体が見えた",
+    "en": "Traffic in sight"
+   },
+   {
+    "id": "m.x_neg",
+    "ja": "前の機体が見えない",
+    "en": "Negative contact"
+   },
+   {
+    "id": "m.x_seq",
+    "ja": "何番目か聞く",
+    "en": "Say sequence"
+   },
+   {
+    "id": "m.x_wind",
+    "ja": "風と滑走路を聞く",
+    "en": "Wind check"
+   },
+   {
+    "id": "m.x_freq",
+    "ja": "周波数を離れる",
+    "en": "Frequency change"
+   },
+   {
+    "id": "m.x_fuel",
+    "ja": "燃料が少ない",
+    "en": "Minimum fuel"
+   },
+   {
+    "id": "m.x_fail",
+    "ja": "機体の不具合",
+    "en": "Declare a failure"
+   },
+   {
+    "id": "m.x_emgc",
+    "ja": "緊急を取り消す",
+    "en": "Cancel emergency"
+   },
+   {
+    "id": "m.x_prog",
+    "ja": "道が分からない",
+    "en": "Progressive taxi"
+   },
+   {
+    "id": "m.x_unable",
+    "ja": "できません",
+    "en": "Unable"
+   },
+   {
+    "id": "m.x_haz",
+    "ja": "滑走路の障害物を知らせる",
+    "en": "Report debris on runway"
+   },
+   {
+    "id": "m.x_form",
+    "ja": "編隊で離陸したい",
+    "en": "Formation takeoff"
+   },
+   {
+    "id": "m.x_thx",
+    "ja": "お礼・あいさつ",
+    "en": "Good day"
+   },
+   {
+    "id": "m.t_rep",
+    "ja": "見つけた相手を知らせる",
+    "en": "Report contact"
+   },
+   {
+    "id": "m.t_sam",
+    "ja": "SAM を知らせる",
+    "en": "Report SAM"
+   },
+   {
+    "id": "m.t_dope",
+    "ja": "いちばん近い相手を聞く",
+    "en": "Bogey dope"
+   },
+   {
+    "id": "m.t_decl",
+    "ja": "敵か味方か聞く",
+    "en": "Declare"
+   },
+   {
+    "id": "m.t_splash",
+    "ja": "撃墜を知らせる",
+    "en": "Splash"
+   },
+   {
+    "id": "m.t_win",
+    "ja": "弾切れ",
+    "en": "Winchester"
+   },
+   {
+    "id": "m.t_bingo",
+    "ja": "燃料が少ない",
+    "en": "Bingo fuel"
+   },
+   {
+    "id": "m.t_rtb",
+    "ja": "帰る",
+    "en": "RTB"
+   },
+   {
+    "id": "m.t_on",
+    "ja": "持ち場に着いた",
+    "en": "On station"
+   },
+   {
+    "id": "m.t_def",
+    "ja": "追われている・助けて",
+    "en": "Defensive"
+   },
+   {
+    "id": "m.t_commit",
+    "ja": "向かう・交戦する",
+    "en": "Commit"
+   },
+   {
+    "id": "m.t_alpha",
+    "ja": "自分の位置を確かめる",
+    "en": "Alpha check"
+   },
+   {
+    "id": "m.t_down",
+    "ja": "味方が落ちた",
+    "en": "Friendly down"
+   },
+   {
+    "id": "m.t_vec",
+    "ja": "名前を言って方位を聞く",
+    "en": "Vector to a named place"
    }
   ],
   "scenes": [
@@ -4538,7 +5373,7 @@
    {
     "id": "bingo.1",
     "ja": "{CC}、了解。最優先で案内します。位置を教えてください。",
-    "en": "{cc}, roger minimum fuel. You have priority. Say position."
+    "en": "{cc}, roger minimum fuel. You have priority. Say posit."
    },
    {
     "id": "bingo.3",
@@ -4624,6 +5459,311 @@
     "id": "fegr.1",
     "ja": "{W}。",
     "en": "{w}."
+   },
+   {
+    "id": "clr.0",
+    "ja": "{S}、{C}。{P}に駐機中。{D}まで、出発の許可を要請します。",
+    "en": "{s}, {c}, parking at {p}, request clearance to {d}."
+   },
+   {
+    "id": "clr.1",
+    "ja": "{CC}、{D}までの飛行を許可します。離陸後は {A} まで上昇。離陸後の連絡先は {FA}。スコーク {Q}。",
+    "en": "{cc}, cleared to {d}. After departure climb and maintain {a}. Departure frequency {FA}. Squawk {Q}."
+   },
+   {
+    "id": "clr.3",
+    "ja": "{D}まで、{A}、{FA}、スコーク {Q}。{CC}。",
+    "en": "Cleared to {d}, {a}, {FA}, squawk {Q}, {cc}."
+   },
+   {
+    "id": "taxi.0",
+    "ja": "{S}、{C}。{P}に駐機中。{R}へのタキシングを要請します。",
+    "en": "{s}, {c}, parking at {p}. Request taxi to {r}."
+   },
+   {
+    "id": "taxi.1",
+    "ja": "{CC}、{S}。{R}までタキシーしてください。滑走路の手前で待機。",
+    "en": "{cc}, {s}. Taxi to {r}, hold short."
+   },
+   {
+    "id": "taxi.3",
+    "ja": "{R}までタキシー、滑走路の手前で待機了解。{CC}。",
+    "en": "Taxi to {r}, hold short, {cc}."
+   },
+   {
+    "id": "hold.0",
+    "ja": "{S}、{C}。{R}の手前で待機中。",
+    "en": "{s}, {c}, holding short of {r}."
+   },
+   {
+    "id": "hold.1",
+    "ja": "{CC}、{T} {FT} に連絡してください。",
+    "en": "{cc}, contact {t}, {FT}."
+   },
+   {
+    "id": "hold.3",
+    "ja": "{FT}、{CC}。",
+    "en": "{FT}, {cc}."
+   },
+   {
+    "id": "tko.0",
+    "ja": "{S}、{C}。{R}の手前で待機中。離陸を要請します。",
+    "en": "{s}, {c}, holding short of {r}. Request takeoff."
+   },
+   {
+    "id": "tko.1",
+    "ja": "{CC}、{R}での離陸を許可します。風は静穏。離陸後は上昇し、2,000 フィートを維持してください。",
+    "en": "{cc}, {r}, cleared for takeoff. Wind calm. After departure, climb and maintain 2000 feet."
+   },
+   {
+    "id": "tko.3",
+    "ja": "{R}、離陸許可。2,000 フィートを維持。{CC}。",
+    "en": "Cleared for takeoff {r}, climb and maintain 2000 feet, {cc}."
+   },
+   {
+    "id": "dep.0",
+    "ja": "{S}、{C}。離陸しました。{A} へ上昇中です。|{S}、{C}、{R}を離陸。{A} へ上昇中です。",
+    "en": "{s}, {c}, airborne, climbing {a}.|{s}, {c}, off {r}, climbing to {a}."
+   },
+   {
+    "id": "dep.1",
+    "ja": "{CC}、確認しました。{A} まで上昇し、着いたら {U} {FU} へ。",
+    "en": "{cc}, roger. Climb and maintain {a}, then contact {u}, {FU}."
+   },
+   {
+    "id": "dep.3",
+    "ja": "{A}、その後 {FU}。{CC}。",
+    "en": "{a}, then {FU}, {cc}."
+   },
+   {
+    "id": "ctlin.0",
+    "ja": "{S}、{C}。{A}、{D}へ向かっています。",
+    "en": "{s}, {c}, level {a}, en route to {d}."
+   },
+   {
+    "id": "ctlin.1",
+    "ja": "{CC}、了解。{A} を保ってください。",
+    "en": "{cc}, roger, maintain {a}."
+   },
+   {
+    "id": "ctlin.3",
+    "ja": "{A} を保ちます。{CC}。",
+    "en": "Maintain {a}, {cc}."
+   },
+   {
+    "id": "calt.0",
+    "ja": "{S}、{C}。{A} への変更をお願いします。",
+    "en": "{s}, {c}, request {a}."
+   },
+   {
+    "id": "calt.1",
+    "ja": "{CC}、{A} へ上昇または降下し、維持してください。",
+    "en": "{cc}, climb or descend and maintain {a}."
+   },
+   {
+    "id": "calt.3",
+    "ja": "{A} へ移ります。{CC}。",
+    "en": "Leaving for {a}, {cc}."
+   },
+   {
+    "id": "cpos.0",
+    "ja": "{S}、{C}。位置、{B}。{A}。",
+    "en": "{s}, {c}, position {b}, {a}."
+   },
+   {
+    "id": "cpos.1",
+    "ja": "{CC}、位置を確認しました。",
+    "en": "{cc}, copy your position."
+   },
+   {
+    "id": "vec.0",
+    "ja": "{S}、{C}。{B}。{D}への方位と距離を要請します。",
+    "en": "{s}, {c}, {b}, request pigeons to {d}."
+   },
+   {
+    "id": "vec.1",
+    "ja": "{CC}、{D}は 方位 {VB}、{VR} マイルです。",
+    "en": "{cc}, {d}, pigeons {VB}, {VR} miles."
+   },
+   {
+    "id": "vec.3",
+    "ja": "方位 {VB}、{VR} マイル。{CC}。",
+    "en": "{VB}, {VR} miles, {cc}."
+   },
+   {
+    "id": "ovh.0",
+    "ja": "{S}、{C}。インバウンド、{B}。{R}のオーバーヘッドアプローチを要請します。",
+    "en": "{s}, {c}, inbound, {b}, for overhead {r}."
+   },
+   {
+    "id": "ovh.1",
+    "ja": "{CC}、インバウンド了解。{R}へのオーバーヘッドアプローチを許可します。イニシャルで {T} {FT} に報告してください。",
+    "en": "{cc}, inbound copy. Cleared for the overhead approach {r}. Report initial to {t}, {FT}."
+   },
+   {
+    "id": "ovh.3",
+    "ja": "{R}、オーバーヘッドアプローチ許可。イニシャルで報告する。{CC}。",
+    "en": "Cleared for the overhead approach {r}, will report initial, {cc}."
+   },
+   {
+    "id": "str.0",
+    "ja": "{S}、{C}。インバウンド、{B}。{R}への直線進入を要請します。",
+    "en": "{s}, {c}, inbound, {b}, for straight-in {r}."
+   },
+   {
+    "id": "str.1",
+    "ja": "{CC}、インバウンド了解。{R}への直線進入を許可します。ファイナルで {T} {FT} に報告してください。",
+    "en": "{cc}, inbound copy. Cleared for the straight-in approach {r}. Report final to {t}, {FT}."
+   },
+   {
+    "id": "str.3",
+    "ja": "{R}、直線進入許可。ファイナルで報告する。{CC}。",
+    "en": "Cleared for the straight-in approach {r}, will report final, {cc}."
+   },
+   {
+    "id": "init.0",
+    "ja": "{C}、{R}、イニシャル。",
+    "en": "{c}, initial {r}."
+   },
+   {
+    "id": "init.1",
+    "ja": "{CC}、了解。ファイナルで報告してください。",
+    "en": "{cc}, roger. Report final."
+   },
+   {
+    "id": "init.3",
+    "ja": "ファイナルで報告する。{CC}。",
+    "en": "Will report final, {cc}."
+   },
+   {
+    "id": "base.0",
+    "ja": "{C}、ベースターン開始。",
+    "en": "{c}, turning base."
+   },
+   {
+    "id": "fin.0",
+    "ja": "{C}、ファイナル。",
+    "en": "{c}, final, gear down."
+   },
+   {
+    "id": "fin.1",
+    "ja": "{CC}、{R}、風は静穏。着陸を許可します。",
+    "en": "{cc}, {r}, wind calm, cleared to land."
+   },
+   {
+    "id": "fin.3",
+    "ja": "{R}、着陸許可。{CC}。",
+    "en": "{r}, cleared to land, {cc}."
+   },
+   {
+    "id": "ga.0",
+    "ja": "{S}、{C}。着陸をやり直します。",
+    "en": "{s}, {c}, going around."
+   },
+   {
+    "id": "ga.1",
+    "ja": "{CC}、了解。まっすぐ上昇し、もう一度回ってきてください。ファイナルで報告してください。",
+    "en": "{cc}, roger. Climb straight ahead, re-enter the pattern. Report final."
+   },
+   {
+    "id": "ga.3",
+    "ja": "ファイナルで報告する。{CC}。",
+    "en": "Will report final, {cc}."
+   },
+   {
+    "id": "low.0",
+    "ja": "{S}、{C}。{R}でローパスをお願いします。",
+    "en": "{s}, {c}, request low approach {r}."
+   },
+   {
+    "id": "low.1",
+    "ja": "{CC}、{R}、ローパスを許可します。",
+    "en": "{cc}, {r}, cleared low approach."
+   },
+   {
+    "id": "low.3",
+    "ja": "{R}、ローパス許可。{CC}。",
+    "en": "Cleared low approach {r}, {cc}."
+   },
+   {
+    "id": "vac.0",
+    "ja": "{C}、{R}を離脱済み。",
+    "en": "{c}, clear of {r}."
+   },
+   {
+    "id": "vac.1",
+    "ja": "{CC}、おかえりなさい。{GN} {FG} に連絡してください。",
+    "en": "{cc}, welcome back. Contact {gn}, {FG}."
+   },
+   {
+    "id": "vac.3",
+    "ja": "{FG}、{CC}。",
+    "en": "{FG}, {cc}."
+   },
+   {
+    "id": "taxiin.0",
+    "ja": "{S}、{C}。{R}を離脱済み。{P}までのタキシングを要請します。",
+    "en": "{s}, {c}, clear of {r}, request taxi to {p}."
+   },
+   {
+    "id": "taxiin.1",
+    "ja": "{CC}、{P}へタキシーしてください。",
+    "en": "{cc}, taxi to {p}."
+   },
+   {
+    "id": "taxiin.3",
+    "ja": "{P}へタキシー、了解。{CC}。",
+    "en": "Taxi to {p}, {cc}."
+   },
+   {
+    "id": "parked.0",
+    "ja": "{C}、{P}にてシャットダウン完了。",
+    "en": "{c}, shutdown complete at {p}."
+   },
+   {
+    "id": "parked.1",
+    "ja": "{CC}、お疲れさまでした。",
+    "en": "{cc}, roger, good day."
+   },
+   {
+    "id": "chk.0",
+    "ja": "{S}、{C}。無線の確認です。聞こえますか。",
+    "en": "{s}, {c}, radio check."
+   },
+   {
+    "id": "chk.1",
+    "ja": "{CC}、{S}。よく聞こえます。",
+    "en": "{cc}, {s}, loud and clear."
+   },
+   {
+    "id": "say.0",
+    "ja": "{S}、{C}。再送してください。",
+    "en": "{s}, {c}, say again."
+   },
+   {
+    "id": "emg.0",
+    "ja": "メーデー、メーデー、メーデー。{S}、{C}。【何が起きたか】。{B}。{D}へ向かいます。",
+    "en": "Mayday, mayday, mayday. {s}, {c}, [nature of emergency], {b}, proceeding to {d}."
+   },
+   {
+    "id": "emg.1",
+    "ja": "{CC}、メーデー、了解。{D}の滑走路を空けます。ほかの機体は、離れて待ってください。",
+    "en": "{cc}, roger mayday. Runway is yours. All other traffic, hold clear."
+   },
+   {
+    "id": "air.0",
+    "ja": "{S}、{C}。離陸完了、2,000 フィート通過中。では、さようなら。",
+    "en": "{s}, {c}, airborne, passing 2000 feet. See you."
+   },
+   {
+    "id": "air.1",
+    "ja": "{CC}、了解。健闘を祈る。",
+    "en": "{cc}, copy. Good luck."
+   },
+   {
+    "id": "brk.0",
+    "ja": "{C}、ブレイク開始。",
+    "en": "{c}, breaking."
    }
   ],
   "labels": [
@@ -5145,11 +6285,6 @@
     "en": "Defensive."
    },
    {
-    "id": "f.missile",
-    "ja": "ミサイル接近",
-    "en": "Missile inbound!"
-   },
-   {
     "id": "f.spike",
     "ja": "レーダーにロックされた",
     "en": "Spike."
@@ -5178,6 +6313,156 @@
     "id": "f.rtb",
     "ja": "帰投する",
     "en": "RTB."
+   },
+   {
+    "id": "f.singer",
+    "ja": "対空ミサイルの発射を探知",
+    "en": "Singer."
+   },
+   {
+    "id": "f.mud",
+    "ja": "地上の脅威レーダーを探知",
+    "en": "Mud."
+   },
+   {
+    "id": "f.naked",
+    "ja": "警報なし",
+    "en": "Naked."
+   },
+   {
+    "id": "f.buddyspike",
+    "ja": "味方にロックされている。やめて",
+    "en": "Buddy spike."
+   },
+   {
+    "id": "f.posit",
+    "ja": "そちらの位置は?",
+    "en": "Posit?"
+   },
+   {
+    "id": "f.status",
+    "ja": "状況は?",
+    "en": "Status?"
+   },
+   {
+    "id": "f.bogeydope",
+    "ja": "いちばん近い目標の情報を要求",
+    "en": "Bogey dope."
+   },
+   {
+    "id": "f.declare",
+    "ja": "その目標は敵か味方か",
+    "en": "Declare."
+   },
+   {
+    "id": "f.contact",
+    "ja": "レーダーで捉えた",
+    "en": "Contact."
+   },
+   {
+    "id": "f.clean",
+    "ja": "レーダーに反応なし",
+    "en": "Clean."
+   },
+   {
+    "id": "f.press",
+    "ja": "攻撃を続けて。こちらで援護する",
+    "en": "Press."
+   },
+   {
+    "id": "f.targeted",
+    "ja": "割り当ての目標を担当する",
+    "en": "Targeted."
+   },
+   {
+    "id": "f.merged",
+    "ja": "目標と交差した",
+    "en": "Merged."
+   },
+   {
+    "id": "f.extend",
+    "ja": "いったん離れて速度を稼ぐ",
+    "en": "Extending."
+   },
+   {
+    "id": "f.bugout",
+    "ja": "離脱する。戻らない",
+    "en": "Bugging out."
+   },
+   {
+    "id": "f.abort",
+    "ja": "攻撃中止",
+    "en": "Abort, abort, abort."
+   },
+   {
+    "id": "f.fox1",
+    "ja": "セミアクティブ誘導弾 発射",
+    "en": "Fox one."
+   },
+   {
+    "id": "f.fox2",
+    "ja": "赤外線誘導弾 発射",
+    "en": "Fox two."
+   },
+   {
+    "id": "f.fox3",
+    "ja": "アクティブ誘導弾 発射",
+    "en": "Fox three."
+   },
+   {
+    "id": "f.pitbull",
+    "ja": "誘導弾が自分で捜索を始めた",
+    "en": "Pitbull."
+   },
+   {
+    "id": "f.guns",
+    "ja": "機銃 発射",
+    "en": "Guns, guns, guns."
+   },
+   {
+    "id": "f.rifle",
+    "ja": "対地ミサイル 発射",
+    "en": "Rifle."
+   },
+   {
+    "id": "f.magnum",
+    "ja": "対レーダーミサイル 発射",
+    "en": "Magnum."
+   },
+   {
+    "id": "f.off",
+    "ja": "攻撃終了、離脱中",
+    "en": "Off."
+   },
+   {
+    "id": "f.miller",
+    "ja": "対地攻撃は全部終わり",
+    "en": "Miller time."
+   },
+   {
+    "id": "f.buster",
+    "ja": "最大の連続推力で飛べ",
+    "en": "Buster."
+   },
+   {
+    "id": "f.gate",
+    "ja": "アフターバーナーで最大速度",
+    "en": "Gate."
+   },
+   {
+    "id": "f.anchor",
+    "ja": "ここで旋回待機",
+    "en": "Anchor."
+   },
+   {
+    "id": "f.feetwet",
+    "ja": "海の上に出た",
+    "en": "Feet wet."
+   },
+   {
+    "id": "f.feetdry",
+    "ja": "陸の上に出た",
+    "en": "Feet dry."
    }
   ],
   "names": [
@@ -5685,6 +6970,30 @@
    {
     "id": "low past|low pas|lopass|low path",
     "to": "low pass"
+   },
+   {
+    "id": "tell harden|tell hardin|tell hard in|telharden|telhardin|tell hardened|tale harden|teru harden|tell hadden|tell hurden",
+    "to": "tellharden"
+   },
+   {
+    "id": "tll hayden|toll hayden|tll hidden|toll hidden|pell hayden|hull hayden|toll hang|tull hidden|tol hayden",
+    "to": "tellharden"
+   },
+   {
+    "id": "tull hayden|tall hayden|tal hayden|tell hayden|tar hayden|tull heyden|tall heyden|tullhayden|talhayden|talheiden|tall haden|tull haden|tal haden|tell haden|tell hey den|tall hey den|total hayden",
+    "to": "tellharden"
+   },
+   {
+    "id": "tell heart in|tell hard on|tell harder|tall harden|bell harden|tellhardin|tel harden",
+    "to": "tellharden"
+   },
+   {
+    "id": "staying beat|stain beat|stain deep|staying deep",
+    "to": "steinvik"
+   },
+   {
+    "id": "tell hard and|tell heart and|tell heard in|tell hard end|n hard and|tail harden|tell harding|tell hardly",
+    "to": "tellharden"
    }
   ],
   "say": [
@@ -5842,6 +7151,181 @@
     "id": "pos",
     "en": "",
     "ja": "ブルズアイ|位置、"
+   },
+   {
+    "id": "x_abort",
+    "en": "aborting takeoff|rejecting takeoff",
+    "ja": ""
+   },
+   {
+    "id": "x_delay",
+    "en": "request delay|need a minute|not ready",
+    "ja": ""
+   },
+   {
+    "id": "x_imm",
+    "en": "request immediate departure|scramble departure",
+    "ja": ""
+   },
+   {
+    "id": "x_tng",
+    "en": "request touch and go|touch and go|request the option",
+    "ja": ""
+   },
+   {
+    "id": "x_full",
+    "en": "this will be full stop",
+    "ja": ""
+   },
+   {
+    "id": "x_closed",
+    "en": "request closed traffic|stay in the pattern",
+    "ja": ""
+   },
+   {
+    "id": "x_360",
+    "en": "request three sixty|request orbit|extending downwind",
+    "ja": ""
+   },
+   {
+    "id": "x_vis",
+    "en": "field in sight|runway in sight|request visual approach",
+    "ja": ""
+   },
+   {
+    "id": "x_tfc",
+    "en": "traffic in sight",
+    "ja": ""
+   },
+   {
+    "id": "x_neg",
+    "en": "negative contact|looking for traffic",
+    "ja": ""
+   },
+   {
+    "id": "x_seq",
+    "en": "say my sequence|what number am i|how many ahead",
+    "ja": ""
+   },
+   {
+    "id": "x_wind",
+    "en": "request wind check|wind check",
+    "ja": ""
+   },
+   {
+    "id": "x_freq",
+    "en": "request frequency change|leaving your frequency",
+    "ja": ""
+   },
+   {
+    "id": "x_fuel",
+    "en": "minimum fuel|bingo fuel|request priority",
+    "ja": ""
+   },
+   {
+    "id": "x_fail",
+    "en": "engine failure|engine fire|hydraulic failure|gear unsafe|battle damage",
+    "ja": ""
+   },
+   {
+    "id": "x_emgc",
+    "en": "cancel emergency",
+    "ja": ""
+   },
+   {
+    "id": "x_prog",
+    "en": "request progressive taxi|we are lost",
+    "ja": ""
+   },
+   {
+    "id": "x_unable",
+    "en": "unable|unable to comply",
+    "ja": ""
+   },
+   {
+    "id": "x_haz",
+    "en": "debris on the runway|wreckage on the runway",
+    "ja": ""
+   },
+   {
+    "id": "x_form",
+    "en": "request formation takeoff",
+    "ja": ""
+   },
+   {
+    "id": "x_thx",
+    "en": "thank you good day",
+    "ja": ""
+   },
+   {
+    "id": "t_rep",
+    "en": "contact bullseye hostile|bandit bullseye|tally bandits bullseye",
+    "ja": ""
+   },
+   {
+    "id": "t_sam",
+    "en": "sam threat bullseye|singer bullseye",
+    "ja": ""
+   },
+   {
+    "id": "t_dope",
+    "en": "bogey dope|request bogey dope|nearest bandit",
+    "ja": ""
+   },
+   {
+    "id": "t_decl",
+    "en": "declare bullseye|declare contact",
+    "ja": ""
+   },
+   {
+    "id": "t_splash",
+    "en": "splash one|splash two|target destroyed",
+    "ja": ""
+   },
+   {
+    "id": "t_win",
+    "en": "winchester|out of missiles",
+    "ja": ""
+   },
+   {
+    "id": "t_bingo",
+    "en": "bingo fuel|joker fuel",
+    "ja": ""
+   },
+   {
+    "id": "t_rtb",
+    "en": "rtb|returning to base|off station",
+    "ja": ""
+   },
+   {
+    "id": "t_on",
+    "en": "on station|cap established",
+    "ja": ""
+   },
+   {
+    "id": "t_def",
+    "en": "defensive|spike|request support",
+    "ja": ""
+   },
+   {
+    "id": "t_commit",
+    "en": "committing|engaged|merged",
+    "ja": ""
+   },
+   {
+    "id": "t_alpha",
+    "en": "alpha check|confirm my position",
+    "ja": ""
+   },
+   {
+    "id": "t_down",
+    "en": "friendly down|good chute|wingman ejected",
+    "ja": ""
+   },
+   {
+    "id": "t_vec",
+    "en": "vector to steerpoint|vector to viper",
+    "ja": ""
    }
   ],
   "cards": [
