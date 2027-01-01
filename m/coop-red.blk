@@ -34,7 +34,7 @@ type:t="domination"
 level:t="levels/air_archipelago.bin"
 environment:t="Day"
 weather:t="clear"
-locName:t="DCS4YA-style Coop mission red v1.0.25"
+locName:t="DCS4YA-style Coop mission red v1.0.28"
 gt_mp_tickets:b=no
 scoreLimit:i=100000000
 deathPenaltyMul:r=0.1
@@ -49,6 +49,49 @@ imports{}
 triggers{
 isCategory:b=yes
 is_enabled:b=yes
+clear_trees{
+is_enabled:b=yes
+props{
+actionsType:t="PERFORM_ONE_BY_ONE"
+conditionsType:t="ALL"
+enableAfterComplete:b=no
+}
+events{
+initMission{}
+}
+conditions{}
+actions{
+missionDestroyArea{
+area:t="notree01"
+area:t="notree02"
+area:t="notree03"
+area:t="notree04"
+area:t="notree05"
+area:t="notree06"
+area:t="notree07"
+area:t="notree08"
+area:t="notree09"
+area:t="notree10"
+area:t="notree11"
+target_type:t="destructible_rendinst"
+}
+missionDestroyArea{
+area:t="notree12"
+area:t="notree13"
+area:t="notree14"
+area:t="notree15"
+area:t="notree16"
+area:t="notree17"
+area:t="notree18"
+area:t="notree19"
+area:t="notree20"
+area:t="notree21"
+area:t="notree22"
+target_type:t="destructible_rendinst"
+}
+}
+else_actions{}
+}
 AllUnits_Visible_Refresh{
 is_enabled:b=yes
 props{
@@ -224,296 +267,29 @@ time:r=0.11
 conditions{}
 actions{
 missionMarkAsRespawnPoint{
-loc_name:t="THD APRON01"
+loc_name:t="THD"
 spawnEffect:b=no
 radius:r=-1
 target:t="Red_start01"
-team:t="B"
-isStrictSpawn:b=no
-resetStrictSpawnIndex:b=no
-isAirfield:b=yes
-isUnit:b=no
-forceCreate:b=no
-useExisting:b=no
-ignoreTeamsOnReuse:b=no
-isIndividual:b=no
-onlyOnePlayerPerSpawnPoint:b=no
-removeAreas:b=no
-replaceAreas:b=no
-canSpawnOnNeutral:b=no
-showOnMap:b=yes
-tags{
-air:b=yes
-airfield_take_off:b=yes
-airfield_take_off_air_rb:b=yes
-helicopter:b=no
-}
-}
-missionMarkAsRespawnPoint{
-loc_name:t="THD APRON02"
-spawnEffect:b=no
-radius:r=-1
 target:t="Red_start02"
-team:t="B"
-isStrictSpawn:b=no
-resetStrictSpawnIndex:b=no
-isAirfield:b=yes
-isUnit:b=no
-forceCreate:b=no
-useExisting:b=no
-ignoreTeamsOnReuse:b=no
-isIndividual:b=no
-onlyOnePlayerPerSpawnPoint:b=no
-removeAreas:b=no
-replaceAreas:b=no
-canSpawnOnNeutral:b=no
-showOnMap:b=yes
-tags{
-air:b=yes
-airfield_take_off:b=yes
-airfield_take_off_air_rb:b=yes
-helicopter:b=no
-}
-}
-missionMarkAsRespawnPoint{
-loc_name:t="THD APRON03"
-spawnEffect:b=no
-radius:r=-1
 target:t="Red_start03"
-team:t="B"
-isStrictSpawn:b=no
-resetStrictSpawnIndex:b=no
-isAirfield:b=yes
-isUnit:b=no
-forceCreate:b=no
-useExisting:b=no
-ignoreTeamsOnReuse:b=no
-isIndividual:b=no
-onlyOnePlayerPerSpawnPoint:b=no
-removeAreas:b=no
-replaceAreas:b=no
-canSpawnOnNeutral:b=no
-showOnMap:b=yes
-tags{
-air:b=yes
-airfield_take_off:b=yes
-airfield_take_off_air_rb:b=yes
-helicopter:b=no
-}
-}
-missionMarkAsRespawnPoint{
-loc_name:t="THD APRON04"
-spawnEffect:b=no
-radius:r=-1
 target:t="Red_start04"
-team:t="B"
-isStrictSpawn:b=no
-resetStrictSpawnIndex:b=no
-isAirfield:b=yes
-isUnit:b=no
-forceCreate:b=no
-useExisting:b=no
-ignoreTeamsOnReuse:b=no
-isIndividual:b=no
-onlyOnePlayerPerSpawnPoint:b=no
-removeAreas:b=no
-replaceAreas:b=no
-canSpawnOnNeutral:b=no
-showOnMap:b=yes
-tags{
-air:b=yes
-airfield_take_off:b=yes
-airfield_take_off_air_rb:b=yes
-helicopter:b=no
-}
-}
-missionMarkAsRespawnPoint{
-loc_name:t="THD APRON05"
-spawnEffect:b=no
-radius:r=-1
 target:t="Red_start05"
-team:t="B"
-isStrictSpawn:b=no
-resetStrictSpawnIndex:b=no
-isAirfield:b=yes
-isUnit:b=no
-forceCreate:b=no
-useExisting:b=no
-ignoreTeamsOnReuse:b=no
-isIndividual:b=no
-onlyOnePlayerPerSpawnPoint:b=no
-removeAreas:b=no
-replaceAreas:b=no
-canSpawnOnNeutral:b=no
-showOnMap:b=yes
-tags{
-air:b=yes
-airfield_take_off:b=yes
-airfield_take_off_air_rb:b=yes
-helicopter:b=no
-}
-}
-missionMarkAsRespawnPoint{
-loc_name:t="THD APRON06"
-spawnEffect:b=no
-radius:r=-1
 target:t="Red_start06"
-team:t="B"
-isStrictSpawn:b=no
-resetStrictSpawnIndex:b=no
-isAirfield:b=yes
-isUnit:b=no
-forceCreate:b=no
-useExisting:b=no
-ignoreTeamsOnReuse:b=no
-isIndividual:b=no
-onlyOnePlayerPerSpawnPoint:b=no
-removeAreas:b=no
-replaceAreas:b=no
-canSpawnOnNeutral:b=no
-showOnMap:b=yes
-tags{
-air:b=yes
-airfield_take_off:b=yes
-airfield_take_off_air_rb:b=yes
-helicopter:b=no
-}
-}
-missionMarkAsRespawnPoint{
-loc_name:t="THD APRON07"
-spawnEffect:b=no
-radius:r=-1
 target:t="Red_start07"
-team:t="B"
-isStrictSpawn:b=no
-resetStrictSpawnIndex:b=no
-isAirfield:b=yes
-isUnit:b=no
-forceCreate:b=no
-useExisting:b=no
-ignoreTeamsOnReuse:b=no
-isIndividual:b=no
-onlyOnePlayerPerSpawnPoint:b=no
-removeAreas:b=no
-replaceAreas:b=no
-canSpawnOnNeutral:b=no
-showOnMap:b=yes
-tags{
-air:b=yes
-airfield_take_off:b=yes
-airfield_take_off_air_rb:b=yes
-helicopter:b=no
-}
-}
-missionMarkAsRespawnPoint{
-loc_name:t="THD APRON08"
-spawnEffect:b=no
-radius:r=-1
 target:t="Red_start08"
-team:t="B"
-isStrictSpawn:b=no
-resetStrictSpawnIndex:b=no
-isAirfield:b=yes
-isUnit:b=no
-forceCreate:b=no
-useExisting:b=no
-ignoreTeamsOnReuse:b=no
-isIndividual:b=no
-onlyOnePlayerPerSpawnPoint:b=no
-removeAreas:b=no
-replaceAreas:b=no
-canSpawnOnNeutral:b=no
-showOnMap:b=yes
-tags{
-air:b=yes
-airfield_take_off:b=yes
-airfield_take_off_air_rb:b=yes
-helicopter:b=no
-}
-}
-missionMarkAsRespawnPoint{
-loc_name:t="THD APRON09"
-spawnEffect:b=no
-radius:r=-1
 target:t="Red_start09"
-team:t="B"
-isStrictSpawn:b=no
-resetStrictSpawnIndex:b=no
-isAirfield:b=yes
-isUnit:b=no
-forceCreate:b=no
-useExisting:b=no
-ignoreTeamsOnReuse:b=no
-isIndividual:b=no
-onlyOnePlayerPerSpawnPoint:b=no
-removeAreas:b=no
-replaceAreas:b=no
-canSpawnOnNeutral:b=no
-showOnMap:b=yes
-tags{
-air:b=yes
-airfield_take_off:b=yes
-airfield_take_off_air_rb:b=yes
-helicopter:b=no
-}
-}
-missionMarkAsRespawnPoint{
-loc_name:t="THD APRON10"
-spawnEffect:b=no
-radius:r=-1
 target:t="Red_start10"
-team:t="B"
-isStrictSpawn:b=no
-resetStrictSpawnIndex:b=no
-isAirfield:b=yes
-isUnit:b=no
-forceCreate:b=no
-useExisting:b=no
-ignoreTeamsOnReuse:b=no
-isIndividual:b=no
-onlyOnePlayerPerSpawnPoint:b=no
-removeAreas:b=no
-replaceAreas:b=no
-canSpawnOnNeutral:b=no
-showOnMap:b=yes
-tags{
-air:b=yes
-airfield_take_off:b=yes
-airfield_take_off_air_rb:b=yes
-helicopter:b=no
-}
-}
-missionMarkAsRespawnPoint{
-loc_name:t="THD APRON11"
-spawnEffect:b=no
-radius:r=-1
 target:t="Red_start11"
-team:t="B"
-isStrictSpawn:b=no
-resetStrictSpawnIndex:b=no
-isAirfield:b=yes
-isUnit:b=no
-forceCreate:b=no
-useExisting:b=no
-ignoreTeamsOnReuse:b=no
-isIndividual:b=no
-onlyOnePlayerPerSpawnPoint:b=no
-removeAreas:b=no
-replaceAreas:b=no
-canSpawnOnNeutral:b=no
-showOnMap:b=yes
-tags{
-air:b=yes
-airfield_take_off:b=yes
-airfield_take_off_air_rb:b=yes
-helicopter:b=no
-}
-}
-missionMarkAsRespawnPoint{
-loc_name:t="THD APRON12"
-spawnEffect:b=no
-radius:r=-1
 target:t="Red_start12"
+target:t="Red_start13"
+target:t="Red_start14"
+target:t="Red_start15"
+target:t="Red_start16"
+target:t="Red_start17"
+target:t="Red_start18"
+target:t="Red_start19"
+target:t="Red_start20"
 team:t="B"
 isStrictSpawn:b=no
 resetStrictSpawnIndex:b=no
@@ -662,6 +438,62 @@ runwayWidth:r=10
 army:i=0
 spawnPoint:t="Red_start12"
 }
+addAirfield{
+runwayStart:t="Red_start13"
+runwayEnd:t="Red_end13"
+runwayWidth:r=10
+army:i=0
+spawnPoint:t="Red_start13"
+}
+addAirfield{
+runwayStart:t="Red_start14"
+runwayEnd:t="Red_end14"
+runwayWidth:r=10
+army:i=0
+spawnPoint:t="Red_start14"
+}
+addAirfield{
+runwayStart:t="Red_start15"
+runwayEnd:t="Red_end15"
+runwayWidth:r=10
+army:i=0
+spawnPoint:t="Red_start15"
+}
+addAirfield{
+runwayStart:t="Red_start16"
+runwayEnd:t="Red_end16"
+runwayWidth:r=10
+army:i=0
+spawnPoint:t="Red_start16"
+}
+addAirfield{
+runwayStart:t="Red_start17"
+runwayEnd:t="Red_end17"
+runwayWidth:r=10
+army:i=0
+spawnPoint:t="Red_start17"
+}
+addAirfield{
+runwayStart:t="Red_start18"
+runwayEnd:t="Red_end18"
+runwayWidth:r=10
+army:i=0
+spawnPoint:t="Red_start18"
+}
+addAirfield{
+runwayStart:t="Red_start19"
+runwayEnd:t="Red_end19"
+runwayWidth:r=10
+army:i=0
+spawnPoint:t="Red_start19"
+}
+addAirfield{
+runwayStart:t="Red_start20"
+runwayEnd:t="Red_end20"
+runwayWidth:r=10
+army:i=0
+spawnPoint:t="Red_start20"
+}
 }
 else_actions{}
 }
@@ -782,23 +614,6 @@ type_hydroplane:b=yes
 carrier_take_off:b=yes
 }
 }
-}
-else_actions{}
-}
-Red_Fujian_Respawn{
-is_enabled:b=yes
-props{
-actionsType:t="PERFORM_ONE_BY_ONE"
-conditionsType:t="ALL"
-enableAfterComplete:b=no
-}
-events{
-periodicEvent{
-time:r=5
-}
-}
-conditions{}
-actions{
 missionMarkAsRespawnPoint{
 loc_name:t="Fujian"
 spawnEffect:b=no
@@ -832,23 +647,6 @@ type_hydroplane:b=yes
 carrier_take_off:b=yes
 }
 }
-}
-else_actions{}
-}
-Helipad01_Respawn{
-is_enabled:b=yes
-props{
-actionsType:t="PERFORM_ONE_BY_ONE"
-conditionsType:t="ALL"
-enableAfterComplete:b=no
-}
-events{
-periodicEvent{
-time:r=5
-}
-}
-conditions{}
-actions{
 missionMarkAsRespawnPoint{
 loc_name:t="Helipad_Red"
 spawnEffect:b=no
@@ -874,23 +672,6 @@ type_attack_helicopter:b=yes
 type_utility_helicopter:b=yes
 }
 }
-}
-else_actions{}
-}
-AWACS_map_Spawn{
-is_enabled:b=yes
-props{
-actionsType:t="PERFORM_ONE_BY_ONE"
-conditionsType:t="ALL"
-enableAfterComplete:b=no
-}
-events{
-periodicEvent{
-time:r=5
-}
-}
-conditions{}
-actions{
 missionMarkAsRespawnPoint{
 loc_name:t="awacs_map_01"
 spawnEffect:b=no
@@ -13147,66 +12928,6 @@ else_actions{}
 Airfield_Strike{
 isCategory:b=yes
 is_enabled:b=yes
-STRIKE_C_SpeedHold{
-is_enabled:b=no
-props{
-actionsType:t="PERFORM_ONE_BY_ONE"
-conditionsType:t="ALL"
-enableAfterComplete:b=yes
-}
-events{
-periodicEvent{
-time:r=2
-}
-}
-conditions{
-varCompareInt{
-var_value:t="Strike_C_Active"
-value:i=1
-comparasion_func:t="equal"
-}
-}
-actions{
-unitSetProperties{
-object:t="STRIKE_C_f_2a_01"
-object:t="STRIKE_C_f_2a_02"
-object:t="STRIKE_C_f_2a_03"
-object:t="STRIKE_C_f_2a_04"
-speed:r=1200
-}
-}
-else_actions{}
-}
-STRIKE_D_SpeedHold{
-is_enabled:b=no
-props{
-actionsType:t="PERFORM_ONE_BY_ONE"
-conditionsType:t="ALL"
-enableAfterComplete:b=yes
-}
-events{
-periodicEvent{
-time:r=2
-}
-}
-conditions{
-varCompareInt{
-var_value:t="Strike_D_Active"
-value:i=1
-comparasion_func:t="equal"
-}
-}
-actions{
-unitSetProperties{
-object:t="STRIKE_D_f_15e_01"
-object:t="STRIKE_D_f_15e_02"
-object:t="STRIKE_D_f_15e_03"
-object:t="STRIKE_D_f_15e_04"
-speed:r=1300
-}
-}
-else_actions{}
-}
 STRIKE_C_Watchdog{
 is_enabled:b=no
 props{
@@ -19193,7 +18914,7 @@ active:b=yes
 }
 objectGroups{
 name:t="awacs_Red_plate"
-tm:m=[[0.891492, 0, 0.453037] [0, 1, 0] [-0.453037, 0, 0.891492] [102203.94, 9990, 79375.44]]
+tm:m=[[0.891492, 0, 0.453037] [0, 1, 0] [-0.453037, 0, 0.891492] [102030.34, 9990, 78390.64]]
 unit_class:t="det_af_concrete_wall_flat_roof_a"
 objLayer:i=1
 props{
@@ -19203,7 +18924,7 @@ active:b=yes
 }
 objectGroups{
 name:t="awacs_A_plate"
-tm:m=[[1, 0, 0] [0, 1, 0] [0, 0, 1] [73120.6, 9990.0, -6274.5]]
+tm:m=[[1, 0, 0] [0, 1, 0] [0, 0, 1] [73120.6, 9990, -6274.5]]
 unit_class:t="det_af_concrete_wall_flat_roof_a"
 objLayer:i=1
 props{
@@ -19213,7 +18934,7 @@ active:b=yes
 }
 objectGroups{
 name:t="awacs_A2_plate"
-tm:m=[[1, 0, 0] [0, 1, 0] [0, 0, 1] [32286.7, 9990.0, 32819.1]]
+tm:m=[[1, 0, 0] [0, 1, 0] [0, 0, 1] [32286.7, 9990, 32819.1]]
 unit_class:t="det_af_concrete_wall_flat_roof_a"
 objLayer:i=1
 props{
@@ -19223,7 +18944,7 @@ active:b=yes
 }
 objectGroups{
 name:t="awacs_A3_plate"
-tm:m=[[1, 0, 0] [0, 1, 0] [0, 0, 1] [4999.6, 9990.0, 84348.1]]
+tm:m=[[1, 0, 0] [0, 1, 0] [0, 0, 1] [4999.6, 9990, 84348.1]]
 unit_class:t="det_af_concrete_wall_flat_roof_a"
 objLayer:i=1
 props{
@@ -19233,7 +18954,7 @@ active:b=yes
 }
 objectGroups{
 name:t="awacs_B_plate"
-tm:m=[[1, 0, 0] [0, 1, 0] [0, 0, 1] [-62686.7, 9990.0, 81145.2]]
+tm:m=[[1, 0, 0] [0, 1, 0] [0, 0, 1] [-57084.8, 9990, 78033.4]]
 unit_class:t="det_af_concrete_wall_flat_roof_a"
 objLayer:i=1
 props{
@@ -19243,7 +18964,7 @@ active:b=yes
 }
 objectGroups{
 name:t="awacs_B2_plate"
-tm:m=[[1, 0, 0] [0, 1, 0] [0, 0, 1] [-26813.3, 9990.0, -3880.9]]
+tm:m=[[1, 0, 0] [0, 1, 0] [0, 0, 1] [-26813.3, 9990, -3880.9]]
 unit_class:t="det_af_concrete_wall_flat_roof_a"
 objLayer:i=1
 props{
@@ -19253,7 +18974,7 @@ active:b=yes
 }
 objectGroups{
 name:t="awacs_B3_plate"
-tm:m=[[1, 0, 0] [0, 1, 0] [0, 0, 1] [43328.8, 9990.0, -54218.8]]
+tm:m=[[1, 0, 0] [0, 1, 0] [0, 0, 1] [43328.8, 9990, -54218.8]]
 unit_class:t="det_af_concrete_wall_flat_roof_a"
 objLayer:i=1
 props{
@@ -19263,7 +18984,7 @@ active:b=yes
 }
 objectGroups{
 name:t="awacs_C_plate"
-tm:m=[[1, 0, 0] [0, 1, 0] [0, 0, 1] [-19191.1, 9990.0, -103554.0]]
+tm:m=[[1, 0, 0] [0, 1, 0] [0, 0, 1] [-19191.1, 9990, -103554]]
 unit_class:t="det_af_concrete_wall_flat_roof_a"
 objLayer:i=1
 props{
@@ -19273,7 +18994,7 @@ active:b=yes
 }
 objectGroups{
 name:t="awacs_map_01_plate"
-tm:m=[[1, 0, 0] [0, 1, 0] [0, 0, 1] [-76000.0, 9990.0, -69750.0]]
+tm:m=[[1, 0, 0] [0, 1, 0] [0, 0, 1] [-76000, 9990, -69750]]
 unit_class:t="det_af_concrete_wall_flat_roof_a"
 objLayer:i=1
 props{
@@ -19283,7 +19004,7 @@ active:b=yes
 }
 objectGroups{
 name:t="awacs_map_02_plate"
-tm:m=[[1, 0, 0] [0, 1, 0] [0, 0, 1] [-76000.0, 9990.0, 40750.0]]
+tm:m=[[1, 0, 0] [0, 1, 0] [0, 0, 1] [-76000, 9990, 40750]]
 unit_class:t="det_af_concrete_wall_flat_roof_a"
 objLayer:i=1
 props{
@@ -19293,7 +19014,7 @@ active:b=yes
 }
 objectGroups{
 name:t="awacs_map_03_plate"
-tm:m=[[1, 0, 0] [0, 1, 0] [0, 0, 1] [52000.0, 9990.0, -69750.0]]
+tm:m=[[1, 0, 0] [0, 1, 0] [0, 0, 1] [52000, 9990, -69750]]
 unit_class:t="det_af_concrete_wall_flat_roof_a"
 objLayer:i=1
 props{
@@ -19303,7 +19024,7 @@ active:b=yes
 }
 objectGroups{
 name:t="awacs_map_04_plate"
-tm:m=[[1, 0, 0] [0, 1, 0] [0, 0, 1] [52000.0, 9990.0, 40750.0]]
+tm:m=[[1, 0, 0] [0, 1, 0] [0, 0, 1] [52000, 9990, 40750]]
 unit_class:t="det_af_concrete_wall_flat_roof_a"
 objLayer:i=1
 props{
@@ -19323,7 +19044,7 @@ active:b=yes
 }
 objectGroups{
 name:t="Airbase_B"
-tm:m=[[0.802942, 0, 0.596058] [0, 1, 0] [-0.596058, 0, 0.802942] [-62247.5, 2488.38, 81355]]
+tm:m=[[0.802942, 0, 0.596058] [0, 1, 0] [-0.596058, 0, 0.802942] [-56645.6, 2574.38, 78243.2]]
 unit_class:t="dynaf_archipelago_b"
 objLayer:i=2
 props{
@@ -19772,7 +19493,7 @@ way{}
 }
 tankModels{
 name:t="B_5n64s_01"
-tm:m=[[-0.0436193, 0, -0.999048] [0, 1, 0] [0.999048, 0, -0.0436193] [-62961.8, 2600.74, 79285.4]]
+tm:m=[[-0.0436193, 0, -0.999048] [0, 1, 0] [0.999048, 0, -0.0436193] [-57359.9, 2686.74, 76173.6]]
 unit_class:t="ussr_ai_sam_radar_5n64s"
 objLayer:i=1
 closed_waypoints:b=no
@@ -19803,7 +19524,7 @@ way{}
 }
 tankModels{
 name:t="B_5n63s_01"
-tm:m=[[-0.0436193, 0, -0.999048] [0, 1, 0] [0.999048, 0, -0.0436193] [-63005.7, 2600.74, 79283.8]]
+tm:m=[[-0.0436193, 0, -0.999048] [0, 1, 0] [0.999048, 0, -0.0436193] [-57403.8, 2686.74, 76172]]
 unit_class:t="ussr_ai_sam_radar_5n63s"
 objLayer:i=1
 closed_waypoints:b=no
@@ -19834,7 +19555,7 @@ way{}
 }
 tankModels{
 name:t="B_5p85se_01"
-tm:m=[[-0.0436193, 0, -0.999048] [0, 1, 0] [0.999048, 0, -0.0436193] [-63008.2, 2600.74, 79371.8]]
+tm:m=[[-0.0436193, 0, -0.999048] [0, 1, 0] [0.999048, 0, -0.0436193] [-57406.3, 2686.74, 76260]]
 unit_class:t="ussr_ai_sam_launcher_5p85se"
 objLayer:i=1
 closed_waypoints:b=no
@@ -19865,7 +19586,7 @@ way{}
 }
 tankModels{
 name:t="B_5p85se_02"
-tm:m=[[-0.0436193, 0, -0.999048] [0, 1, 0] [0.999048, 0, -0.0436193] [-62958.6, 2600.74, 79375.6]]
+tm:m=[[-0.0436193, 0, -0.999048] [0, 1, 0] [0.999048, 0, -0.0436193] [-57356.7, 2686.74, 76263.8]]
 unit_class:t="ussr_ai_sam_launcher_5p85se"
 objLayer:i=1
 closed_waypoints:b=no
@@ -19896,7 +19617,7 @@ way{}
 }
 tankModels{
 name:t="B_zprk_2s6_01"
-tm:m=[[-0.0436193, 0, -0.999048] [0, 1, 0] [0.999048, 0, -0.0436193] [-63091.3, 2600.74, 79302.2]]
+tm:m=[[-0.0436193, 0, -0.999048] [0, 1, 0] [0.999048, 0, -0.0436193] [-57489.4, 2686.74, 76190.4]]
 unit_class:t="ussr_zprk_2s6"
 objLayer:i=1
 closed_waypoints:b=no
@@ -19928,7 +19649,7 @@ way{}
 }
 tankModels{
 name:t="B_9a35_m2_01"
-tm:m=[[0.996194, 0, -0.0871556] [0, 1, 0] [0.0871556, 0, 0.996194] [-60572.6, 2520, 80953.8]]
+tm:m=[[0.996194, 0, -0.0871556] [0, 1, 0] [0.0871556, 0, 0.996194] [-54970.7, 2606, 77842]]
 unit_class:t="ussr_9a35_m2"
 objLayer:i=1
 closed_waypoints:b=no
@@ -19959,7 +19680,7 @@ way{}
 }
 tankModels{
 name:t="B_tor_m1_01"
-tm:m=[[0.88701, 0, -0.461748] [0, 1, 0] [0.461748, 0, 0.88701] [-60603.7, 2520, 80971.9]]
+tm:m=[[0.88701, 0, -0.461748] [0, 1, 0] [0.461748, 0, 0.88701] [-55001.8, 2606, 77860.1]]
 unit_class:t="ussr_tor_m1"
 objLayer:i=1
 closed_waypoints:b=no
@@ -19990,7 +19711,7 @@ way{}
 }
 tankModels{
 name:t="B_zsu_23_4m4_01"
-tm:m=[[1, 0, 5.96046e-08] [0, 1, 0] [-5.96046e-08, 0, 1] [-60685.5, 2520, 80887.1]]
+tm:m=[[1, 0, 5.96046e-08] [0, 1, 0] [-5.96046e-08, 0, 1] [-55083.6, 2606, 77775.3]]
 unit_class:t="ussr_zsu_23_4m4"
 objLayer:i=1
 closed_waypoints:b=no
@@ -22781,7 +22502,7 @@ way{}
 }
 objectGroups{
 name:t="Airbase_Red"
-tm:m=[[0.173648, 0, 0.984808] [0, 1, 0] [-0.984808, 0, 0.173648] [101627.1, 433, 78718.2]]
+tm:m=[[0.173648, 0, 0.984808] [0, 1, 0] [-0.984808, 0, 0.173648] [101453.5, 433, 77733.4]]
 unit_class:t="dynaf_archipelago_a"
 objLayer:i=2
 props{
@@ -22791,7 +22512,7 @@ active:b=yes
 }
 squad{
 name:t="B_SAM_blue"
-tm:m=[[0.949466, 0, -0.313873] [0, 1, 0] [0.313873, 0, 0.949466] [-60628.1, 2580.26, 80807.4]]
+tm:m=[[0.949466, 0, -0.313873] [0, 1, 0] [0.313873, 0, 0.949466] [-55026.2, 2666.26, 77695.6]]
 props{
 squad_members:t="B_flarakpz_1_01"
 squad_members:t="B_iris_slm_fcs_01"
@@ -22814,7 +22535,7 @@ squad_members:t="B_leopard_2a8_01"
 }
 tankModels{
 name:t="Red_bmd_4m2_01"
-tm:m=[[0.0608037, 0, -0.99815] [0, 1, 0] [0.99815, 0, 0.0608037] [101932.10, 481.94, 80749.15]]
+tm:m=[[0.0608037, 0, -0.99815] [0, 1, 0] [0.99815, 0, 0.0608037] [101758.5, 481.94, 79764.35]]
 unit_class:t="ussr_bmd_4m2"
 objLayer:i=1
 closed_waypoints:b=no
@@ -22844,7 +22565,7 @@ way{}
 }
 tankModels{
 name:t="Red_t_80b_01"
-tm:m=[[0.0608037, 0, -0.99815] [0, 1, 0] [0.99815, 0, 0.0608037] [102023.12, 481.94, 80706.90]]
+tm:m=[[0.0608037, 0, -0.99815] [0, 1, 0] [0.99815, 0, 0.0608037] [101849.52, 481.94, 79722.1]]
 unit_class:t="ussr_t_80b"
 objLayer:i=1
 closed_waypoints:b=no
@@ -22874,7 +22595,7 @@ way{}
 }
 tankModels{
 name:t="Red_tor_m1_01"
-tm:m=[[-0.0632906, 0, -0.997996] [0, 1, 0] [0.997996, 0, -0.0632906] [101842.24, 490, 80237.30]]
+tm:m=[[-0.0632906, 0, -0.997996] [0, 1, 0] [0.997996, 0, -0.0632906] [101668.64, 490, 79252.5]]
 unit_class:t="ussr_tor_m1"
 objLayer:i=1
 closed_waypoints:b=no
@@ -22905,7 +22626,7 @@ way{}
 }
 squad{
 name:t="Red_red_defenders"
-tm:m=[[-0.917158, 0, -0.398526] [0, 1, 0] [0.398526, 0, -0.917158] [101489.16, 481.94, 80695.91]]
+tm:m=[[-0.917158, 0, -0.398526] [0, 1, 0] [0.398526, 0, -0.917158] [101315.56, 481.94, 79711.11]]
 props{
 squad_members:t="Red_bmd_4m2_01"
 squad_members:t="Red_t_80b_01"
@@ -22929,7 +22650,7 @@ squad_members:t="Red_9a310m1_01"
 }
 tankModels{
 name:t="B_iris_slm_launcher_01"
-tm:m=[[0.8017, 0, 0.597725] [0, 1, 0] [-0.597725, 0, 0.8017] [-61143.2, 2631.1, 81444]]
+tm:m=[[0.8017, 0, 0.597725] [0, 1, 0] [-0.597725, 0, 0.8017] [-55541.3, 2717.1, 78332.2]]
 unit_class:t="germ_iris_slm_launcher"
 objLayer:i=1
 closed_waypoints:b=no
@@ -22960,7 +22681,7 @@ way{}
 }
 tankModels{
 name:t="B_iris_slm_fcs_01"
-tm:m=[[0.8017, 0, 0.597725] [0, 1, 0] [-0.597725, 0, 0.8017] [-61084.1, 2631.1, 81358.7]]
+tm:m=[[0.8017, 0, 0.597725] [0, 1, 0] [-0.597725, 0, 0.8017] [-55482.2, 2717.1, 78246.9]]
 unit_class:t="germ_iris_slm_fcs"
 objLayer:i=1
 closed_waypoints:b=no
@@ -22991,7 +22712,7 @@ way{}
 }
 tankModels{
 name:t="B_flakpz_1a2_gepard_01"
-tm:m=[[0.8017, 0, 0.597725] [0, 1, 0] [-0.597725, 0, 0.8017] [-61042.9, 2631.1, 81514]]
+tm:m=[[0.8017, 0, 0.597725] [0, 1, 0] [-0.597725, 0, 0.8017] [-55441, 2717.1, 78402.2]]
 unit_class:t="germ_flakpz_1a2_Gepard"
 objLayer:i=1
 closed_waypoints:b=no
@@ -23022,7 +22743,7 @@ way{}
 }
 tankModels{
 name:t="B_flarakrad_01"
-tm:m=[[0.8017, 0, 0.597725] [0, 1, 0] [-0.597725, 0, 0.8017] [-60978.2, 2631.1, 81426.3]]
+tm:m=[[0.8017, 0, 0.597725] [0, 1, 0] [-0.597725, 0, 0.8017] [-55376.3, 2717.1, 78314.5]]
 unit_class:t="germ_flarakrad"
 objLayer:i=1
 closed_waypoints:b=no
@@ -23053,7 +22774,7 @@ way{}
 }
 tankModels{
 name:t="B_flarakpz_1_01"
-tm:m=[[0.8017, 0, 0.597725] [0, 1, 0] [-0.597725, 0, 0.8017] [-60930.2, 2631.1, 81591.8]]
+tm:m=[[0.8017, 0, 0.597725] [0, 1, 0] [-0.597725, 0, 0.8017] [-55328.3, 2717.1, 78480]]
 unit_class:t="germ_flarakpz_1"
 objLayer:i=1
 closed_waypoints:b=no
@@ -23084,7 +22805,7 @@ way{}
 }
 tankModels{
 name:t="B_wiesel_2_adwc_01"
-tm:m=[[0.8017, 0, 0.597725] [0, 1, 0] [-0.597725, 0, 0.8017] [-60844, 2631.1, 81569.9]]
+tm:m=[[0.8017, 0, 0.597725] [0, 1, 0] [-0.597725, 0, 0.8017] [-55242.1, 2717.1, 78458.1]]
 unit_class:t="germ_wiesel_2_adwc"
 objLayer:i=1
 closed_waypoints:b=no
@@ -23115,7 +22836,7 @@ way{}
 }
 tankModels{
 name:t="B_flakpz_i_gepard_01"
-tm:m=[[0.8017, 0, 0.597725] [0, 1, 0] [-0.597725, 0, 0.8017] [-60777, 2631.1, 81678.3]]
+tm:m=[[0.8017, 0, 0.597725] [0, 1, 0] [-0.597725, 0, 0.8017] [-55175.1, 2717.1, 78566.5]]
 unit_class:t="germ_flakpz_I_Gepard"
 objLayer:i=1
 closed_waypoints:b=no
@@ -23146,7 +22867,7 @@ way{}
 }
 tankModels{
 name:t="Red_9a35_m2_01"
-tm:m=[[0.112606, 0, -0.993641] [0, 1, 0] [0.993641, 0, 0.112606] [101816.96, 490, 80300.28]]
+tm:m=[[0.112606, 0, -0.993641] [0, 1, 0] [0.993641, 0, 0.112606] [101643.36, 490, 79315.48]]
 unit_class:t="ussr_9a35_m2"
 objLayer:i=1
 closed_waypoints:b=no
@@ -23176,7 +22897,7 @@ way{}
 }
 tankModels{
 name:t="Red_zsu_23_4m4_01"
-tm:m=[[0.122422, 0, -0.992478] [0, 1, 0] [0.992478, 0, 0.122422] [101884.04, 490, 80300.72]]
+tm:m=[[0.122422, 0, -0.992478] [0, 1, 0] [0.992478, 0, 0.122422] [101710.44, 490, 79315.92]]
 unit_class:t="ussr_zsu_23_4m4"
 objLayer:i=1
 closed_waypoints:b=no
@@ -23207,7 +22928,7 @@ way{}
 }
 tankModels{
 name:t="Red_btr_zd_01"
-tm:m=[[0.0608037, 0, -0.99815] [0, 1, 0] [0.99815, 0, 0.0608037] [101947.15, 481.94, 80677.60]]
+tm:m=[[0.0608037, 0, -0.99815] [0, 1, 0] [0.99815, 0, 0.0608037] [101773.55, 481.94, 79692.8]]
 unit_class:t="ussr_btr_zd"
 objLayer:i=1
 closed_waypoints:b=no
@@ -23237,7 +22958,7 @@ way{}
 }
 tankModels{
 name:t="Red_pantsyr_s1_01"
-tm:m=[[-0.0632906, 0, -0.997996] [0, 1, 0] [0.997996, 0, -0.0632906] [101802.85, 490, 80063.16]]
+tm:m=[[-0.0632906, 0, -0.997996] [0, 1, 0] [0.997996, 0, -0.0632906] [101629.25, 490, 79078.36]]
 unit_class:t="ussr_pantsyr_s1"
 objLayer:i=1
 closed_waypoints:b=no
@@ -23268,7 +22989,7 @@ way{}
 }
 tankModels{
 name:t="Red_buk_m3_launcher_01"
-tm:m=[[-0.0632906, 0, -0.997996] [0, 1, 0] [0.997996, 0, -0.0632906] [102835.75, 490, 77410.35]]
+tm:m=[[-0.0632906, 0, -0.997996] [0, 1, 0] [0.997996, 0, -0.0632906] [102662.15, 490, 76425.55]]
 unit_class:t="ussr_buk_m3_launcher"
 objLayer:i=1
 closed_waypoints:b=no
@@ -23299,7 +23020,7 @@ way{}
 }
 tankModels{
 name:t="Red_buk_m3_fcs_01"
-tm:m=[[-0.0632906, 0, -0.997996] [0, 1, 0] [0.997996, 0, -0.0632906] [102893.92, 490, 77406.26]]
+tm:m=[[-0.0632906, 0, -0.997996] [0, 1, 0] [0.997996, 0, -0.0632906] [102720.32, 490, 76421.46]]
 unit_class:t="ussr_buk_m3_fcs"
 objLayer:i=1
 closed_waypoints:b=no
@@ -24664,7 +24385,7 @@ way{}
 }
 tankModels{
 name:t="B_9a310m1_01"
-tm:m=[[1, 0, -7.45058e-09] [0, 1, 0] [7.45058e-09, 0, 1] [-60670, 2491.87, 81765]]
+tm:m=[[1, 0, -7.45058e-09] [0, 1, 0] [7.45058e-09, 0, 1] [-55068.1, 2577.87, 78653.2]]
 unit_class:t="ussr_ai_sam_launcher_9a310m1"
 objLayer:i=1
 closed_waypoints:b=no
@@ -24695,7 +24416,7 @@ way{}
 }
 tankModels{
 name:t="B_9a310_01"
-tm:m=[[1, 0, -7.45058e-09] [0, 1, 0] [7.45058e-09, 0, 1] [-60663.4, 2491.87, 81670.1]]
+tm:m=[[1, 0, -7.45058e-09] [0, 1, 0] [7.45058e-09, 0, 1] [-55061.5, 2577.87, 78558.3]]
 unit_class:t="ussr_ai_sam_launcher_9a310"
 objLayer:i=1
 closed_waypoints:b=no
@@ -24726,7 +24447,7 @@ way{}
 }
 tankModels{
 name:t="B_9s18_01"
-tm:m=[[1, 0, -7.45058e-09] [0, 1, 0] [7.45058e-09, 0, 1] [-60716.2, 2491.87, 81712.1]]
+tm:m=[[1, 0, -7.45058e-09] [0, 1, 0] [7.45058e-09, 0, 1] [-55114.3, 2577.87, 78600.3]]
 unit_class:t="ussr_ai_sam_radar_9s18"
 objLayer:i=1
 closed_waypoints:b=no
@@ -24757,7 +24478,7 @@ way{}
 }
 squad{
 name:t="B_red_defenders"
-tm:m=[[1, 0, 0] [0, 1, 0] [0, 0, 1] [-62066.2, 2487.99, 81124.6]]
+tm:m=[[1, 0, 0] [0, 1, 0] [0, 0, 1] [-56464.3, 2573.99, 78012.8]]
 props{
 squad_members:t="B_5n64s_01"
 squad_members:t="B_5n63s_01"
@@ -25226,7 +24947,7 @@ way{}
 }
 armada{
 name:t="CAP_B_ef_2000_block_10_01"
-tm:m=[[0.9997, 0, 0.0229] [0, 1, 0] [-0.0229, 0, 0.9997] [-62697.5, -4700, 81355]]
+tm:m=[[0.9997, 0, 0.0229] [0, 1, 0] [-0.0229, 0, 0.9997] [-57095.6, -4700, 78243.2]]
 unit_class:t="ef_2000_block_10"
 objLayer:i=1
 closed_waypoints:b=no
@@ -25270,7 +24991,7 @@ way{}
 }
 armada{
 name:t="CAP_B_ef_2000_aesa_01"
-tm:m=[[0.9997, 0, 0.0229] [0, 1, 0] [-0.0229, 0, 0.9997] [-62097.5, -4700, 81355]]
+tm:m=[[0.9997, 0, 0.0229] [0, 1, 0] [-0.0229, 0, 0.9997] [-56495.6, -4700, 78243.2]]
 unit_class:t="ef_2000_aesa"
 objLayer:i=1
 closed_waypoints:b=no
@@ -25314,7 +25035,7 @@ way{}
 }
 armada{
 name:t="CAP_B_f_4f_kws_lv_01"
-tm:m=[[0.9997, 0, 0.0229] [0, 1, 0] [-0.0229, 0, 0.9997] [-62397.5, -4700, 81355]]
+tm:m=[[0.9997, 0, 0.0229] [0, 1, 0] [-0.0229, 0, 0.9997] [-56795.6, -4700, 78243.2]]
 unit_class:t="f-4f_kws_lv"
 objLayer:i=1
 closed_waypoints:b=no
@@ -25358,7 +25079,7 @@ way{}
 }
 armada{
 name:t="CAP_B_fa_18c_late_switzerland_01"
-tm:m=[[0.9997, 0, 0.0229] [0, 1, 0] [-0.0229, 0, 0.9997] [-61797.5, -4700, 81355]]
+tm:m=[[0.9997, 0, 0.0229] [0, 1, 0] [-0.0229, 0, 0.9997] [-56195.6, -4700, 78243.2]]
 unit_class:t="fa_18c_late_switzerland"
 objLayer:i=1
 closed_waypoints:b=no
@@ -25869,7 +25590,7 @@ way{}
 }
 tankModels{
 name:t="B_pantsyr_sm_sv_01"
-tm:m=[[-0.0436193, 0, -0.999048] [0, 1, 0] [0.999048, 0, -0.0436193] [-62520.1, 2547.94, 79199.2]]
+tm:m=[[-0.0436193, 0, -0.999048] [0, 1, 0] [0.999048, 0, -0.0436193] [-56918.2, 2633.94, 76087.4]]
 unit_class:t="ussr_pantsyr_sm_sv"
 objLayer:i=1
 closed_waypoints:b=no
@@ -25900,7 +25621,7 @@ way{}
 }
 tankModels{
 name:t="B_9a35_m2_02"
-tm:m=[[-0.0436193, 0, -0.999048] [0, 1, 0] [0.999048, 0, -0.0436193] [-62568.1, 2547.94, 79207]]
+tm:m=[[-0.0436193, 0, -0.999048] [0, 1, 0] [0.999048, 0, -0.0436193] [-56966.2, 2633.94, 76095.2]]
 unit_class:t="ussr_9a35_m2"
 objLayer:i=1
 closed_waypoints:b=no
@@ -25993,7 +25714,7 @@ way{}
 }
 tankModels{
 name:t="Red_5n64s_01"
-tm:m=[[-0.0632906, 0, -0.997996] [0, 1, 0] [0.997996, 0, -0.0632906] [103622.59, 420.99, 78199.55]]
+tm:m=[[-0.0632906, 0, -0.997996] [0, 1, 0] [0.997996, 0, -0.0632906] [103448.99, 420.99, 77214.75]]
 unit_class:t="ussr_ai_sam_radar_5n64s"
 objLayer:i=1
 closed_waypoints:b=no
@@ -26024,7 +25745,7 @@ way{}
 }
 tankModels{
 name:t="Red_5n63s_01"
-tm:m=[[-0.0632906, 0, -0.997996] [0, 1, 0] [0.997996, 0, -0.0632906] [103525.66, 420.99, 78160.73]]
+tm:m=[[-0.0632906, 0, -0.997996] [0, 1, 0] [0.997996, 0, -0.0632906] [103352.06, 420.99, 77175.93]]
 unit_class:t="ussr_ai_sam_radar_5n63s"
 objLayer:i=1
 closed_waypoints:b=no
@@ -26055,7 +25776,7 @@ way{}
 }
 tankModels{
 name:t="Red_5p85se_01"
-tm:m=[[-0.0632906, 0, -0.997996] [0, 1, 0] [0.997996, 0, -0.0632906] [103506.21, 420.99, 78243.16]]
+tm:m=[[-0.0632906, 0, -0.997996] [0, 1, 0] [0.997996, 0, -0.0632906] [103332.61, 420.99, 77258.36]]
 unit_class:t="ussr_ai_sam_launcher_5p85se"
 objLayer:i=1
 closed_waypoints:b=no
@@ -26086,7 +25807,7 @@ way{}
 }
 tankModels{
 name:t="Red_pantsyr_sm_sv_01"
-tm:m=[[-0.0632906, 0, -0.997996] [0, 1, 0] [0.997996, 0, -0.0632906] [103626.56, 420.99, 78092.43]]
+tm:m=[[-0.0632906, 0, -0.997996] [0, 1, 0] [0.997996, 0, -0.0632906] [103452.96, 420.99, 77107.63]]
 unit_class:t="ussr_pantsyr_sm_sv"
 objLayer:i=1
 closed_waypoints:b=no
@@ -26117,7 +25838,7 @@ way{}
 }
 tankModels{
 name:t="Red_pantsyr_sm_sv_02"
-tm:m=[[-0.0632906, 0, -0.997996] [0, 1, 0] [0.997996, 0, -0.0632906] [102822.39, 420.99, 77524.93]]
+tm:m=[[-0.0632906, 0, -0.997996] [0, 1, 0] [0.997996, 0, -0.0632906] [102648.79, 420.99, 76540.13]]
 unit_class:t="ussr_pantsyr_sm_sv"
 objLayer:i=1
 closed_waypoints:b=no
@@ -26148,7 +25869,7 @@ way{}
 }
 tankModels{
 name:t="Red_pantsyr_s1_02"
-tm:m=[[-0.0632906, 0, -0.997996] [0, 1, 0] [0.997996, 0, -0.0632906] [101461.42, 426.33, 76823.67]]
+tm:m=[[-0.0632906, 0, -0.997996] [0, 1, 0] [0.997996, 0, -0.0632906] [101287.82, 426.33, 75838.87]]
 unit_class:t="ussr_pantsyr_s1"
 objLayer:i=1
 closed_waypoints:b=no
@@ -26179,7 +25900,7 @@ way{}
 }
 tankModels{
 name:t="Red_9a35_m2_02"
-tm:m=[[-0.0632906, 0, -0.997996] [0, 1, 0] [0.997996, 0, -0.0632906] [101410.46, 426.33, 76826.82]]
+tm:m=[[-0.0632906, 0, -0.997996] [0, 1, 0] [0.997996, 0, -0.0632906] [101236.86, 426.33, 75842.02]]
 unit_class:t="ussr_9a35_m2"
 objLayer:i=1
 closed_waypoints:b=no
@@ -26210,7 +25931,7 @@ way{}
 }
 tankModels{
 name:t="Red_9a310m1_01"
-tm:m=[[-0.0632906, 0, -0.997996] [0, 1, 0] [0.997996, 0, -0.0632906] [101123.87, 490, 79070.55]]
+tm:m=[[-0.0632906, 0, -0.997996] [0, 1, 0] [0.997996, 0, -0.0632906] [100950.27, 490, 78085.75]]
 unit_class:t="ussr_ai_sam_launcher_9a310m1"
 objLayer:i=1
 closed_waypoints:b=no
@@ -26241,7 +25962,7 @@ way{}
 }
 tankModels{
 name:t="Red_9a310m1_02"
-tm:m=[[-0.0632906, 0, -0.997996] [0, 1, 0] [0.997996, 0, -0.0632906] [101349.94, 490, 79084.81]]
+tm:m=[[-0.0632906, 0, -0.997996] [0, 1, 0] [0.997996, 0, -0.0632906] [101176.34, 490, 78100.01]]
 unit_class:t="ussr_ai_sam_launcher_9a310m1"
 objLayer:i=1
 closed_waypoints:b=no
@@ -26699,7 +26420,7 @@ way{}
 }
 tankModels{
 name:t="B_flarakrad_02"
-tm:m=[[0.8017, 0, 0.597725] [0, 1, 0] [-0.597725, 0, 0.8017] [-61592.7, 2631.1, 82965.6]]
+tm:m=[[0.8017, 0, 0.597725] [0, 1, 0] [-0.597725, 0, 0.8017] [-55990.8, 2717.1, 79853.8]]
 unit_class:t="germ_flarakrad"
 objLayer:i=1
 closed_waypoints:b=no
@@ -26730,7 +26451,7 @@ way{}
 }
 tankModels{
 name:t="B_iris_slm_launcher_02"
-tm:m=[[0.8017, 0, 0.597725] [0, 1, 0] [-0.597725, 0, 0.8017] [-61040.3, 2631.1, 81043.7]]
+tm:m=[[0.8017, 0, 0.597725] [0, 1, 0] [-0.597725, 0, 0.8017] [-55438.4, 2717.1, 77931.9]]
 unit_class:t="germ_iris_slm_launcher"
 objLayer:i=1
 closed_waypoints:b=no
@@ -26761,7 +26482,7 @@ way{}
 }
 tankModels{
 name:t="B_flakpz_1a2_gepard_02"
-tm:m=[[0.808991, 0, -0.587819] [0, 1, 0] [0.587819, 0, 0.808991] [-61575.1, 2631.1, 79860.4]]
+tm:m=[[0.808991, 0, -0.587819] [0, 1, 0] [0.587819, 0, 0.808991] [-55973.2, 2717.1, 76748.6]]
 unit_class:t="germ_flakpz_1a2_Gepard"
 objLayer:i=1
 closed_waypoints:b=no
@@ -26792,7 +26513,7 @@ way{}
 }
 tankModels{
 name:t="B_iris_slm_fcs_02"
-tm:m=[[0.702741, 0, -0.711445] [0, 1, 0] [0.711445, 0, 0.702741] [-63428.5, 2631.1, 79449.6]]
+tm:m=[[0.702741, 0, -0.711445] [0, 1, 0] [0.711445, 0, 0.702741] [-57826.6, 2717.1, 76337.8]]
 unit_class:t="germ_iris_slm_fcs"
 objLayer:i=1
 closed_waypoints:b=no
@@ -26823,7 +26544,7 @@ way{}
 }
 tankModels{
 name:t="B_iris_slm_launcher_03"
-tm:m=[[0.442216, 0, -0.896907] [0, 1, 0] [0.896907, 0, 0.442216] [-63353.3, 2631.1, 79512.4]]
+tm:m=[[0.442216, 0, -0.896907] [0, 1, 0] [0.896907, 0, 0.442216] [-57751.4, 2717.1, 76400.6]]
 unit_class:t="germ_iris_slm_launcher"
 objLayer:i=1
 closed_waypoints:b=no
@@ -26854,7 +26575,7 @@ way{}
 }
 tankModels{
 name:t="B_iris_slm_launcher_04"
-tm:m=[[0.442216, 0, -0.896907] [0, 1, 0] [0.896907, 0, 0.442216] [-64332.4, 2631.1, 80361.9]]
+tm:m=[[0.442216, 0, -0.896907] [0, 1, 0] [0.896907, 0, 0.442216] [-58730.5, 2717.1, 77250.1]]
 unit_class:t="germ_iris_slm_launcher"
 objLayer:i=1
 closed_waypoints:b=no
@@ -26885,7 +26606,7 @@ way{}
 }
 tankModels{
 name:t="B_flarakrad_03"
-tm:m=[[0.954811, 0, 0.297209] [0, 1, 0] [-0.297209, 0, 0.954811] [-64327.3, 2631.1, 80319.2]]
+tm:m=[[0.954811, 0, 0.297209] [0, 1, 0] [-0.297209, 0, 0.954811] [-58725.4, 2717.1, 77207.4]]
 unit_class:t="germ_flarakrad"
 objLayer:i=1
 closed_waypoints:b=no
@@ -26916,7 +26637,7 @@ way{}
 }
 tankModels{
 name:t="B_flakpz_i_gepard_02"
-tm:m=[[0.442216, 0, -0.896907] [0, 1, 0] [0.896907, 0, 0.442216] [-63258.4, 2631.1, 79458]]
+tm:m=[[0.442216, 0, -0.896907] [0, 1, 0] [0.896907, 0, 0.442216] [-57656.5, 2717.1, 76346.2]]
 unit_class:t="germ_flakpz_I_Gepard"
 objLayer:i=1
 closed_waypoints:b=no
@@ -26947,7 +26668,7 @@ way{}
 }
 tankModels{
 name:t="B_boxer_swatrinf_01"
-tm:m=[[0.8017, 0, 0.597725] [0, 1, 0] [-0.597725, 0, 0.8017] [-61590.4, 2631.1, 83000.8]]
+tm:m=[[0.8017, 0, 0.597725] [0, 1, 0] [-0.597725, 0, 0.8017] [-55988.5, 2717.1, 79889]]
 unit_class:t="germ_boxer_swatrinf"
 objLayer:i=1
 closed_waypoints:b=no
@@ -26978,7 +26699,7 @@ way{}
 }
 tankModels{
 name:t="B_leopard_2a8_01"
-tm:m=[[0.8017, 0, 0.597725] [0, 1, 0] [-0.597725, 0, 0.8017] [-61589.6, 2631.1, 83052.4]]
+tm:m=[[0.8017, 0, 0.597725] [0, 1, 0] [-0.597725, 0, 0.8017] [-55987.7, 2717.1, 79940.6]]
 unit_class:t="germ_leopard_2a8"
 objLayer:i=1
 closed_waypoints:b=no
@@ -28419,69 +28140,201 @@ way{}
 }
 }
 areas{
+notree01{
+type:t="Box"
+tm:m=[[3000, 0, 0] [0, 1000, 0] [-0, 0, 600] [-110098, 194, -109099]]
+objLayer:i=0
+props{}
+}
+notree02{
+type:t="Box"
+tm:m=[[-3000, 0, 0] [0, 1000, 0] [-0, 0, -600] [-103661, 194, -109099]]
+objLayer:i=0
+props{}
+}
+notree03{
+type:t="Box"
+tm:m=[[2412, 0, 1784] [0, 1000, 0] [-357, 0, 482] [-109344, 194, -110918]]
+objLayer:i=0
+props{}
+}
+notree04{
+type:t="Box"
+tm:m=[[-2412, 0, -1784] [0, 1000, 0] [357, 0, -482] [-103825, 194, -106836]]
+objLayer:i=0
+props{}
+}
+notree05{
+type:t="Box"
+tm:m=[[-521, 0, -2954] [0, 1000, 0] [591, 0, -104] [102490, 480, 81147]]
+objLayer:i=0
+props{}
+}
+notree06{
+type:t="Box"
+tm:m=[[521, 0, 2954] [0, 1000, 0] [-591, 0, 104] [101266, 480, 74207]]
+objLayer:i=0
+props{}
+}
+notree07{
+type:t="Box"
+tm:m=[[1559, 0, 2563] [0, 1000, 0] [-513, 0, 312] [-20988, 88, -106125]]
+objLayer:i=0
+props{}
+}
+notree08{
+type:t="Box"
+tm:m=[[-1559, 0, -2563] [0, 1000, 0] [513, 0, -312] [-17672, 88, -100677]]
+objLayer:i=0
+props{}
+}
+notree09{
+type:t="Box"
+tm:m=[[-1220, 0, 2741] [0, 1000, 0] [-548, 0, -244] [44477, 350, -56747]]
+objLayer:i=0
+props{}
+}
+notree10{
+type:t="Box"
+tm:m=[[1220, 0, -2741] [0, 1000, 0] [548, 0, 244] [42133, 350, -51481]]
+objLayer:i=0
+props{}
+}
+notree11{
+type:t="Box"
+tm:m=[[2303, 0, 1923] [0, 1000, 0] [-385, 0, 461] [-28848, 617, -5592]]
+objLayer:i=0
+props{}
+}
+notree12{
+type:t="Box"
+tm:m=[[-2303, 0, -1923] [0, 1000, 0] [385, 0, -461] [-24710, 617, -2138]]
+objLayer:i=0
+props{}
+}
+notree13{
+type:t="Box"
+tm:m=[[2409, 0, 1788] [0, 1000, 0] [-358, 0, 482] [-59584, 2573, 76082]]
+objLayer:i=0
+props{}
+}
+notree14{
+type:t="Box"
+tm:m=[[-2409, 0, -1788] [0, 1000, 0] [358, 0, -482] [-54416, 2573, 79918]]
+objLayer:i=0
+props{}
+}
+notree15{
+type:t="Box"
+tm:m=[[873, 0, 2870] [0, 1000, 0] [-574, 0, 175] [-57895, 2573, 75070]]
+objLayer:i=0
+props{}
+}
+notree16{
+type:t="Box"
+tm:m=[[-873, 0, -2870] [0, 1000, 0] [574, 0, -175] [-55897, 2573, 81638]]
+objLayer:i=0
+props{}
+}
+notree17{
+type:t="Box"
+tm:m=[[-2706, 0, 1296] [0, 1000, 0] [-259, 0, -541] [75860, 305, -7806]]
+objLayer:i=0
+props{}
+}
+notree18{
+type:t="Box"
+tm:m=[[2706, 0, -1296] [0, 1000, 0] [259, 0, 541] [70107, 305, -5050]]
+objLayer:i=0
+props{}
+}
+notree19{
+type:t="Box"
+tm:m=[[2303, 0, 1922] [0, 1000, 0] [-384, 0, 461] [30283, 628, 31134]]
+objLayer:i=0
+props{}
+}
+notree20{
+type:t="Box"
+tm:m=[[-2303, 0, -1922] [0, 1000, 0] [384, 0, -461] [34514, 628, 34665]]
+objLayer:i=0
+props{}
+}
+notree21{
+type:t="Box"
+tm:m=[[662, 0, -2926] [0, 1000, 0] [585, 0, 132] [4223, 3507, 88076]]
+objLayer:i=0
+props{}
+}
+notree22{
+type:t="Box"
+tm:m=[[-662, 0, 2926] [0, 1000, 0] [-585, 0, -132] [5778, 3507, 81202]]
+objLayer:i=0
+props{}
+}
 awacs_Red{
 type:t="Sphere"
-tm:m=[[8.91492, 0, 4.53037] [0, 10, 0] [-4.53037, 0, 8.91492] [102203.94, 10000, 79375.44]]
+tm:m=[[8.91492, 0, 4.53037] [0, 10, 0] [-4.53037, 0, 8.91492] [102030.34, 10000, 78390.64]]
 objLayer:i=0
 props{}
 }
 Red_ground_spawn{
 type:t="Sphere"
-tm:m=[[8.91492, 0, 4.53037] [0, 10, 0] [-4.53037, 0, 8.91492] [101942.01, 491, 80265.68]]
+tm:m=[[8.91492, 0, 4.53037] [0, 10, 0] [-4.53037, 0, 8.91492] [101768.41, 491, 79280.88]]
 objLayer:i=0
 props{}
 }
 awacs_A{
 type:t="Sphere"
-tm:m=[[10, 0, 0] [0, 10, 0] [0, 0, 10] [73120.6, 10000.0, -6274.5]]
+tm:m=[[10, 0, 0] [0, 10, 0] [0, 0, 10] [73120.6, 10000, -6274.5]]
 objLayer:i=0
 props{}
 }
 A_ground_spawn{
 type:t="Sphere"
-tm:m=[[10, 0, 0] [0, 10, 0] [0, 0, 10] [73731.9, 341.0, -6372.8]]
+tm:m=[[10, 0, 0] [0, 10, 0] [0, 0, 10] [73731.9, 341, -6372.8]]
 objLayer:i=0
 props{}
 }
 awacs_A2{
 type:t="Sphere"
-tm:m=[[10, 0, 0] [0, 10, 0] [0, 0, 10] [32286.7, 10000.0, 32819.1]]
+tm:m=[[10, 0, 0] [0, 10, 0] [0, 0, 10] [32286.7, 10000, 32819.1]]
 objLayer:i=0
 props{}
 }
 A2_ground_spawn{
 type:t="Sphere"
-tm:m=[[10, 0, 0] [0, 10, 0] [0, 0, 10] [32354.1, 646.0, 32798.3]]
+tm:m=[[10, 0, 0] [0, 10, 0] [0, 0, 10] [32354.1, 646, 32798.3]]
 objLayer:i=0
 props{}
 }
 awacs_A3{
 type:t="Sphere"
-tm:m=[[10, 0, 0] [0, 10, 0] [0, 0, 10] [4999.6, 10000.0, 84348.1]]
+tm:m=[[10, 0, 0] [0, 10, 0] [0, 0, 10] [4999.6, 10000, 84348.1]]
 objLayer:i=0
 props{}
 }
 A3_ground_spawn{
 type:t="Sphere"
-tm:m=[[10, 0, 0] [0, 10, 0] [0, 0, 10] [4114.6, 3561.0, 85031.3]]
+tm:m=[[10, 0, 0] [0, 10, 0] [0, 0, 10] [4114.6, 3561, 85031.3]]
 objLayer:i=0
 props{}
 }
 awacs_B{
 type:t="Sphere"
-tm:m=[[10, 0, 0] [0, 10, 0] [0, 0, 10] [-62686.7, 10000.0, 81145.2]]
+tm:m=[[10, 0, 0] [0, 10, 0] [0, 0, 10] [-57084.8, 10000, 78033.4]]
 objLayer:i=0
 props{}
 }
 B_ground_spawn{
 type:t="Sphere"
-tm:m=[[10, 0, 0] [0, 10, 0] [0, 0, 10] [-62858.4, 2601.7, 79438.5]]
+tm:m=[[10, 0, 0] [0, 10, 0] [0, 0, 10] [-57256.5, 2687.7, 76326.7]]
 objLayer:i=0
 props{}
 }
 awacs_B2{
 type:t="Sphere"
-tm:m=[[10, 0, 0] [0, 10, 0] [0, 0, 10] [-26813.3, 10000.0, -3880.9]]
+tm:m=[[10, 0, 0] [0, 10, 0] [0, 0, 10] [-26813.3, 10000, -3880.9]]
 objLayer:i=0
 props{}
 }
@@ -28493,7 +28346,7 @@ props{}
 }
 awacs_B3{
 type:t="Sphere"
-tm:m=[[10, 0, 0] [0, 10, 0] [0, 0, 10] [43328.8, 10000.0, -54218.8]]
+tm:m=[[10, 0, 0] [0, 10, 0] [0, 0, 10] [43328.8, 10000, -54218.8]]
 objLayer:i=0
 props{}
 }
@@ -28505,7 +28358,7 @@ props{}
 }
 awacs_C{
 type:t="Sphere"
-tm:m=[[10, 0, 0] [0, 10, 0] [0, 0, 10] [-19191.1, 10000.0, -103554.0]]
+tm:m=[[10, 0, 0] [0, 10, 0] [0, 0, 10] [-19191.1, 10000, -103554]]
 objLayer:i=0
 props{}
 }
@@ -28517,25 +28370,25 @@ props{}
 }
 awacs_map_01{
 type:t="Sphere"
-tm:m=[[10, 0, 0] [0, 10, 0] [0, 0, 10] [-76000.0, 10000.0, -69750.0]]
+tm:m=[[10, 0, 0] [0, 10, 0] [0, 0, 10] [-76000, 10000, -69750]]
 objLayer:i=0
 props{}
 }
 awacs_map_02{
 type:t="Sphere"
-tm:m=[[10, 0, 0] [0, 10, 0] [0, 0, 10] [-76000.0, 10000.0, 40750.0]]
+tm:m=[[10, 0, 0] [0, 10, 0] [0, 0, 10] [-76000, 10000, 40750]]
 objLayer:i=0
 props{}
 }
 awacs_map_03{
 type:t="Sphere"
-tm:m=[[10, 0, 0] [0, 10, 0] [0, 0, 10] [52000.0, 10000.0, -69750.0]]
+tm:m=[[10, 0, 0] [0, 10, 0] [0, 0, 10] [52000, 10000, -69750]]
 objLayer:i=0
 props{}
 }
 awacs_map_04{
 type:t="Sphere"
-tm:m=[[10, 0, 0] [0, 10, 0] [0, 0, 10] [52000.0, 10000.0, 40750.0]]
+tm:m=[[10, 0, 0] [0, 10, 0] [0, 0, 10] [52000, 10000, 40750]]
 objLayer:i=0
 props{}
 }
@@ -28553,7 +28406,7 @@ props{}
 }
 C_start01{
 type:t="Sphere"
-tm:m=[[18.0037, 0, -8.71006] [0, 20, 0] [8.71006, 0, 18.0037] [-19833.8, 119.162, -104842.0]]
+tm:m=[[18.0037, 0, -8.71006] [0, 20, 0] [8.71006, 0, 18.0037] [-19833.8, 119.162, -104842]]
 objLayer:i=0
 props{}
 }
@@ -28565,7 +28418,7 @@ props{}
 }
 C_start04{
 type:t="Sphere"
-tm:m=[[18.0037, 0, -8.71006] [0, 20, 0] [8.71006, 0, 18.0037] [-19723.7, 119.162, -104789.0]]
+tm:m=[[18.0037, 0, -8.71006] [0, 20, 0] [8.71006, 0, 18.0037] [-19723.7, 119.162, -104789]]
 objLayer:i=0
 props{}
 }
@@ -28577,7 +28430,7 @@ props{}
 }
 C_Rearm{
 type:t="Box"
-tm:m=[[-68.3409, 0, 41.5876] [0, 200, 0] [-214.1761, 0, -351.9555] [-19239.15, 117.30, -103579.14]]
+tm:m=[[-68.3409, 0, 41.5876] [0, 200, 0] [-214.1761, 0, -351.9555] [-19239.15, 117.3, -103579.14]]
 objLayer:i=0
 props{}
 }
@@ -28589,7 +28442,7 @@ props{}
 }
 C_end05{
 type:t="Sphere"
-tm:m=[[-0.735289, 0, -19.9865] [0, 20, 0] [19.9865, 0, -0.735289] [-18605.0, 149.82, -103033.3]]
+tm:m=[[-0.735289, 0, -19.9865] [0, 20, 0] [19.9865, 0, -0.735289] [-18605, 149.82, -103033.3]]
 objLayer:i=0
 props{}
 }
@@ -28631,19 +28484,19 @@ props{}
 }
 REDstart01{
 type:t="Sphere"
-tm:m=[[200, 0, 0] [0, 200, 0] [0, 0, 200] [-63016.5, 2489.06, 79760.6]]
+tm:m=[[200, 0, 0] [0, 200, 0] [0, 0, 200] [-57414.6, 2575.06, 76648.8]]
 objLayer:i=0
 props{}
 }
 REDend01{
 type:t="Sphere"
-tm:m=[[200, 0, 0] [0, 200, 0] [0, 0, 200] [-61978.8, 2430, 83171.3]]
+tm:m=[[200, 0, 0] [0, 200, 0] [0, 0, 200] [-56376.9, 2516, 80059.5]]
 objLayer:i=0
 props{}
 }
 D_rwy_start01{
 type:t="Sphere"
-tm:m=[[100, 0, 0] [0, 100, 0] [0, 0, 100] [-108447.9, 184.656, -109099.0]]
+tm:m=[[100, 0, 0] [0, 100, 0] [0, 0, 100] [-108447.9, 184.656, -109099]]
 objLayer:i=0
 props{}
 }
@@ -28655,7 +28508,7 @@ props{}
 }
 D_rwy_end01{
 type:t="Sphere"
-tm:m=[[100, 0, 0] [0, 100, 0] [0, 0, 100] [-105311.2, 184.656, -109099.0]]
+tm:m=[[100, 0, 0] [0, 100, 0] [0, 0, 100] [-105311.2, 184.656, -109099]]
 objLayer:i=0
 props{}
 }
@@ -28691,13 +28544,13 @@ props{}
 }
 B3_start01{
 type:t="Sphere"
-tm:m=[[17.4039, 0, 9.85399] [0, 20, 0] [-9.85399, 0, 17.4039] [43903.0, 354.541, -55076.4]]
+tm:m=[[17.4039, 0, 9.85399] [0, 20, 0] [-9.85399, 0, 17.4039] [43903, 354.541, -55076.4]]
 objLayer:i=0
 props{}
 }
 B3_start02{
 type:t="Sphere"
-tm:m=[[17.4039, 0, 9.85399] [0, 20, 0] [-9.85399, 0, 17.4039] [43866.6, 359.479, -55062.0]]
+tm:m=[[17.4039, 0, 9.85399] [0, 20, 0] [-9.85399, 0, 17.4039] [43866.6, 359.479, -55062]]
 objLayer:i=0
 props{}
 }
@@ -28715,13 +28568,13 @@ props{}
 }
 B3_Rearm{
 type:t="Box"
-tm:m=[[64.4321, 0, -27.3128] [0, 200, 0] [42.9201, 0, 101.2504] [43107.83, 317.90, -53157.25]]
+tm:m=[[64.4321, 0, -27.3128] [0, 200, 0] [42.9201, 0, 101.2504] [43107.83, 317.9, -53157.25]]
 objLayer:i=0
 props{}
 }
 B3_Rearm2{
 type:t="Box"
-tm:m=[[23.7548, 0, -10.5694] [0, 200, 0] [39.0253, 0, 87.7099] [42984.53, 317.90, -53061.10]]
+tm:m=[[23.7548, 0, -10.5694] [0, 200, 0] [39.0253, 0, 87.7099] [42984.53, 317.9, -53061.1]]
 objLayer:i=0
 props{}
 }
@@ -28739,7 +28592,7 @@ props{}
 }
 B3_end02{
 type:t="Sphere"
-tm:m=[[16.0207, 0, -11.9724] [0, 20, 0] [11.9724, 0, 16.0207] [44472.9, 367.19, -52947.0]]
+tm:m=[[16.0207, 0, -11.9724] [0, 20, 0] [11.9724, 0, 16.0207] [44472.9, 367.19, -52947]]
 objLayer:i=0
 props{}
 }
@@ -28757,7 +28610,7 @@ props{}
 }
 B3_end05{
 type:t="Sphere"
-tm:m=[[16.0207, 0, -11.9724] [0, 20, 0] [11.9724, 0, 16.0207] [44450.8, 367.19, -52803.0]]
+tm:m=[[16.0207, 0, -11.9724] [0, 20, 0] [11.9724, 0, 16.0207] [44450.8, 367.19, -52803]]
 objLayer:i=0
 props{}
 }
@@ -28817,19 +28670,19 @@ props{}
 }
 A_Rearm01{
 type:t="Box"
-tm:m=[[-34.5692, 0, -72.1455] [0, 200, 0] [371.5494, 0, -178.0314] [73151.32, 283.30, -6319.64]]
+tm:m=[[-34.5692, 0, -72.1455] [0, 200, 0] [371.5494, 0, -178.0314] [73151.32, 283.3, -6319.64]]
 objLayer:i=0
 props{}
 }
 A_start05{
 type:t="Sphere"
-tm:m=[[19.9603, 0, 1.26036] [0, 20, 0] [-1.26036, 0, 19.9603] [74529.0, 300.266, -6693.7]]
+tm:m=[[19.9603, 0, 1.26036] [0, 20, 0] [-1.26036, 0, 19.9603] [74529, 300.266, -6693.7]]
 objLayer:i=0
 props{}
 }
 A_end05{
 type:t="Sphere"
-tm:m=[[19.9603, 0, 1.26036] [0, 20, 0] [-1.26036, 0, 19.9603] [72545.0, 332.56, -5743.0]]
+tm:m=[[19.9603, 0, 1.26036] [0, 20, 0] [-1.26036, 0, 19.9603] [72545, 332.56, -5743]]
 objLayer:i=0
 props{}
 }
@@ -28841,7 +28694,7 @@ props{}
 }
 A_end06{
 type:t="Sphere"
-tm:m=[[19.9603, 0, 1.26036] [0, 20, 0] [-1.26036, 0, 19.9603] [72568.9, 332.56, -5693.0]]
+tm:m=[[19.9603, 0, 1.26036] [0, 20, 0] [-1.26036, 0, 19.9603] [72568.9, 332.56, -5693]]
 objLayer:i=0
 props{}
 }
@@ -28877,169 +28730,265 @@ props{}
 }
 Red_start{
 type:t="Sphere"
-tm:m=[[13.4397, 0, 99.0927] [0, 100, 0] [-99.0927, 0, 13.4397] [102376.8, 433, 80507.3]]
+tm:m=[[13.4397, 0, 99.0927] [0, 100, 0] [-99.0927, 0, 13.4397] [102203.2, 433, 79522.5]]
 objLayer:i=0
 props{}
 }
 Red_end{
 type:t="Sphere"
-tm:m=[[13.4397, 0, 99.0927] [0, 100, 0] [-99.0927, 0, 13.4397] [101726.1, 433, 76816.9]]
+tm:m=[[13.4397, 0, 99.0927] [0, 100, 0] [-99.0927, 0, 13.4397] [101552.5, 433, 75832.1]]
 objLayer:i=0
 props{}
 }
 Red_start01{
 type:t="Sphere"
-tm:m=[[-12.0397, 0, -15.9701] [0, 20, 0] [15.9701, 0, -12.0397] [102442.2, 433, 78457.6]]
+tm:m=[[-12.0397, 0, -15.9701] [0, 20, 0] [15.9701, 0, -12.0397] [102268.6, 433, 77472.8]]
 objLayer:i=0
 props{}
 }
 Red_start02{
 type:t="Sphere"
-tm:m=[[-12.0397, 0, -15.9701] [0, 20, 0] [15.9701, 0, -12.0397] [102505.2, 433, 78446.4]]
+tm:m=[[-12.0397, 0, -15.9701] [0, 20, 0] [15.9701, 0, -12.0397] [102331.6, 433, 77461.6]]
 objLayer:i=0
 props{}
 }
 Red_start04{
 type:t="Sphere"
-tm:m=[[-12.0397, 0, -15.9701] [0, 20, 0] [15.9701, 0, -12.0397] [102440.8, 433, 78602.5]]
+tm:m=[[-12.0397, 0, -15.9701] [0, 20, 0] [15.9701, 0, -12.0397] [102267.2, 433, 77617.7]]
 objLayer:i=0
 props{}
 }
 Red_start03{
 type:t="Sphere"
-tm:m=[[-12.0397, 0, -15.9701] [0, 20, 0] [15.9701, 0, -12.0397] [102577.8, 433, 78433.6]]
+tm:m=[[-12.0397, 0, -15.9701] [0, 20, 0] [15.9701, 0, -12.0397] [102404.2, 433, 77448.8]]
 objLayer:i=0
 props{}
 }
 Red_Rearm01{
 type:t="Box"
-tm:m=[[166.7021, 0, 945.4157] [0, 200, 0] [-265.8982, 0, 46.8850] [102557.12, 480, 78838.53]]
+tm:m=[[166.7021, 0, 945.4157] [0, 200, 0] [-265.8982, 0, 46.885] [102383.52, 477, 77853.73]]
 objLayer:i=0
 props{}
 }
 Red_start05{
 type:t="Sphere"
-tm:m=[[-12.0397, 0, -15.9701] [0, 20, 0] [15.9701, 0, -12.0397] [102520.4, 433, 78588.5]]
+tm:m=[[-12.0397, 0, -15.9701] [0, 20, 0] [15.9701, 0, -12.0397] [102346.8, 433, 77603.7]]
 objLayer:i=0
 props{}
 }
 Red_end05{
 type:t="Sphere"
-tm:m=[[-12.0397, 0, -15.9701] [0, 20, 0] [15.9701, 0, -12.0397] [102902.5, 433, 80755.1]]
+tm:m=[[-12.0397, 0, -15.9701] [0, 20, 0] [15.9701, 0, -12.0397] [102728.9, 433, 79770.3]]
 objLayer:i=0
 props{}
 }
 Red_start06{
 type:t="Sphere"
-tm:m=[[-12.0397, 0, -15.9701] [0, 20, 0] [15.9701, 0, -12.0397] [102602.5, 433, 78574.0]]
+tm:m=[[-12.0397, 0, -15.9701] [0, 20, 0] [15.9701, 0, -12.0397] [102428.9, 433, 77589.2]]
 objLayer:i=0
 props{}
 }
 Red_end06{
 type:t="Sphere"
-tm:m=[[-12.0397, 0, -15.9701] [0, 20, 0] [15.9701, 0, -12.0397] [102984.6, 433, 80740.6]]
+tm:m=[[-12.0397, 0, -15.9701] [0, 20, 0] [15.9701, 0, -12.0397] [102811, 433, 79755.8]]
 objLayer:i=0
 props{}
 }
 Red_start07{
 type:t="Sphere"
-tm:m=[[-12.0397, 0, -15.9701] [0, 20, 0] [15.9701, 0, -12.0397] [102468.4, 433, 78759.0]]
+tm:m=[[-12.0397, 0, -15.9701] [0, 20, 0] [15.9701, 0, -12.0397] [102294.8, 433, 77774.2]]
 objLayer:i=0
 props{}
 }
 Red_end07{
 type:t="Sphere"
-tm:m=[[-12.0397, 0, -15.9701] [0, 20, 0] [15.9701, 0, -12.0397] [102850.4, 433, 80925.6]]
+tm:m=[[-12.0397, 0, -15.9701] [0, 20, 0] [15.9701, 0, -12.0397] [102676.8, 433, 79940.8]]
 objLayer:i=0
 props{}
 }
 Red_start08{
 type:t="Sphere"
-tm:m=[[-12.0397, 0, -15.9701] [0, 20, 0] [15.9701, 0, -12.0397] [102548.0, 433, 78745.0]]
+tm:m=[[-12.0397, 0, -15.9701] [0, 20, 0] [15.9701, 0, -12.0397] [102374.4, 433, 77760.2]]
 objLayer:i=0
 props{}
 }
 Red_end08{
 type:t="Sphere"
-tm:m=[[-12.0397, 0, -15.9701] [0, 20, 0] [15.9701, 0, -12.0397] [102930.1, 433, 80911.5]]
+tm:m=[[-12.0397, 0, -15.9701] [0, 20, 0] [15.9701, 0, -12.0397] [102756.5, 433, 79926.7]]
 objLayer:i=0
 props{}
 }
 Red_start09{
 type:t="Sphere"
-tm:m=[[-12.0397, 0, -15.9701] [0, 20, 0] [15.9701, 0, -12.0397] [102630.1, 433, 78730.5]]
+tm:m=[[-12.0397, 0, -15.9701] [0, 20, 0] [15.9701, 0, -12.0397] [102456.5, 433, 77745.7]]
 objLayer:i=0
 props{}
 }
 Red_end09{
 type:t="Sphere"
-tm:m=[[-12.0397, 0, -15.9701] [0, 20, 0] [15.9701, 0, -12.0397] [103012.1, 433, 80897.1]]
+tm:m=[[-12.0397, 0, -15.9701] [0, 20, 0] [15.9701, 0, -12.0397] [102838.5, 433, 79912.3]]
 objLayer:i=0
 props{}
 }
 Red_start10{
 type:t="Sphere"
-tm:m=[[-12.0397, 0, -15.9701] [0, 20, 0] [15.9701, 0, -12.0397] [102505.2, 433, 78967.4]]
+tm:m=[[-12.0397, 0, -15.9701] [0, 20, 0] [15.9701, 0, -12.0397] [102331.6, 433, 77982.6]]
 objLayer:i=0
 props{}
 }
 Red_end10{
 type:t="Sphere"
-tm:m=[[-12.0397, 0, -15.9701] [0, 20, 0] [15.9701, 0, -12.0397] [102887.2, 433, 81133.9]]
+tm:m=[[-12.0397, 0, -15.9701] [0, 20, 0] [15.9701, 0, -12.0397] [102713.6, 433, 80149.1]]
 objLayer:i=0
 props{}
 }
 Red_start11{
 type:t="Sphere"
-tm:m=[[-12.0397, 0, -15.9701] [0, 20, 0] [15.9701, 0, -12.0397] [102528.1, 433, 79097.4]]
+tm:m=[[-12.0397, 0, -15.9701] [0, 20, 0] [15.9701, 0, -12.0397] [102354.5, 433, 78112.6]]
 objLayer:i=0
 props{}
 }
 Red_end11{
 type:t="Sphere"
-tm:m=[[-12.0397, 0, -15.9701] [0, 20, 0] [15.9701, 0, -12.0397] [102910.1, 433, 81264.0]]
+tm:m=[[-12.0397, 0, -15.9701] [0, 20, 0] [15.9701, 0, -12.0397] [102736.5, 433, 80279.2]]
 objLayer:i=0
 props{}
 }
 Red_start12{
 type:t="Sphere"
-tm:m=[[-12.0397, 0, -15.9701] [0, 20, 0] [15.9701, 0, -12.0397] [102551.3, 433, 79228.8]]
+tm:m=[[-12.0397, 0, -15.9701] [0, 20, 0] [15.9701, 0, -12.0397] [102377.7, 433, 78244]]
 objLayer:i=0
 props{}
 }
 Red_end12{
 type:t="Sphere"
-tm:m=[[-12.0397, 0, -15.9701] [0, 20, 0] [15.9701, 0, -12.0397] [102933.3, 433, 81395.3]]
+tm:m=[[-12.0397, 0, -15.9701] [0, 20, 0] [15.9701, 0, -12.0397] [102759.7, 433, 80410.5]]
+objLayer:i=0
+props{}
+}
+Red_start13{
+type:t="Sphere"
+tm:m=[[20, 0, 0] [0, 20, 0] [0, 0, 20] [102475.3, 477, 78676.3]]
+objLayer:i=0
+props{}
+}
+Red_end13{
+type:t="Sphere"
+tm:m=[[20, 0, 0] [0, 20, 0] [0, 0, 20] [102857.3, 477, 80842.9]]
+objLayer:i=0
+props{}
+}
+Red_start14{
+type:t="Sphere"
+tm:m=[[20, 0, 0] [0, 20, 0] [0, 0, 20] [102519.6, 477, 78668.5]]
+objLayer:i=0
+props{}
+}
+Red_end14{
+type:t="Sphere"
+tm:m=[[20, 0, 0] [0, 20, 0] [0, 0, 20] [102901.6, 477, 80835.1]]
+objLayer:i=0
+props{}
+}
+Red_start15{
+type:t="Sphere"
+tm:m=[[20, 0, 0] [0, 20, 0] [0, 0, 20] [102548.9, 477, 79063.0]]
+objLayer:i=0
+props{}
+}
+Red_end15{
+type:t="Sphere"
+tm:m=[[20, 0, 0] [0, 20, 0] [0, 0, 20] [102930.9, 477, 81229.6]]
+objLayer:i=0
+props{}
+}
+Red_start16{
+type:t="Sphere"
+tm:m=[[20, 0, 0] [0, 20, 0] [0, 0, 20] [102596.5, 477, 79160.6]]
+objLayer:i=0
+props{}
+}
+Red_end16{
+type:t="Sphere"
+tm:m=[[20, 0, 0] [0, 20, 0] [0, 0, 20] [103858.4, 477, 77358.5]]
+objLayer:i=0
+props{}
+}
+Red_start17{
+type:t="Sphere"
+tm:m=[[20, 0, 0] [0, 20, 0] [0, 0, 20] [102697.8, 477, 79148.5]]
+objLayer:i=0
+props{}
+}
+Red_end17{
+type:t="Sphere"
+tm:m=[[20, 0, 0] [0, 20, 0] [0, 0, 20] [101436.0, 477, 80950.7]]
+objLayer:i=0
+props{}
+}
+Red_start18{
+type:t="Sphere"
+tm:m=[[20, 0, 0] [0, 20, 0] [0, 0, 20] [102763.1, 477, 79262.1]]
+objLayer:i=0
+props{}
+}
+Red_end18{
+type:t="Sphere"
+tm:m=[[20, 0, 0] [0, 20, 0] [0, 0, 20] [100596.5, 477, 79644.1]]
+objLayer:i=0
+props{}
+}
+Red_start19{
+type:t="Sphere"
+tm:m=[[20, 0, 0] [0, 20, 0] [0, 0, 20] [102736.5, 477, 79333.3]]
+objLayer:i=0
+props{}
+}
+Red_end19{
+type:t="Sphere"
+tm:m=[[20, 0, 0] [0, 20, 0] [0, 0, 20] [100934.4, 477, 78071.4]]
+objLayer:i=0
+props{}
+}
+Red_start20{
+type:t="Sphere"
+tm:m=[[20, 0, 0] [0, 20, 0] [0, 0, 20] [102714.9, 477, 79361.8]]
+objLayer:i=0
+props{}
+}
+Red_end20{
+type:t="Sphere"
+tm:m=[[20, 0, 0] [0, 20, 0] [0, 0, 20] [100912.8, 477, 78099.9]]
 objLayer:i=0
 props{}
 }
 Red_end01{
 type:t="Sphere"
-tm:m=[[-12.0397, 0, -15.9701] [0, 20, 0] [15.9701, 0, -12.0397] [102824.2, 433, 80624.1]]
+tm:m=[[-12.0397, 0, -15.9701] [0, 20, 0] [15.9701, 0, -12.0397] [102650.6, 433, 79639.3]]
 objLayer:i=0
 props{}
 }
 Red_end02{
 type:t="Sphere"
-tm:m=[[-12.0397, 0, -15.9701] [0, 20, 0] [15.9701, 0, -12.0397] [102887.3, 433, 80613.0]]
+tm:m=[[-12.0397, 0, -15.9701] [0, 20, 0] [15.9701, 0, -12.0397] [102713.7, 433, 79628.2]]
 objLayer:i=0
 props{}
 }
 Red_end03{
 type:t="Sphere"
-tm:m=[[-12.0397, 0, -15.9701] [0, 20, 0] [15.9701, 0, -12.0397] [102959.8, 433, 80600.2]]
+tm:m=[[-12.0397, 0, -15.9701] [0, 20, 0] [15.9701, 0, -12.0397] [102786.2, 433, 79615.4]]
 objLayer:i=0
 props{}
 }
 Red_end04{
 type:t="Sphere"
-tm:m=[[-12.0397, 0, -15.9701] [0, 20, 0] [15.9701, 0, -12.0397] [102822.9, 433, 80769.1]]
+tm:m=[[-12.0397, 0, -15.9701] [0, 20, 0] [15.9701, 0, -12.0397] [102649.3, 433, 79784.3]]
 objLayer:i=0
 props{}
 }
 Red_airfieldzone{
 type:t="Sphere"
-tm:m=[[-3896.96, 0, -1494.81] [0, 4173.81, 0] [1494.81, 0, -3896.96] [102203.94, 374.29, 79375.44]]
+tm:m=[[-3896.96, 0, -1494.81] [0, 4173.81, 0] [1494.81, 0, -3896.96] [102030.34, 374.29, 78390.64]]
 objLayer:i=0
 props{}
 }
@@ -29063,7 +29012,7 @@ props{}
 }
 A2_start02{
 type:t="Sphere"
-tm:m=[[14.2283, 0, -14.0553] [0, 20, 0] [14.0553, 0, 14.2283] [32035.0, 630.006, 32285.4]]
+tm:m=[[14.2283, 0, -14.0553] [0, 20, 0] [14.0553, 0, 14.2283] [32035, 630.006, 32285.4]]
 objLayer:i=0
 props{}
 }
@@ -29081,25 +29030,25 @@ props{}
 }
 A2_Rearm{
 type:t="Box"
-tm:m=[[33.2446, 0, -16.2408] [0, 200, 0] [179.9656, 0, 368.3860] [33068.41, 611.40, 33114.47]]
+tm:m=[[33.2446, 0, -16.2408] [0, 200, 0] [179.9656, 0, 368.386] [33068.41, 611.4, 33114.47]]
 objLayer:i=0
 props{}
 }
 A2_Rearm2{
 type:t="Box"
-tm:m=[[31.8271, 0, -16.8234] [0, 200, 0] [271.0440, 0, 512.7701] [33109.88, 611.40, 33019.07]]
+tm:m=[[31.8271, 0, -16.8234] [0, 200, 0] [271.044, 0, 512.7701] [33109.88, 611.4, 33019.07]]
 objLayer:i=0
 props{}
 }
 A2_Rearm3{
 type:t="Box"
-tm:m=[[-42.1311, 0, -91.7935] [0, 200, 0] [154.5039, 0, -70.9138] [32830.21, 611.40, 32891.73]]
+tm:m=[[-42.1311, 0, -91.7935] [0, 200, 0] [154.5039, 0, -70.9138] [32830.21, 611.4, 32891.73]]
 objLayer:i=0
 props{}
 }
 A2_Rearm4{
 type:t="Box"
-tm:m=[[32.0364, 0, -38.3884] [0, 200, 0] [42.9950, 0, 35.8808] [32607.81, 611.40, 32893.68]]
+tm:m=[[32.0364, 0, -38.3884] [0, 200, 0] [42.995, 0, 35.8808] [32607.81, 611.4, 32893.68]]
 objLayer:i=0
 props{}
 }
@@ -29123,7 +29072,7 @@ props{}
 }
 A2_end04{
 type:t="Sphere"
-tm:m=[[-7.14747, 0, -18.6793] [0, 20, 0] [18.6793, 0, -7.14747] [30709.9, 660.66, 34045.0]]
+tm:m=[[-7.14747, 0, -18.6793] [0, 20, 0] [18.6793, 0, -7.14747] [30709.9, 660.66, 34045]]
 objLayer:i=0
 props{}
 }
@@ -29273,7 +29222,7 @@ props{}
 }
 A3_end07{
 type:t="Sphere"
-tm:m=[[-13.3718, 0, 14.8727] [0, 20, 0] [-14.8727, 0, -13.3718] [4864.0, 3552.56, 87035.7]]
+tm:m=[[-13.3718, 0, 14.8727] [0, 20, 0] [-14.8727, 0, -13.3718] [4864, 3552.56, 87035.7]]
 objLayer:i=0
 props{}
 }
@@ -29303,13 +29252,13 @@ props{}
 }
 A3_start10{
 type:t="Sphere"
-tm:m=[[-18.9942, 0, -6.26244] [0, 20, 0] [6.26244, 0, -18.9942] [5301.0, 3521.9, 85095.8]]
+tm:m=[[-18.9942, 0, -6.26244] [0, 20, 0] [6.26244, 0, -18.9942] [5301, 3521.9, 85095.8]]
 objLayer:i=0
 props{}
 }
 A3_end10{
 type:t="Sphere"
-tm:m=[[-13.3718, 0, 14.8727] [0, 20, 0] [-14.8727, 0, -13.3718] [4817.3, 3552.56, 87242.0]]
+tm:m=[[-13.3718, 0, 14.8727] [0, 20, 0] [-14.8727, 0, -13.3718] [4817.3, 3552.56, 87242]]
 objLayer:i=0
 props{}
 }
@@ -29375,163 +29324,163 @@ props{}
 }
 B_airfieldzone{
 type:t="Sphere"
-tm:m=[[3000, 0, 0] [0, 3000, 0] [0, 0, 3000] [-62686.7, 2489.06, 81145.2]]
+tm:m=[[3000, 0, 0] [0, 3000, 0] [0, 0, 3000] [-57084.8, 2575.06, 78033.4]]
 objLayer:i=0
 props{}
 }
 B_start{
 type:t="Sphere"
-tm:m=[[80.2942, 0, 59.6058] [0, 100, 0] [-59.6058, 0, 80.2942] [-63861.2, 2475.63, 80177.0]]
+tm:m=[[80.2942, 0, 59.6058] [0, 100, 0] [-59.6058, 0, 80.2942] [-58259.3, 2561.63, 77065.2]]
 objLayer:i=0
 props{}
 }
 B_end{
 type:t="Sphere"
-tm:m=[[80.2942, 0, 59.6058] [0, 100, 0] [-59.6058, 0, 80.2942] [-61342.6, 2475.63, 82046.6]]
+tm:m=[[80.2942, 0, 59.6058] [0, 100, 0] [-59.6058, 0, 80.2942] [-55740.7, 2561.63, 78934.8]]
 objLayer:i=0
 props{}
 }
 B_start01{
 type:t="Sphere"
-tm:m=[[32.1177, 0, 23.8423] [0, 40, 0] [-23.8423, 0, 32.1177] [-62688.2, 2489.05, 79774.0]]
+tm:m=[[32.1177, 0, 23.8423] [0, 40, 0] [-23.8423, 0, 32.1177] [-57086.3, 2575.05, 76662.2]]
 objLayer:i=0
 props{}
 }
 B_start02{
 type:t="Sphere"
-tm:m=[[32.1177, 0, 23.8423] [0, 40, 0] [-23.8423, 0, 32.1177] [-62664.3, 2489.05, 79855.3]]
+tm:m=[[32.1177, 0, 23.8423] [0, 40, 0] [-23.8423, 0, 32.1177] [-57062.4, 2575.05, 76743.5]]
 objLayer:i=0
 props{}
 }
 B_start03{
 type:t="Sphere"
-tm:m=[[32.1177, 0, 23.8423] [0, 40, 0] [-23.8423, 0, 32.1177] [-62640.5, 2489.05, 79936.6]]
+tm:m=[[32.1177, 0, 23.8423] [0, 40, 0] [-23.8423, 0, 32.1177] [-57038.6, 2575.05, 76824.8]]
 objLayer:i=0
 props{}
 }
 B_start04{
 type:t="Sphere"
-tm:m=[[32.1177, 0, 23.8423] [0, 40, 0] [-23.8423, 0, 32.1177] [-62616.6, 2489.05, 80017.9]]
+tm:m=[[32.1177, 0, 23.8423] [0, 40, 0] [-23.8423, 0, 32.1177] [-57014.7, 2575.05, 76906.1]]
 objLayer:i=0
 props{}
 }
 B_start05{
 type:t="Sphere"
-tm:m=[[32.1177, 0, 23.8423] [0, 40, 0] [-23.8423, 0, 32.1177] [-62592.7, 2489.05, 80099.1]]
+tm:m=[[32.1177, 0, 23.8423] [0, 40, 0] [-23.8423, 0, 32.1177] [-56990.8, 2575.05, 76987.3]]
 objLayer:i=0
 props{}
 }
 B_start06{
 type:t="Sphere"
-tm:m=[[32.1177, 0, 23.8423] [0, 40, 0] [-23.8423, 0, 32.1177] [-62568.8, 2489.05, 80180.4]]
+tm:m=[[32.1177, 0, 23.8423] [0, 40, 0] [-23.8423, 0, 32.1177] [-56966.9, 2575.05, 77068.6]]
 objLayer:i=0
 props{}
 }
 B_start07{
 type:t="Sphere"
-tm:m=[[32.1177, 0, 23.8423] [0, 40, 0] [-23.8423, 0, 32.1177] [-62545.0, 2489.05, 80261.7]]
+tm:m=[[32.1177, 0, 23.8423] [0, 40, 0] [-23.8423, 0, 32.1177] [-56943.1, 2575.05, 77149.9]]
 objLayer:i=0
 props{}
 }
 B_start08{
 type:t="Sphere"
-tm:m=[[32.1177, 0, 23.8423] [0, 40, 0] [-23.8423, 0, 32.1177] [-62521.1, 2489.05, 80343.0]]
+tm:m=[[32.1177, 0, 23.8423] [0, 40, 0] [-23.8423, 0, 32.1177] [-56919.2, 2575.05, 77231.2]]
 objLayer:i=0
 props{}
 }
 B_start09{
 type:t="Sphere"
-tm:m=[[32.1177, 0, 23.8423] [0, 40, 0] [-23.8423, 0, 32.1177] [-62497.2, 2489.05, 80424.2]]
+tm:m=[[32.1177, 0, 23.8423] [0, 40, 0] [-23.8423, 0, 32.1177] [-56895.3, 2575.05, 77312.4]]
 objLayer:i=0
 props{}
 }
 B_start10{
 type:t="Sphere"
-tm:m=[[32.1177, 0, 23.8423] [0, 40, 0] [-23.8423, 0, 32.1177] [-62473.3, 2489.05, 80505.5]]
+tm:m=[[32.1177, 0, 23.8423] [0, 40, 0] [-23.8423, 0, 32.1177] [-56871.4, 2575.05, 77393.7]]
 objLayer:i=0
 props{}
 }
 B_end01{
 type:t="Sphere"
-tm:m=[[32.1177, 0, 23.8423] [0, 40, 0] [-23.8423, 0, 32.1177] [-64799.8, 2489.05, 80391.5]]
+tm:m=[[32.1177, 0, 23.8423] [0, 40, 0] [-23.8423, 0, 32.1177] [-59197.9, 2575.05, 77279.7]]
 objLayer:i=0
 props{}
 }
 B_end02{
 type:t="Sphere"
-tm:m=[[32.1177, 0, 23.8423] [0, 40, 0] [-23.8423, 0, 32.1177] [-64775.9, 2489.05, 80472.8]]
+tm:m=[[32.1177, 0, 23.8423] [0, 40, 0] [-23.8423, 0, 32.1177] [-59174, 2575.05, 77361]]
 objLayer:i=0
 props{}
 }
 B_end03{
 type:t="Sphere"
-tm:m=[[32.1177, 0, 23.8423] [0, 40, 0] [-23.8423, 0, 32.1177] [-64752.1, 2489.05, 80554.1]]
+tm:m=[[32.1177, 0, 23.8423] [0, 40, 0] [-23.8423, 0, 32.1177] [-59150.2, 2575.05, 77442.3]]
 objLayer:i=0
 props{}
 }
 B_end04{
 type:t="Sphere"
-tm:m=[[32.1177, 0, 23.8423] [0, 40, 0] [-23.8423, 0, 32.1177] [-64728.2, 2489.05, 80635.4]]
+tm:m=[[32.1177, 0, 23.8423] [0, 40, 0] [-23.8423, 0, 32.1177] [-59126.3, 2575.05, 77523.6]]
 objLayer:i=0
 props{}
 }
 B_end05{
 type:t="Sphere"
-tm:m=[[32.1177, 0, 23.8423] [0, 40, 0] [-23.8423, 0, 32.1177] [-64704.3, 2489.05, 80716.6]]
+tm:m=[[32.1177, 0, 23.8423] [0, 40, 0] [-23.8423, 0, 32.1177] [-59102.4, 2575.05, 77604.8]]
 objLayer:i=0
 props{}
 }
 B_end06{
 type:t="Sphere"
-tm:m=[[32.1177, 0, 23.8423] [0, 40, 0] [-23.8423, 0, 32.1177] [-64680.4, 2489.05, 80797.9]]
+tm:m=[[32.1177, 0, 23.8423] [0, 40, 0] [-23.8423, 0, 32.1177] [-59078.5, 2575.05, 77686.1]]
 objLayer:i=0
 props{}
 }
 B_end07{
 type:t="Sphere"
-tm:m=[[32.1177, 0, 23.8423] [0, 40, 0] [-23.8423, 0, 32.1177] [-64656.6, 2489.05, 80879.2]]
+tm:m=[[32.1177, 0, 23.8423] [0, 40, 0] [-23.8423, 0, 32.1177] [-59054.7, 2575.05, 77767.4]]
 objLayer:i=0
 props{}
 }
 B_end08{
 type:t="Sphere"
-tm:m=[[32.1177, 0, 23.8423] [0, 40, 0] [-23.8423, 0, 32.1177] [-64632.7, 2489.05, 80960.5]]
+tm:m=[[32.1177, 0, 23.8423] [0, 40, 0] [-23.8423, 0, 32.1177] [-59030.8, 2575.05, 77848.7]]
 objLayer:i=0
 props{}
 }
 B_end09{
 type:t="Sphere"
-tm:m=[[32.1177, 0, 23.8423] [0, 40, 0] [-23.8423, 0, 32.1177] [-64608.8, 2489.05, 81041.7]]
+tm:m=[[32.1177, 0, 23.8423] [0, 40, 0] [-23.8423, 0, 32.1177] [-59006.9, 2575.05, 77929.9]]
 objLayer:i=0
 props{}
 }
 B_end10{
 type:t="Sphere"
-tm:m=[[32.1177, 0, 23.8423] [0, 40, 0] [-23.8423, 0, 32.1177] [-64584.9, 2489.05, 81123.0]]
+tm:m=[[32.1177, 0, 23.8423] [0, 40, 0] [-23.8423, 0, 32.1177] [-58983, 2575.05, 78011.2]]
 objLayer:i=0
 props{}
 }
 B_start11{
 type:t="Sphere"
-tm:m=[[32.1177, 0, 23.8423] [0, 40, 0] [-23.8423, 0, 32.1177] [-62449.5, 2489.05, 80586.8]]
+tm:m=[[32.1177, 0, 23.8423] [0, 40, 0] [-23.8423, 0, 32.1177] [-56847.6, 2575.05, 77475]]
 objLayer:i=0
 props{}
 }
 B_end11{
 type:t="Sphere"
-tm:m=[[32.1177, 0, 23.8423] [0, 40, 0] [-23.8423, 0, 32.1177] [-64561.1, 2489.05, 81204.3]]
+tm:m=[[32.1177, 0, 23.8423] [0, 40, 0] [-23.8423, 0, 32.1177] [-58959.2, 2575.05, 78092.5]]
 objLayer:i=0
 props{}
 }
 B_Rearm{
 type:t="Box"
-tm:m=[[885.044, 0, -252.311] [0, 186.233, 0] [42.2095, 0, 148.06] [-61880.8, 2484.3, 80475.2]]
+tm:m=[[885.044, 0, -252.311] [0, 186.233, 0] [42.2095, 0, 148.06] [-56278.9, 2570.3, 77363.4]]
 objLayer:i=0
 props{}
 }
 B_Rearm2{
 type:t="Box"
-tm:m=[[279.0133, 0, 949.8698] [0, 186, 0] [-134.3250, 0, 39.4564] [-62560.69, 2486.30, 80178.02]]
+tm:m=[[279.0133, 0, 949.8698] [0, 186, 0] [-134.325, 0, 39.4564] [-56958.79, 2572.3, 77066.22]]
 objLayer:i=0
 props{}
 }
@@ -29549,13 +29498,13 @@ props{}
 }
 CAP_A_Home{
 type:t="Sphere"
-tm:m=[[3000, 0, 0] [0, 3000, 0] [0, 0, 3000] [71631.0, 289.498, -5779.8]]
+tm:m=[[3000, 0, 0] [0, 3000, 0] [0, 0, 3000] [71631, 289.498, -5779.8]]
 objLayer:i=0
 props{}
 }
 CAP_D_Home{
 type:t="Sphere"
-tm:m=[[1802.88, 0, -2397.84] [0, 3000, 0] [2397.84, 0, 1802.88] [-105351.2, 234.733, -109099.0]]
+tm:m=[[1802.88, 0, -2397.84] [0, 3000, 0] [2397.84, 0, 1802.88] [-105351.2, 234.733, -109099]]
 objLayer:i=0
 props{}
 }
@@ -29567,7 +29516,7 @@ props{}
 }
 CAP_B_Home{
 type:t="Sphere"
-tm:m=[[3000, 0, 0] [0, 3000, 0] [0, 0, 3000] [-63829.1, 2480.77, 80200.8]]
+tm:m=[[3000, 0, 0] [0, 3000, 0] [0, 0, 3000] [-58227.2, 2566.77, 77089]]
 objLayer:i=0
 props{}
 }
@@ -29583,33 +29532,15 @@ tm:m=[[40.676, 0, -91.3535] [0, 100, 0] [91.3535, 0, 40.676] [42820.5, 338.723, 
 objLayer:i=0
 props{}
 }
-CAP_B3_sp{
-type:t="Sphere"
-tm:m=[[-40.7594, 0, 91.3163] [0, 100, 0] [-91.3163, 0, -40.7594] [43800.7, 656.79, -55234.9]]
-objLayer:i=0
-props{}
-}
 CAP_A_TO_sp{
 type:t="Sphere"
-tm:m=[[90.1836, 0, -43.2079] [0, 100, 0] [43.2079, 0, 90.1836] [71631.0, 289.498, -5779.8]]
-objLayer:i=0
-props{}
-}
-CAP_A_sp{
-type:t="Sphere"
-tm:m=[[-90.2123, 0, 43.1479] [0, 100, 0] [-43.1479, 0, -90.2123] [74375.4, 577.74, -7092.92]]
+tm:m=[[90.1836, 0, -43.2079] [0, 100, 0] [43.2079, 0, 90.1836] [71631, 289.498, -5779.8]]
 objLayer:i=0
 props{}
 }
 CAP_D_TO_sp{
 type:t="Sphere"
-tm:m=[[-100, 0, -1.83697e-14] [0, 100, 0] [1.83697e-14, 0, -100] [-105351.2, 234.733, -109099.0]]
-objLayer:i=0
-props{}
-}
-CAP_D_sp{
-type:t="Sphere"
-tm:m=[[-99.9999, 0, 0.1283] [0, 100, 0] [-0.1283, 0, -99.9999] [-105508, 524.733, -109102]]
+tm:m=[[-100, 0, -1.83697e-14] [0, 100, 0] [1.83697e-14, 0, -100] [-105351.2, 234.733, -109099]]
 objLayer:i=0
 props{}
 }
@@ -29619,21 +29550,9 @@ tm:m=[[22.0585, 0, -97.5368] [0, 100, 0] [97.5368, 0, 22.0585] [4596.1, 3507.85,
 objLayer:i=0
 props{}
 }
-CAP_A3_sp{
-type:t="Sphere"
-tm:m=[[22.5743, 0, -97.4187] [0, 100, 0] [97.4187, 0, 22.5743] [4505.42, 3797.74, 86815.3]]
-objLayer:i=0
-props{}
-}
 CAP_B_TO_sp{
 type:t="Sphere"
-tm:m=[[80.2952, 0, 59.6045] [0, 100, 0] [-59.6045, 0, 80.2952] [-63829.1, 2480.77, 80200.8]]
-objLayer:i=0
-props{}
-}
-CAP_B_sp{
-type:t="Sphere"
-tm:m=[[99.9738, 0, 2.2905] [0, 100, 0] [-2.2905, 0, 99.9738] [-62686.7, 2789.06, 81145.2]]
+tm:m=[[80.2952, 0, 59.6045] [0, 100, 0] [-59.6045, 0, 80.2952] [-58227.2, 2566.77, 77089]]
 objLayer:i=0
 props{}
 }
@@ -29663,7 +29582,7 @@ props{}
 }
 B_danger{
 type:t="Sphere"
-tm:m=[[100000, 0, 0] [0, 100000, 0] [0, 0, 100000] [-55337.1, 2212.3, 63514.1]]
+tm:m=[[100000, 0, 0] [0, 100000, 0] [0, 0, 100000] [-49735.2, 2298.3, 60402.3]]
 objLayer:i=0
 props{}
 }
@@ -29705,7 +29624,7 @@ props{}
 }
 B_Hold{
 type:t="Sphere"
-tm:m=[[2000, 0, 0] [0, 2000, 0] [0, 0, 2000] [-62470, 3000, 81132.5]]
+tm:m=[[2000, 0, 0] [0, 2000, 0] [0, 0, 2000] [-56868.1, 3086, 78020.7]]
 objLayer:i=0
 props{}
 }
@@ -29753,13 +29672,13 @@ props{}
 }
 CAP_A2_TO_sp{
 type:t="Sphere"
-tm:m=[[76.7831, 0, 64.0651] [0, 100, 0] [-64.0651, 0, 76.7831] [31581.0, 621.109, 32217.1]]
+tm:m=[[76.7831, 0, 64.0651] [0, 100, 0] [-64.0651, 0, 76.7831] [31581, 621.109, 32217.1]]
 objLayer:i=0
 props{}
 }
 CAP_A2_Home{
 type:t="Sphere"
-tm:m=[[3000, 0, 0] [0, 3000, 0] [0, 0, 3000] [31581.0, 621.109, 32217.1]]
+tm:m=[[3000, 0, 0] [0, 3000, 0] [0, 0, 3000] [31581, 621.109, 32217.1]]
 objLayer:i=0
 props{}
 }
@@ -29777,7 +29696,7 @@ props{}
 }
 STRIKE_D_TO_sp{
 type:t="Sphere"
-tm:m=[[-100, 0, -1.83697e-14] [0, 100, 0] [1.83697e-14, 0, -100] [-105601.2, 233.451, -109099.0]]
+tm:m=[[-100, 0, -1.83697e-14] [0, 100, 0] [1.83697e-14, 0, -100] [-105601.2, 233.451, -109099]]
 objLayer:i=0
 props{}
 }
@@ -29789,7 +29708,7 @@ props{}
 }
 Strike_C_IP_Red{
 type:t="Sphere"
-tm:m=[[3000, 0, 0] [0, 3000, 0] [0, 0, 3000] [94633.9, 6000, 68197.5]]
+tm:m=[[3000, 0, 0] [0, 3000, 0] [0, 0, 3000] [94460.3, 6000, 67212.7]]
 objLayer:i=0
 props{}
 }
@@ -29825,7 +29744,7 @@ props{}
 }
 Strike_C_IP_B{
 type:t="Sphere"
-tm:m=[[3000, 0, 0] [0, 3000, 0] [0, 0, 3000] [-59673.7, 6000, 67985.7]]
+tm:m=[[3000, 0, 0] [0, 3000, 0] [0, 0, 3000] [-54071.8, 6000, 64873.9]]
 objLayer:i=0
 props{}
 }
@@ -29837,7 +29756,7 @@ props{}
 }
 Strike_D_IP_Red{
 type:t="Sphere"
-tm:m=[[3000, 0, 0] [0, 3000, 0] [0, 0, 3000] [92175.8, 6000, 70337.3]]
+tm:m=[[3000, 0, 0] [0, 3000, 0] [0, 0, 3000] [92002.2, 6000, 69352.5]]
 objLayer:i=0
 props{}
 }
@@ -29873,7 +29792,7 @@ props{}
 }
 Strike_D_IP_B{
 type:t="Sphere"
-tm:m=[[3000, 0, 0] [0, 3000, 0] [0, 0, 3000] [-65667.6, 6000, 67978.4]]
+tm:m=[[3000, 0, 0] [0, 3000, 0] [0, 0, 3000] [-60065.7, 6000, 64866.6]]
 objLayer:i=0
 props{}
 }
@@ -29885,7 +29804,7 @@ props{}
 }
 Bullseye{
 type:t="Sphere"
-tm:m=[[68.5219, 0, 0] [0, 68.5219, 0] [0, 0, 68.5219] [101665.21, 374.72, 78738.13]]
+tm:m=[[68.5219, 0, 0] [0, 68.5219, 0] [0, 0, 68.5219] [101491.61, 374.72, 77753.33]]
 objLayer:i=0
 props{}
 }
