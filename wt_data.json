@@ -1,9 +1,9 @@
 {
  "app": "WT_MapRadio data",
  "schema": 1,
- "rev": 12,
- "ver": "2027-01-01 04:25",
- "note": "番号の無い Rearm zone の言い方を足した",
+ "rev": 13,
+ "ver": "2027-01-02 00:10",
+ "note": "離陸の手順(手前で待機 → line up and wait → 離陸の許可)の文を足した",
  "t": {
   "gloss": [
    {
@@ -3160,7 +3160,7 @@
    {
     "id": "c.taxic",
     "ja": "{C}、{S}。{V} 経由で{R}までタキシーしてください。滑走路の手前で待機。{Q}",
-    "en": "{C}, {S}. {R}, taxi via {V}. {Q}"
+    "en": "{C}, {S}. {R}, taxi via {V}, hold short. {Q}"
    },
    {
     "id": "c.taxix",
@@ -3219,8 +3219,8 @@
    },
    {
     "id": "c.holdpt2",
-    "ja": "離陸を要請してください。",
-    "en": "Request takeoff."
+    "ja": "準備ができたら知らせてください。",
+    "en": "Report ready."
    },
    {
     "id": "c.wait",
@@ -3810,7 +3810,7 @@
    {
     "id": "r.taxic",
     "ja": "{V} 経由で{R}までタキシー、滑走路の手前で待機了解。{C}。",
-    "en": "{R}, taxi via {V}, {C}."
+    "en": "{R}, taxi via {V}, hold short, {C}."
    },
    {
     "id": "r.taxix",
@@ -3873,6 +3873,26 @@
     "en": "{C}, {S}, confirm {X}?"
    },
    {
+    "id": "c.confrw",
+    "ja": "{C}、{R}と聞こえました。案内は{X}です。どちらですか。",
+    "en": "{C}, confirm {R}? You were assigned {X}."
+   },
+   {
+    "id": "c.fixed",
+    "ja": "{C}、了解。前の内容は取り消します。用件をどうぞ。",
+    "en": "{C}, roger, disregard my last. Say your request."
+   },
+   {
+    "id": "s.neg",
+    "ja": "違います。{C}。",
+    "en": "Negative, {C}."
+   },
+   {
+    "id": "s.fix",
+    "ja": "違います。前の内容は取り消してください。{C}。",
+    "en": "Negative, disregard my last, {C}."
+   },
+   {
     "id": "c.sayrw",
     "ja": "{C}、滑走路をもう一度どうぞ。",
     "en": "{C}, say again runway."
@@ -3926,6 +3946,21 @@
     "id": "c.ptils",
     "ja": "ファイナル",
     "en": "final"
+   },
+   {
+    "id": "c.holds",
+    "ja": "{C}、{R}の手前で待機してください。",
+    "en": "{C}, hold short of {R}."
+   },
+   {
+    "id": "c.holdsr",
+    "ja": "{C}、{R}の手前で待機してください。着いたら知らせてください。",
+    "en": "{C}, hold short of {R}. Report holding short."
+   },
+   {
+    "id": "s.lined",
+    "ja": "{S}、{C}。{RT}ラインナップ完了。",
+    "en": "{S}, {C}, lined up {RT}."
    },
    {
     "id": "c.x_abort",
@@ -4461,26 +4496,6 @@
     "id": "s.t_vec",
     "ja": "{S}、{C}、{X}への方位を要請します。",
     "en": "{S}, {C}, request vector to {X}."
-   },
-   {
-    "id": "c.confrw",
-    "ja": "{C}、{R}と聞こえました。案内は{X}です。どちらですか。",
-    "en": "{C}, confirm {R}? You were assigned {X}."
-   },
-   {
-    "id": "c.fixed",
-    "ja": "{C}、了解。前の内容は取り消します。用件をどうぞ。",
-    "en": "{C}, roger, disregard my last. Say your request."
-   },
-   {
-    "id": "s.neg",
-    "ja": "違います。{C}。",
-    "en": "Negative, {C}."
-   },
-   {
-    "id": "s.fix",
-    "ja": "違います。前の内容は取り消してください。{C}。",
-    "en": "Negative, disregard my last, {C}."
    }
   ],
   "menu": [
@@ -4648,6 +4663,11 @@
     "id": "m.ils",
     "ja": "ILS 進入を要請",
     "en": "Request ILS approach"
+   },
+   {
+    "id": "m.lined",
+    "ja": "ラインナップ完了",
+    "en": "Lined up"
    },
    {
     "id": "m.x_abort",
@@ -4872,6 +4892,14 @@
     "ja": "離陸の要請",
     "en": "Takeoff",
     "wait": "1",
+    "next": "luw"
+   },
+   {
+    "id": "luw",
+    "st": "twr",
+    "ja": "ラインナップ完了",
+    "en": "Lined up",
+    "wait": "0",
     "next": "air"
    },
    {
@@ -5181,9 +5209,24 @@
   ],
   "lines": [
    {
+    "id": "clr.0",
+    "ja": "{S}、{C}。{P}に駐機中。{D}まで、出発の許可を要請します。",
+    "en": "{s}, {c}, parking at {p}, request clearance to {d}."
+   },
+   {
+    "id": "clr.1",
+    "ja": "{CC}、{D}までの飛行を許可します。離陸後は {A} まで上昇。離陸後の連絡先は {FA}。スコーク {Q}。",
+    "en": "{cc}, cleared to {d}. After departure climb and maintain {a}. Departure frequency {FA}. Squawk {Q}."
+   },
+   {
     "id": "clr.2",
     "ja": "{CC}、出発の許可は準備中です。そのまま待ってください。",
     "en": "{cc}, clearance on request, stand by."
+   },
+   {
+    "id": "clr.3",
+    "ja": "{D}まで、{A}、{FA}、スコーク {Q}。{CC}。",
+    "en": "Cleared to {d}, {a}, {FA}, squawk {Q}, {cc}."
    },
    {
     "id": "clr.4",
@@ -5191,9 +5234,24 @@
     "en": "Standing by, {cc}."
    },
    {
+    "id": "taxi.0",
+    "ja": "{S}、{C}。{P}に駐機中。{R}へのタキシングを要請します。",
+    "en": "{s}, {c}, parking at {p}. Request taxi to {r}."
+   },
+   {
+    "id": "taxi.1",
+    "ja": "{CC}、{S}。{R}までタキシーしてください。滑走路の手前で待機。",
+    "en": "{cc}, {s}. Taxi to {r}, hold short."
+   },
+   {
     "id": "taxi.2",
     "ja": "{CC}、その場で待ってください。先に別の機体が通ります。",
     "en": "{cc}, hold position. Traffic taxiing ahead of you."
+   },
+   {
+    "id": "taxi.3",
+    "ja": "{R}までタキシー、滑走路の手前で待機了解。{CC}。",
+    "en": "Taxi to {r}, hold short, {cc}."
    },
    {
     "id": "taxi.4",
@@ -5201,14 +5259,84 @@
     "en": "Holding position, {cc}."
    },
    {
-    "id": "tko.2",
+    "id": "hold.0",
+    "ja": "{S}、{C}。{R}の手前で待機中。",
+    "en": "{s}, {c}, holding short of {r}."
+   },
+   {
+    "id": "hold.1",
+    "ja": "{CC}、{T} {FT} に連絡してください。",
+    "en": "{cc}, contact {t}, {FT}."
+   },
+   {
+    "id": "hold.3",
+    "ja": "{FT}、{CC}。",
+    "en": "{FT}, {cc}."
+   },
+   {
+    "id": "tko.0",
+    "ja": "{S}、{C}。{R}の手前で待機中。離陸を要請します。",
+    "en": "{s}, {c}, holding short of {r}. Request takeoff."
+   },
+   {
+    "id": "tko.1",
     "ja": "{CC}、{R}に進入し、ラインナップ後待機してください。",
     "en": "{cc}, line up and wait {r}."
    },
    {
-    "id": "tko.4",
+    "id": "tko.2",
+    "ja": "{CC}、{R}の手前で待機。離陸は {N} 番目です。",
+    "en": "{cc}, hold short of {r}. You are number {N} for departure."
+   },
+   {
+    "id": "tko.3",
     "ja": "{R}にラインナップ後待機、了解。{CC}。",
     "en": "Line up and wait {r}, {cc}."
+   },
+   {
+    "id": "tko.4",
+    "ja": "{R}の手前で待機、了解。{CC}。",
+    "en": "Hold short of {r}, {cc}."
+   },
+   {
+    "id": "dep.0",
+    "ja": "{S}、{C}。離陸しました。{A} へ上昇中です。|{S}、{C}、{R}を離陸。{A} へ上昇中です。",
+    "en": "{s}, {c}, airborne, climbing {a}.|{s}, {c}, off {r}, climbing to {a}."
+   },
+   {
+    "id": "dep.1",
+    "ja": "{CC}、確認しました。{A} まで上昇し、着いたら {U} {FU} へ。",
+    "en": "{cc}, roger. Climb and maintain {a}, then contact {u}, {FU}."
+   },
+   {
+    "id": "dep.3",
+    "ja": "{A}、その後 {FU}。{CC}。",
+    "en": "{a}, then {FU}, {cc}."
+   },
+   {
+    "id": "ctlin.0",
+    "ja": "{S}、{C}。{A}、{D}へ向かっています。",
+    "en": "{s}, {c}, level {a}, en route to {d}."
+   },
+   {
+    "id": "ctlin.1",
+    "ja": "{CC}、了解。{A} を保ってください。",
+    "en": "{cc}, roger, maintain {a}."
+   },
+   {
+    "id": "ctlin.3",
+    "ja": "{A} を保ちます。{CC}。",
+    "en": "Maintain {a}, {cc}."
+   },
+   {
+    "id": "calt.0",
+    "ja": "{S}、{C}。{A} への変更をお願いします。",
+    "en": "{s}, {c}, request {a}."
+   },
+   {
+    "id": "calt.1",
+    "ja": "{CC}、{A} へ上昇または降下し、維持してください。",
+    "en": "{cc}, climb or descend and maintain {a}."
    },
    {
     "id": "calt.2",
@@ -5216,9 +5344,39 @@
     "en": "{cc}, maintain present altitude. Requested level is occupied."
    },
    {
+    "id": "calt.3",
+    "ja": "{A} へ移ります。{CC}。",
+    "en": "Leaving for {a}, {cc}."
+   },
+   {
     "id": "calt.4",
     "ja": "今の高度を保ちます。{CC}。",
     "en": "Maintaining present altitude, {cc}."
+   },
+   {
+    "id": "cpos.0",
+    "ja": "{S}、{C}。位置、{B}。{A}。",
+    "en": "{s}, {c}, position {b}, {a}."
+   },
+   {
+    "id": "cpos.1",
+    "ja": "{CC}、位置を確認しました。",
+    "en": "{cc}, copy your position."
+   },
+   {
+    "id": "vec.0",
+    "ja": "{S}、{C}。{B}。{D}への方位と距離を要請します。",
+    "en": "{s}, {c}, {b}, request pigeons to {d}."
+   },
+   {
+    "id": "vec.1",
+    "ja": "{CC}、{D}は 方位 {VB}、{VR} マイルです。",
+    "en": "{cc}, {d}, pigeons {VB}, {VR} miles."
+   },
+   {
+    "id": "vec.3",
+    "ja": "方位 {VB}、{VR} マイル。{CC}。",
+    "en": "{VB}, {VR} miles, {cc}."
    },
    {
     "id": "rtb.0",
@@ -5236,9 +5394,24 @@
     "en": "{FD}, {cc}."
    },
    {
+    "id": "ovh.0",
+    "ja": "{S}、{C}。インバウンド、{B}。{R}のオーバーヘッドアプローチを要請します。",
+    "en": "{s}, {c}, inbound, {b}, for overhead {r}."
+   },
+   {
+    "id": "ovh.1",
+    "ja": "{CC}、インバウンド了解。{R}へのオーバーヘッドアプローチを許可します。イニシャルで {T} {FT} に報告してください。",
+    "en": "{cc}, inbound copy. Cleared for the overhead approach {r}. Report initial to {t}, {FT}."
+   },
+   {
     "id": "ovh.2",
     "ja": "{CC}、場周経路の外で待機してください。着陸は {N} 番目です。",
     "en": "{cc}, hold outside the pattern. You are number {N}."
+   },
+   {
+    "id": "ovh.3",
+    "ja": "{R}、オーバーヘッドアプローチ許可。イニシャルで報告する。{CC}。",
+    "en": "Cleared for the overhead approach {r}, will report initial, {cc}."
    },
    {
     "id": "ovh.4",
@@ -5246,9 +5419,24 @@
     "en": "Holding, {cc}."
    },
    {
+    "id": "str.0",
+    "ja": "{S}、{C}。インバウンド、{B}。{R}への直線進入を要請します。",
+    "en": "{s}, {c}, inbound, {b}, for straight-in {r}."
+   },
+   {
+    "id": "str.1",
+    "ja": "{CC}、インバウンド了解。{R}への直線進入を許可します。ファイナルで {T} {FT} に報告してください。",
+    "en": "{cc}, inbound copy. Cleared for the straight-in approach {r}. Report final to {t}, {FT}."
+   },
+   {
     "id": "str.2",
     "ja": "{CC}、場周経路の外で待機してください。着陸は {N} 番目です。",
     "en": "{cc}, hold outside the pattern. You are number {N}."
+   },
+   {
+    "id": "str.3",
+    "ja": "{R}、直線進入許可。ファイナルで報告する。{CC}。",
+    "en": "Cleared for the straight-in approach {r}, will report final, {cc}."
    },
    {
     "id": "str.4",
@@ -5256,9 +5444,24 @@
     "en": "Holding, {cc}."
    },
    {
+    "id": "init.0",
+    "ja": "{C}、{R}、イニシャル。",
+    "en": "{c}, initial {r}."
+   },
+   {
+    "id": "init.1",
+    "ja": "{CC}、了解。ファイナルで報告してください。",
+    "en": "{cc}, roger. Report final."
+   },
+   {
     "id": "init.2",
     "ja": "{CC}、そのまままっすぐ通り過ぎて、もう一度イニシャルに入ってください。",
     "en": "{cc}, carry straight through, re-enter initial."
+   },
+   {
+    "id": "init.3",
+    "ja": "ファイナルで報告する。{CC}。",
+    "en": "Will report final, {cc}."
    },
    {
     "id": "init.4",
@@ -5266,9 +5469,29 @@
     "en": "Carrying through, {cc}."
    },
    {
+    "id": "base.0",
+    "ja": "{C}、ベースターン開始。",
+    "en": "{c}, turning base."
+   },
+   {
+    "id": "fin.0",
+    "ja": "{C}、ファイナル。",
+    "en": "{c}, final, gear down."
+   },
+   {
+    "id": "fin.1",
+    "ja": "{CC}、{R}、風は静穏。着陸を許可します。",
+    "en": "{cc}, {r}, wind calm, cleared to land."
+   },
+   {
     "id": "fin.2",
     "ja": "{CC}、進入を続けてください。前方の滑走路に機体がいます。",
     "en": "{cc}, continue approach. Traffic ahead on the runway."
+   },
+   {
+    "id": "fin.3",
+    "ja": "{R}、着陸許可。{CC}。",
+    "en": "{r}, cleared to land, {cc}."
    },
    {
     "id": "fin.4",
@@ -5276,14 +5499,84 @@
     "en": "Continuing, {cc}."
    },
    {
+    "id": "ga.0",
+    "ja": "{S}、{C}。着陸をやり直します。",
+    "en": "{s}, {c}, going around."
+   },
+   {
+    "id": "ga.1",
+    "ja": "{CC}、了解。まっすぐ上昇し、もう一度回ってきてください。ファイナルで報告してください。",
+    "en": "{cc}, roger. Climb straight ahead, re-enter the pattern. Report final."
+   },
+   {
+    "id": "ga.3",
+    "ja": "ファイナルで報告する。{CC}。",
+    "en": "Will report final, {cc}."
+   },
+   {
+    "id": "low.0",
+    "ja": "{S}、{C}。{R}でローパスをお願いします。",
+    "en": "{s}, {c}, request low approach {r}."
+   },
+   {
+    "id": "low.1",
+    "ja": "{CC}、{R}、ローパスを許可します。",
+    "en": "{cc}, {r}, cleared low approach."
+   },
+   {
     "id": "low.2",
     "ja": "{CC}、場周経路の外で待ってください。ローパスは {N} 番目です。",
     "en": "{cc}, remain outside the pattern. You are number {N}."
    },
    {
+    "id": "low.3",
+    "ja": "{R}、ローパス許可。{CC}。",
+    "en": "Cleared low approach {r}, {cc}."
+   },
+   {
     "id": "low.4",
     "ja": "場周経路の外で待ちます。{CC}。",
     "en": "Remaining outside, {cc}."
+   },
+   {
+    "id": "vac.0",
+    "ja": "{C}、{R}を離脱済み。",
+    "en": "{c}, clear of {r}."
+   },
+   {
+    "id": "vac.1",
+    "ja": "{CC}、おかえりなさい。{GN} {FG} に連絡してください。",
+    "en": "{cc}, welcome back. Contact {gn}, {FG}."
+   },
+   {
+    "id": "vac.3",
+    "ja": "{FG}、{CC}。",
+    "en": "{FG}, {cc}."
+   },
+   {
+    "id": "taxiin.0",
+    "ja": "{S}、{C}。{R}を離脱済み。{P}までのタキシングを要請します。",
+    "en": "{s}, {c}, clear of {r}, request taxi to {p}."
+   },
+   {
+    "id": "taxiin.1",
+    "ja": "{CC}、{P}へタキシーしてください。",
+    "en": "{cc}, taxi to {p}."
+   },
+   {
+    "id": "taxiin.3",
+    "ja": "{P}へタキシー、了解。{CC}。",
+    "en": "Taxi to {p}, {cc}."
+   },
+   {
+    "id": "parked.0",
+    "ja": "{C}、{P}にてシャットダウン完了。",
+    "en": "{c}, shutdown complete at {p}."
+   },
+   {
+    "id": "parked.1",
+    "ja": "{CC}、お疲れさまでした。",
+    "en": "{cc}, roger, good day."
    },
    {
     "id": "fck.0",
@@ -5386,6 +5679,21 @@
     "en": "{w}, copy bingo, we are RTB."
    },
    {
+    "id": "chk.0",
+    "ja": "{S}、{C}。無線の確認です。聞こえますか。",
+    "en": "{s}, {c}, radio check."
+   },
+   {
+    "id": "chk.1",
+    "ja": "{CC}、{S}。よく聞こえます。",
+    "en": "{cc}, {s}, loud and clear."
+   },
+   {
+    "id": "say.0",
+    "ja": "{S}、{C}。再送してください。",
+    "en": "{s}, {c}, say again."
+   },
+   {
     "id": "bingo.0",
     "ja": "{S}、{C}。燃料が少なくなりました。{D}へ帰ります。優先して着陸させてください。",
     "en": "{s}, {c}, minimum fuel, returning to {d}, request priority."
@@ -5399,6 +5707,31 @@
     "id": "bingo.3",
     "ja": "位置、{B}。{CC}。",
     "en": "Position {b}, {cc}."
+   },
+   {
+    "id": "emg.0",
+    "ja": "メーデー、メーデー、メーデー。{S}、{C}。【何が起きたか】。{B}。{D}へ向かいます。",
+    "en": "Mayday, mayday, mayday. {s}, {c}, [nature of emergency], {b}, proceeding to {d}."
+   },
+   {
+    "id": "emg.1",
+    "ja": "{CC}、メーデー、了解。{D}の滑走路を空けます。ほかの機体は、離れて待ってください。",
+    "en": "{cc}, roger mayday. Runway is yours. All other traffic, hold clear."
+   },
+   {
+    "id": "air.0",
+    "ja": "{S}、{C}。離陸完了、2,000 フィート通過中。では、さようなら。",
+    "en": "{s}, {c}, airborne, passing 2000 feet. See you."
+   },
+   {
+    "id": "air.1",
+    "ja": "{CC}、了解。健闘を祈る。",
+    "en": "{cc}, copy. Good luck."
+   },
+   {
+    "id": "brk.0",
+    "ja": "{C}、ブレイク開始。",
+    "en": "{c}, breaking."
    },
    {
     "id": "ftaxi.0",
@@ -5481,309 +5814,19 @@
     "en": "{w}."
    },
    {
-    "id": "clr.0",
-    "ja": "{S}、{C}。{P}に駐機中。{D}まで、出発の許可を要請します。",
-    "en": "{s}, {c}, parking at {p}, request clearance to {d}."
+    "id": "luw.0",
+    "ja": "{S}、{C}。{R}、ラインナップ完了。",
+    "en": "{s}, {c}, lined up {r}."
    },
    {
-    "id": "clr.1",
-    "ja": "{CC}、{D}までの飛行を許可します。離陸後は {A} まで上昇。離陸後の連絡先は {FA}。スコーク {Q}。",
-    "en": "{cc}, cleared to {d}. After departure climb and maintain {a}. Departure frequency {FA}. Squawk {Q}."
-   },
-   {
-    "id": "clr.3",
-    "ja": "{D}まで、{A}、{FA}、スコーク {Q}。{CC}。",
-    "en": "Cleared to {d}, {a}, {FA}, squawk {Q}, {cc}."
-   },
-   {
-    "id": "taxi.0",
-    "ja": "{S}、{C}。{P}に駐機中。{R}へのタキシングを要請します。",
-    "en": "{s}, {c}, parking at {p}. Request taxi to {r}."
-   },
-   {
-    "id": "taxi.1",
-    "ja": "{CC}、{S}。{R}までタキシーしてください。滑走路の手前で待機。",
-    "en": "{cc}, {s}. Taxi to {r}, hold short."
-   },
-   {
-    "id": "taxi.3",
-    "ja": "{R}までタキシー、滑走路の手前で待機了解。{CC}。",
-    "en": "Taxi to {r}, hold short, {cc}."
-   },
-   {
-    "id": "hold.0",
-    "ja": "{S}、{C}。{R}の手前で待機中。",
-    "en": "{s}, {c}, holding short of {r}."
-   },
-   {
-    "id": "hold.1",
-    "ja": "{CC}、{T} {FT} に連絡してください。",
-    "en": "{cc}, contact {t}, {FT}."
-   },
-   {
-    "id": "hold.3",
-    "ja": "{FT}、{CC}。",
-    "en": "{FT}, {cc}."
-   },
-   {
-    "id": "tko.0",
-    "ja": "{S}、{C}。{R}の手前で待機中。離陸を要請します。",
-    "en": "{s}, {c}, holding short of {r}. Request takeoff."
-   },
-   {
-    "id": "tko.1",
+    "id": "luw.1",
     "ja": "{CC}、{R}での離陸を許可します。風は静穏。離陸後は上昇し、2,000 フィートを維持してください。",
     "en": "{cc}, {r}, cleared for takeoff. Wind calm. After departure, climb and maintain 2000 feet."
    },
    {
-    "id": "tko.3",
+    "id": "luw.3",
     "ja": "{R}、離陸許可。2,000 フィートを維持。{CC}。",
     "en": "Cleared for takeoff {r}, climb and maintain 2000 feet, {cc}."
-   },
-   {
-    "id": "dep.0",
-    "ja": "{S}、{C}。離陸しました。{A} へ上昇中です。|{S}、{C}、{R}を離陸。{A} へ上昇中です。",
-    "en": "{s}, {c}, airborne, climbing {a}.|{s}, {c}, off {r}, climbing to {a}."
-   },
-   {
-    "id": "dep.1",
-    "ja": "{CC}、確認しました。{A} まで上昇し、着いたら {U} {FU} へ。",
-    "en": "{cc}, roger. Climb and maintain {a}, then contact {u}, {FU}."
-   },
-   {
-    "id": "dep.3",
-    "ja": "{A}、その後 {FU}。{CC}。",
-    "en": "{a}, then {FU}, {cc}."
-   },
-   {
-    "id": "ctlin.0",
-    "ja": "{S}、{C}。{A}、{D}へ向かっています。",
-    "en": "{s}, {c}, level {a}, en route to {d}."
-   },
-   {
-    "id": "ctlin.1",
-    "ja": "{CC}、了解。{A} を保ってください。",
-    "en": "{cc}, roger, maintain {a}."
-   },
-   {
-    "id": "ctlin.3",
-    "ja": "{A} を保ちます。{CC}。",
-    "en": "Maintain {a}, {cc}."
-   },
-   {
-    "id": "calt.0",
-    "ja": "{S}、{C}。{A} への変更をお願いします。",
-    "en": "{s}, {c}, request {a}."
-   },
-   {
-    "id": "calt.1",
-    "ja": "{CC}、{A} へ上昇または降下し、維持してください。",
-    "en": "{cc}, climb or descend and maintain {a}."
-   },
-   {
-    "id": "calt.3",
-    "ja": "{A} へ移ります。{CC}。",
-    "en": "Leaving for {a}, {cc}."
-   },
-   {
-    "id": "cpos.0",
-    "ja": "{S}、{C}。位置、{B}。{A}。",
-    "en": "{s}, {c}, position {b}, {a}."
-   },
-   {
-    "id": "cpos.1",
-    "ja": "{CC}、位置を確認しました。",
-    "en": "{cc}, copy your position."
-   },
-   {
-    "id": "vec.0",
-    "ja": "{S}、{C}。{B}。{D}への方位と距離を要請します。",
-    "en": "{s}, {c}, {b}, request pigeons to {d}."
-   },
-   {
-    "id": "vec.1",
-    "ja": "{CC}、{D}は 方位 {VB}、{VR} マイルです。",
-    "en": "{cc}, {d}, pigeons {VB}, {VR} miles."
-   },
-   {
-    "id": "vec.3",
-    "ja": "方位 {VB}、{VR} マイル。{CC}。",
-    "en": "{VB}, {VR} miles, {cc}."
-   },
-   {
-    "id": "ovh.0",
-    "ja": "{S}、{C}。インバウンド、{B}。{R}のオーバーヘッドアプローチを要請します。",
-    "en": "{s}, {c}, inbound, {b}, for overhead {r}."
-   },
-   {
-    "id": "ovh.1",
-    "ja": "{CC}、インバウンド了解。{R}へのオーバーヘッドアプローチを許可します。イニシャルで {T} {FT} に報告してください。",
-    "en": "{cc}, inbound copy. Cleared for the overhead approach {r}. Report initial to {t}, {FT}."
-   },
-   {
-    "id": "ovh.3",
-    "ja": "{R}、オーバーヘッドアプローチ許可。イニシャルで報告する。{CC}。",
-    "en": "Cleared for the overhead approach {r}, will report initial, {cc}."
-   },
-   {
-    "id": "str.0",
-    "ja": "{S}、{C}。インバウンド、{B}。{R}への直線進入を要請します。",
-    "en": "{s}, {c}, inbound, {b}, for straight-in {r}."
-   },
-   {
-    "id": "str.1",
-    "ja": "{CC}、インバウンド了解。{R}への直線進入を許可します。ファイナルで {T} {FT} に報告してください。",
-    "en": "{cc}, inbound copy. Cleared for the straight-in approach {r}. Report final to {t}, {FT}."
-   },
-   {
-    "id": "str.3",
-    "ja": "{R}、直線進入許可。ファイナルで報告する。{CC}。",
-    "en": "Cleared for the straight-in approach {r}, will report final, {cc}."
-   },
-   {
-    "id": "init.0",
-    "ja": "{C}、{R}、イニシャル。",
-    "en": "{c}, initial {r}."
-   },
-   {
-    "id": "init.1",
-    "ja": "{CC}、了解。ファイナルで報告してください。",
-    "en": "{cc}, roger. Report final."
-   },
-   {
-    "id": "init.3",
-    "ja": "ファイナルで報告する。{CC}。",
-    "en": "Will report final, {cc}."
-   },
-   {
-    "id": "base.0",
-    "ja": "{C}、ベースターン開始。",
-    "en": "{c}, turning base."
-   },
-   {
-    "id": "fin.0",
-    "ja": "{C}、ファイナル。",
-    "en": "{c}, final, gear down."
-   },
-   {
-    "id": "fin.1",
-    "ja": "{CC}、{R}、風は静穏。着陸を許可します。",
-    "en": "{cc}, {r}, wind calm, cleared to land."
-   },
-   {
-    "id": "fin.3",
-    "ja": "{R}、着陸許可。{CC}。",
-    "en": "{r}, cleared to land, {cc}."
-   },
-   {
-    "id": "ga.0",
-    "ja": "{S}、{C}。着陸をやり直します。",
-    "en": "{s}, {c}, going around."
-   },
-   {
-    "id": "ga.1",
-    "ja": "{CC}、了解。まっすぐ上昇し、もう一度回ってきてください。ファイナルで報告してください。",
-    "en": "{cc}, roger. Climb straight ahead, re-enter the pattern. Report final."
-   },
-   {
-    "id": "ga.3",
-    "ja": "ファイナルで報告する。{CC}。",
-    "en": "Will report final, {cc}."
-   },
-   {
-    "id": "low.0",
-    "ja": "{S}、{C}。{R}でローパスをお願いします。",
-    "en": "{s}, {c}, request low approach {r}."
-   },
-   {
-    "id": "low.1",
-    "ja": "{CC}、{R}、ローパスを許可します。",
-    "en": "{cc}, {r}, cleared low approach."
-   },
-   {
-    "id": "low.3",
-    "ja": "{R}、ローパス許可。{CC}。",
-    "en": "Cleared low approach {r}, {cc}."
-   },
-   {
-    "id": "vac.0",
-    "ja": "{C}、{R}を離脱済み。",
-    "en": "{c}, clear of {r}."
-   },
-   {
-    "id": "vac.1",
-    "ja": "{CC}、おかえりなさい。{GN} {FG} に連絡してください。",
-    "en": "{cc}, welcome back. Contact {gn}, {FG}."
-   },
-   {
-    "id": "vac.3",
-    "ja": "{FG}、{CC}。",
-    "en": "{FG}, {cc}."
-   },
-   {
-    "id": "taxiin.0",
-    "ja": "{S}、{C}。{R}を離脱済み。{P}までのタキシングを要請します。",
-    "en": "{s}, {c}, clear of {r}, request taxi to {p}."
-   },
-   {
-    "id": "taxiin.1",
-    "ja": "{CC}、{P}へタキシーしてください。",
-    "en": "{cc}, taxi to {p}."
-   },
-   {
-    "id": "taxiin.3",
-    "ja": "{P}へタキシー、了解。{CC}。",
-    "en": "Taxi to {p}, {cc}."
-   },
-   {
-    "id": "parked.0",
-    "ja": "{C}、{P}にてシャットダウン完了。",
-    "en": "{c}, shutdown complete at {p}."
-   },
-   {
-    "id": "parked.1",
-    "ja": "{CC}、お疲れさまでした。",
-    "en": "{cc}, roger, good day."
-   },
-   {
-    "id": "chk.0",
-    "ja": "{S}、{C}。無線の確認です。聞こえますか。",
-    "en": "{s}, {c}, radio check."
-   },
-   {
-    "id": "chk.1",
-    "ja": "{CC}、{S}。よく聞こえます。",
-    "en": "{cc}, {s}, loud and clear."
-   },
-   {
-    "id": "say.0",
-    "ja": "{S}、{C}。再送してください。",
-    "en": "{s}, {c}, say again."
-   },
-   {
-    "id": "emg.0",
-    "ja": "メーデー、メーデー、メーデー。{S}、{C}。【何が起きたか】。{B}。{D}へ向かいます。",
-    "en": "Mayday, mayday, mayday. {s}, {c}, [nature of emergency], {b}, proceeding to {d}."
-   },
-   {
-    "id": "emg.1",
-    "ja": "{CC}、メーデー、了解。{D}の滑走路を空けます。ほかの機体は、離れて待ってください。",
-    "en": "{cc}, roger mayday. Runway is yours. All other traffic, hold clear."
-   },
-   {
-    "id": "air.0",
-    "ja": "{S}、{C}。離陸完了、2,000 フィート通過中。では、さようなら。",
-    "en": "{s}, {c}, airborne, passing 2000 feet. See you."
-   },
-   {
-    "id": "air.1",
-    "ja": "{CC}、了解。健闘を祈る。",
-    "en": "{cc}, copy. Good luck."
-   },
-   {
-    "id": "brk.0",
-    "ja": "{C}、ブレイク開始。",
-    "en": "{c}, breaking."
    }
   ],
   "labels": [
@@ -6008,6 +6051,11 @@
     "en": "Egress"
    },
    {
+    "id": "kw.luw",
+    "ja": "滑走路にそろった",
+    "en": "Lined up"
+   },
+   {
     "id": "kg.fjoin",
     "ja": "見えている・合流する",
     "en": "Visual, joining"
@@ -6044,8 +6092,8 @@
    },
    {
     "id": "kg.tko",
-    "ja": "離陸の許可",
-    "en": "Cleared for takeoff"
+    "ja": "滑走路に入って待機",
+    "en": "Line up and wait"
    },
    {
     "id": "kg.dep",
@@ -6163,6 +6211,11 @@
     "en": "Green"
    },
    {
+    "id": "kg.luw",
+    "ja": "離陸の許可",
+    "en": "Cleared for takeoff"
+   },
+   {
     "id": "kh.clr",
     "ja": "待つように伝える",
     "en": "Stand by"
@@ -6174,8 +6227,8 @@
    },
    {
     "id": "kh.tko",
-    "ja": "滑走路に入って待機",
-    "en": "Line up and wait"
+    "ja": "手前で待機・順番",
+    "en": "Hold short, number"
    },
    {
     "id": "kh.calt",
@@ -6568,6 +6621,21 @@
     "en": "runway {NO}"
    },
    {
+    "id": "p.rwdl",
+    "ja": "離陸は滑走路 {NO}、着陸は滑走路 {LN}",
+    "en": "runway {NO} for departure, runway {LN} for landing"
+   },
+   {
+    "id": "p.rwd",
+    "ja": "離陸は滑走路 {NO}",
+    "en": "runway {NO} for departure"
+   },
+   {
+    "id": "p.rwl",
+    "ja": "着陸は滑走路 {NO}",
+    "en": "runway {NO} for landing"
+   },
+   {
     "id": "p.deck",
     "ja": "甲板",
     "en": "deck"
@@ -6606,21 +6674,6 @@
     "id": "p.ang",
     "ja": "{A} フィート",
     "en": "angels {N}"
-   },
-   {
-    "id": "p.rwdl",
-    "ja": "離陸は滑走路 {NO}、着陸は滑走路 {LN}",
-    "en": "runway {NO} for departure, runway {LN} for landing"
-   },
-   {
-    "id": "p.rwd",
-    "ja": "離陸は滑走路 {NO}",
-    "en": "runway {NO} for departure"
-   },
-   {
-    "id": "p.rwl",
-    "ja": "着陸は滑走路 {NO}",
-    "en": "runway {NO} for landing"
    },
    {
     "id": "p.one",
@@ -6829,6 +6882,30 @@
     "to": "steinvik"
    },
    {
+    "id": "tell harden|tell hardin|tell hard in|telharden|telhardin|tell hardened|tale harden|teru harden|tell hadden|tell hurden",
+    "to": "tellharden"
+   },
+   {
+    "id": "tll hayden|toll hayden|tll hidden|toll hidden|pell hayden|hull hayden|toll hang|tull hidden|tol hayden",
+    "to": "tellharden"
+   },
+   {
+    "id": "tull hayden|tall hayden|tal hayden|tell hayden|tar hayden|tull heyden|tall heyden|tullhayden|talhayden|talheiden|tall haden|tull haden|tal haden|tell haden|tell hey den|tall hey den|total hayden",
+    "to": "tellharden"
+   },
+   {
+    "id": "tell heart in|tell hard on|tell harder|tall harden|bell harden|tellhardin|tel harden",
+    "to": "tellharden"
+   },
+   {
+    "id": "staying beat|stain beat|stain deep|staying deep",
+    "to": "steinvik"
+   },
+   {
+    "id": "tell hard and|tell heart and|tell heard in|tell hard end|n hard and|tail harden|tell harding|tell hardly",
+    "to": "tellharden"
+   },
+   {
     "id": "stain week|stein week|stay in vic|stain weak|staying vic|staying week",
     "to": "steinvik"
    },
@@ -6995,30 +7072,6 @@
    {
     "id": "low past|low pas|lopass|low path",
     "to": "low pass"
-   },
-   {
-    "id": "tell harden|tell hardin|tell hard in|telharden|telhardin|tell hardened|tale harden|teru harden|tell hadden|tell hurden",
-    "to": "tellharden"
-   },
-   {
-    "id": "tll hayden|toll hayden|tll hidden|toll hidden|pell hayden|hull hayden|toll hang|tull hidden|tol hayden",
-    "to": "tellharden"
-   },
-   {
-    "id": "tull hayden|tall hayden|tal hayden|tell hayden|tar hayden|tull heyden|tall heyden|tullhayden|talhayden|talheiden|tall haden|tull haden|tal haden|tell haden|tell hey den|tall hey den|total hayden",
-    "to": "tellharden"
-   },
-   {
-    "id": "tell heart in|tell hard on|tell harder|tall harden|bell harden|tellhardin|tel harden",
-    "to": "tellharden"
-   },
-   {
-    "id": "staying beat|stain beat|stain deep|staying deep",
-    "to": "steinvik"
-   },
-   {
-    "id": "tell hard and|tell heart and|tell heard in|tell hard end|n hard and|tail harden|tell harding|tell hardly",
-    "to": "tellharden"
    }
   ],
   "say": [
@@ -7041,6 +7094,11 @@
     "id": "ready",
     "en": "ready for departure|ready for takeoff|number ready|ready to go|request takeoff|holding short request takeoff",
     "ja": "離陸の準備|離陸準備|離陸の許可|離陸許可|レディ|離陸を要請|離陸を許可"
+   },
+   {
+    "id": "lined",
+    "en": "lined up runway|lined up and ready|in position",
+    "ja": "ラインナップ完了|整列完了"
    },
    {
     "id": "airborne",
@@ -7171,11 +7229,6 @@
     "id": "base",
     "en": "turning base",
     "ja": "ベースターン"
-   },
-   {
-    "id": "pos",
-    "en": "",
-    "ja": "ブルズアイ|位置、"
    },
    {
     "id": "x_abort",
@@ -7351,6 +7404,11 @@
     "id": "t_vec",
     "en": "vector to steerpoint|vector to viper",
     "ja": ""
+   },
+   {
+    "id": "pos",
+    "en": "",
+    "ja": "ブルズアイ|位置、"
    }
   ],
   "cards": [
@@ -7415,8 +7473,8 @@
   "set": [
    {
     "id": "lineup",
-    "val": "12",
-    "desc": "離陸の許可の前に「line up and wait」と言い、この秒数のあとに許可を出す(0 = すぐに許可)"
+    "val": "18",
+    "desc": "離陸の手順(手前で待機 → line up and wait → 離陸の許可)で、滑走路に入る許可のあと、離陸の許可を出すまでの秒数(0 = 手順を省いて、すぐに許可)"
    },
    {
     "id": "lock",
