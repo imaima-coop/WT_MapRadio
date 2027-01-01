@@ -32,7 +32,7 @@ wing:t="redplayers02"
 mission{
 type:t="domination"
 level:t="levels/air_archipelago.bin"
-locName:t="クルーズ飛行 v1.5.0（時間・天候は部屋設定・全飛行場使用可）"
+locName:t="クルーズ飛行 v1.6.0（時間・天候は部屋設定・全飛行場使用可）"
 locDesc:t="敵のいない空を自由に飛ぶミッションです。青軍はすべての飛行場・空母・ヘリパッドから出撃できます"
 gt_mp_tickets:b=no
 scoreLimit:i=100000000
