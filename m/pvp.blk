@@ -52,7 +52,7 @@ type:t="domination"
 level:t="levels/air_archipelago.bin"
 environment:t="Day"
 weather:t="clear"
-locName:t="DCS4YA-style_PvP-mission_v1.0.13"
+locName:t="DCS4YA-style_PvP-mission_v1.0.14"
 gt_mp_tickets:b=no
 scoreLimit:i=100000000
 deathPenaltyMul:r=0.1
@@ -623,29 +623,36 @@ time:r=3
 conditions{}
 actions{
 missionMarkAsRespawnPoint{
-loc_name:t="SVK"
+loc_name:t="SVK 01〜11"
 spawnEffect:b=no
 radius:r=-1
-target:t="BlueBase_APRON_start01"
-target:t="BlueBase_APRON_start02"
-target:t="BlueBase_APRON_start03"
-target:t="BlueBase_APRON_start04"
-target:t="BlueBase_APRON_start05"
-target:t="BlueBase_APRON_start06"
-target:t="BlueBase_APRON_start07"
-target:t="BlueBase_APRON_start08"
-target:t="BlueBase_APRON_start09"
-target:t="BlueBase_APRON_start10"
-target:t="BlueBase_APRON_start11"
-target:t="BlueBase_APRON_start12"
-target:t="BlueBase_APRON_start13"
-target:t="BlueBase_APRON_start14"
-target:t="BlueBase_APRON_start15"
-target:t="BlueBase_APRON_start16"
-target:t="BlueBase_APRON_start17"
-target:t="BlueBase_APRON_start18"
-target:t="BlueBase_APRON_start19"
-target:t="BlueBase_APRON_start20"
+target:t="BlueBase_APRON_rw01"
+team:t="A"
+isStrictSpawn:b=no
+resetStrictSpawnIndex:b=no
+isAirfield:b=yes
+isUnit:b=no
+forceCreate:b=no
+useExisting:b=no
+ignoreTeamsOnReuse:b=no
+isIndividual:b=no
+onlyOnePlayerPerSpawnPoint:b=no
+removeAreas:b=no
+replaceAreas:b=no
+canSpawnOnNeutral:b=no
+showOnMap:b=yes
+tags{
+air:b=yes
+airfield_take_off:b=yes
+airfield_take_off_air_rb:b=yes
+helicopter:b=no
+}
+}
+missionMarkAsRespawnPoint{
+loc_name:t="SVK 12〜20"
+spawnEffect:b=no
+radius:r=-1
+target:t="BlueBase_APRON_rw12"
 team:t="A"
 isStrictSpawn:b=no
 resetStrictSpawnIndex:b=no
@@ -686,11 +693,21 @@ time:r=1.1
 conditions{}
 actions{
 addAirfield{
-runwayStart:t="BlueBase_APRON_start01"
-runwayEnd:t="BlueBase_APRON_end01"
+runwayStart:t="BlueBase_APRON_rw01"
+runwayEnd:t="BlueBase_APRON_re01"
 runwayWidth:r=10
 army:i=0
 spawnPoint:t="BlueBase_APRON_start01"
+spawnPoint:t="BlueBase_APRON_start02"
+spawnPoint:t="BlueBase_APRON_start03"
+spawnPoint:t="BlueBase_APRON_start04"
+spawnPoint:t="BlueBase_APRON_start05"
+spawnPoint:t="BlueBase_APRON_start06"
+spawnPoint:t="BlueBase_APRON_start07"
+spawnPoint:t="BlueBase_APRON_start08"
+spawnPoint:t="BlueBase_APRON_start09"
+spawnPoint:t="BlueBase_APRON_start10"
+spawnPoint:t="BlueBase_APRON_start11"
 }
 }
 else_actions{}
@@ -710,13 +727,6 @@ time:r=1.3
 }
 conditions{}
 actions{
-addAirfield{
-runwayStart:t="BlueBase_APRON_start02"
-runwayEnd:t="BlueBase_APRON_end02"
-runwayWidth:r=10
-army:i=0
-spawnPoint:t="BlueBase_APRON_start02"
-}
 }
 else_actions{}
 }
@@ -735,13 +745,6 @@ time:r=1.3
 }
 conditions{}
 actions{
-addAirfield{
-runwayStart:t="BlueBase_APRON_start03"
-runwayEnd:t="BlueBase_APRON_end03"
-runwayWidth:r=10
-army:i=0
-spawnPoint:t="BlueBase_APRON_start03"
-}
 }
 else_actions{}
 }
@@ -760,13 +763,6 @@ time:r=1.4
 }
 conditions{}
 actions{
-addAirfield{
-runwayStart:t="BlueBase_APRON_start04"
-runwayEnd:t="BlueBase_APRON_end04"
-runwayWidth:r=10
-army:i=0
-spawnPoint:t="BlueBase_APRON_start04"
-}
 }
 else_actions{}
 }
@@ -785,13 +781,6 @@ time:r=1.5
 }
 conditions{}
 actions{
-addAirfield{
-runwayStart:t="BlueBase_APRON_start05"
-runwayEnd:t="BlueBase_APRON_end05"
-runwayWidth:r=10
-army:i=0
-spawnPoint:t="BlueBase_APRON_start05"
-}
 }
 else_actions{}
 }
@@ -810,13 +799,6 @@ time:r=1.6
 }
 conditions{}
 actions{
-addAirfield{
-runwayStart:t="BlueBase_APRON_start06"
-runwayEnd:t="BlueBase_APRON_end06"
-runwayWidth:r=10
-army:i=0
-spawnPoint:t="BlueBase_APRON_start06"
-}
 }
 else_actions{}
 }
@@ -835,13 +817,6 @@ time:r=1.7
 }
 conditions{}
 actions{
-addAirfield{
-runwayStart:t="BlueBase_APRON_start07"
-runwayEnd:t="BlueBase_APRON_end07"
-runwayWidth:r=10
-army:i=0
-spawnPoint:t="BlueBase_APRON_start07"
-}
 }
 else_actions{}
 }
@@ -860,13 +835,6 @@ time:r=1.8
 }
 conditions{}
 actions{
-addAirfield{
-runwayStart:t="BlueBase_APRON_start08"
-runwayEnd:t="BlueBase_APRON_end08"
-runwayWidth:r=10
-army:i=0
-spawnPoint:t="BlueBase_APRON_start08"
-}
 }
 else_actions{}
 }
@@ -885,13 +853,6 @@ time:r=1.9
 }
 conditions{}
 actions{
-addAirfield{
-runwayStart:t="BlueBase_APRON_start09"
-runwayEnd:t="BlueBase_APRON_end09"
-runwayWidth:r=10
-army:i=0
-spawnPoint:t="BlueBase_APRON_start09"
-}
 }
 else_actions{}
 }
@@ -910,13 +871,6 @@ time:r=2
 }
 conditions{}
 actions{
-addAirfield{
-runwayStart:t="BlueBase_APRON_start10"
-runwayEnd:t="BlueBase_APRON_end10"
-runwayWidth:r=10
-army:i=0
-spawnPoint:t="BlueBase_APRON_start10"
-}
 }
 else_actions{}
 }
@@ -935,13 +889,6 @@ time:r=2
 }
 conditions{}
 actions{
-addAirfield{
-runwayStart:t="BlueBase_APRON_start11"
-runwayEnd:t="BlueBase_APRON_end11"
-runwayWidth:r=10
-army:i=0
-spawnPoint:t="BlueBase_APRON_start11"
-}
 }
 else_actions{}
 }
@@ -961,11 +908,19 @@ time:r=2
 conditions{}
 actions{
 addAirfield{
-runwayStart:t="BlueBase_APRON_start12"
-runwayEnd:t="BlueBase_APRON_end12"
+runwayStart:t="BlueBase_APRON_rw12"
+runwayEnd:t="BlueBase_APRON_re12"
 runwayWidth:r=10
 army:i=0
 spawnPoint:t="BlueBase_APRON_start12"
+spawnPoint:t="BlueBase_APRON_start13"
+spawnPoint:t="BlueBase_APRON_start14"
+spawnPoint:t="BlueBase_APRON_start15"
+spawnPoint:t="BlueBase_APRON_start16"
+spawnPoint:t="BlueBase_APRON_start17"
+spawnPoint:t="BlueBase_APRON_start18"
+spawnPoint:t="BlueBase_APRON_start19"
+spawnPoint:t="BlueBase_APRON_start20"
 }
 }
 else_actions{}
@@ -985,13 +940,6 @@ time:r=2
 }
 conditions{}
 actions{
-addAirfield{
-runwayStart:t="BlueBase_APRON_start13"
-runwayEnd:t="BlueBase_APRON_end13"
-runwayWidth:r=10
-army:i=0
-spawnPoint:t="BlueBase_APRON_start13"
-}
 }
 else_actions{}
 }
@@ -1010,13 +958,6 @@ time:r=2
 }
 conditions{}
 actions{
-addAirfield{
-runwayStart:t="BlueBase_APRON_start14"
-runwayEnd:t="BlueBase_APRON_end14"
-runwayWidth:r=10
-army:i=0
-spawnPoint:t="BlueBase_APRON_start14"
-}
 }
 else_actions{}
 }
@@ -1035,13 +976,6 @@ time:r=2
 }
 conditions{}
 actions{
-addAirfield{
-runwayStart:t="BlueBase_APRON_start15"
-runwayEnd:t="BlueBase_APRON_end15"
-runwayWidth:r=10
-army:i=0
-spawnPoint:t="BlueBase_APRON_start15"
-}
 }
 else_actions{}
 }
@@ -1060,13 +994,6 @@ time:r=2
 }
 conditions{}
 actions{
-addAirfield{
-runwayStart:t="BlueBase_APRON_start16"
-runwayEnd:t="BlueBase_APRON_end16"
-runwayWidth:r=10
-army:i=0
-spawnPoint:t="BlueBase_APRON_start16"
-}
 }
 else_actions{}
 }
@@ -1085,13 +1012,6 @@ time:r=2
 }
 conditions{}
 actions{
-addAirfield{
-runwayStart:t="BlueBase_APRON_start17"
-runwayEnd:t="BlueBase_APRON_end17"
-runwayWidth:r=10
-army:i=0
-spawnPoint:t="BlueBase_APRON_start17"
-}
 }
 else_actions{}
 }
@@ -1110,13 +1030,6 @@ time:r=2
 }
 conditions{}
 actions{
-addAirfield{
-runwayStart:t="BlueBase_APRON_start18"
-runwayEnd:t="BlueBase_APRON_end18"
-runwayWidth:r=10
-army:i=0
-spawnPoint:t="BlueBase_APRON_start18"
-}
 }
 else_actions{}
 }
@@ -1135,13 +1048,6 @@ time:r=2
 }
 conditions{}
 actions{
-addAirfield{
-runwayStart:t="BlueBase_APRON_start19"
-runwayEnd:t="BlueBase_APRON_end19"
-runwayWidth:r=10
-army:i=0
-spawnPoint:t="BlueBase_APRON_start19"
-}
 }
 else_actions{}
 }
@@ -1160,13 +1066,6 @@ time:r=2
 }
 conditions{}
 actions{
-addAirfield{
-runwayStart:t="BlueBase_APRON_start20"
-runwayEnd:t="BlueBase_APRON_end20"
-runwayWidth:r=10
-army:i=0
-spawnPoint:t="BlueBase_APRON_start20"
-}
 }
 else_actions{}
 }
@@ -1434,29 +1333,114 @@ time:r=0.11
 conditions{}
 actions{
 missionMarkAsRespawnPoint{
-loc_name:t="THD"
+loc_name:t="THD 01〜09"
 spawnEffect:b=no
 radius:r=-1
-target:t="RedBase_start01"
-target:t="RedBase_start02"
-target:t="RedBase_start03"
-target:t="RedBase_start04"
-target:t="RedBase_start05"
-target:t="RedBase_start06"
-target:t="RedBase_start07"
-target:t="RedBase_start08"
-target:t="RedBase_start09"
-target:t="RedBase_start10"
-target:t="RedBase_start11"
-target:t="RedBase_start12"
-target:t="RedBase_start13"
-target:t="RedBase_start14"
-target:t="RedBase_start15"
+target:t="RedBase_rw01"
+team:t="B"
+isStrictSpawn:b=no
+resetStrictSpawnIndex:b=no
+isAirfield:b=yes
+isUnit:b=no
+forceCreate:b=no
+useExisting:b=no
+ignoreTeamsOnReuse:b=no
+isIndividual:b=no
+onlyOnePlayerPerSpawnPoint:b=no
+removeAreas:b=no
+replaceAreas:b=no
+canSpawnOnNeutral:b=no
+showOnMap:b=yes
+tags{
+air:b=yes
+airfield_take_off:b=yes
+airfield_take_off_air_rb:b=yes
+helicopter:b=no
+}
+}
+missionMarkAsRespawnPoint{
+loc_name:t="THD 10〜15"
+spawnEffect:b=no
+radius:r=-1
+target:t="RedBase_rw10"
+team:t="B"
+isStrictSpawn:b=no
+resetStrictSpawnIndex:b=no
+isAirfield:b=yes
+isUnit:b=no
+forceCreate:b=no
+useExisting:b=no
+ignoreTeamsOnReuse:b=no
+isIndividual:b=no
+onlyOnePlayerPerSpawnPoint:b=no
+removeAreas:b=no
+replaceAreas:b=no
+canSpawnOnNeutral:b=no
+showOnMap:b=yes
+tags{
+air:b=yes
+airfield_take_off:b=yes
+airfield_take_off_air_rb:b=yes
+helicopter:b=no
+}
+}
+missionMarkAsRespawnPoint{
+loc_name:t="THD 16"
+spawnEffect:b=no
+radius:r=-1
 target:t="RedBase_start16"
+team:t="B"
+isStrictSpawn:b=no
+resetStrictSpawnIndex:b=no
+isAirfield:b=yes
+isUnit:b=no
+forceCreate:b=no
+useExisting:b=no
+ignoreTeamsOnReuse:b=no
+isIndividual:b=no
+onlyOnePlayerPerSpawnPoint:b=no
+removeAreas:b=no
+replaceAreas:b=no
+canSpawnOnNeutral:b=no
+showOnMap:b=yes
+tags{
+air:b=yes
+airfield_take_off:b=yes
+airfield_take_off_air_rb:b=yes
+helicopter:b=no
+}
+}
+missionMarkAsRespawnPoint{
+loc_name:t="THD 17〜18"
+spawnEffect:b=no
+radius:r=-1
 target:t="RedBase_start17"
-target:t="RedBase_start18"
-target:t="RedBase_start19"
-target:t="RedBase_start20"
+team:t="B"
+isStrictSpawn:b=no
+resetStrictSpawnIndex:b=no
+isAirfield:b=yes
+isUnit:b=no
+forceCreate:b=no
+useExisting:b=no
+ignoreTeamsOnReuse:b=no
+isIndividual:b=no
+onlyOnePlayerPerSpawnPoint:b=no
+removeAreas:b=no
+replaceAreas:b=no
+canSpawnOnNeutral:b=no
+showOnMap:b=yes
+tags{
+air:b=yes
+airfield_take_off:b=yes
+airfield_take_off_air_rb:b=yes
+helicopter:b=no
+}
+}
+missionMarkAsRespawnPoint{
+loc_name:t="THD 19〜20"
+spawnEffect:b=no
+radius:r=-1
+target:t="RedBase_rw19"
 team:t="B"
 isStrictSpawn:b=no
 resetStrictSpawnIndex:b=no
@@ -1497,11 +1481,19 @@ time:r=0
 conditions{}
 actions{
 addAirfield{
-runwayStart:t="RedBase_start01"
-runwayEnd:t="RedBase_end01"
+runwayStart:t="RedBase_rw01"
+runwayEnd:t="RedBase_re01"
 runwayWidth:r=10
 army:i=0
 spawnPoint:t="RedBase_start01"
+spawnPoint:t="RedBase_start02"
+spawnPoint:t="RedBase_start03"
+spawnPoint:t="RedBase_start04"
+spawnPoint:t="RedBase_start05"
+spawnPoint:t="RedBase_start06"
+spawnPoint:t="RedBase_start07"
+spawnPoint:t="RedBase_start08"
+spawnPoint:t="RedBase_start09"
 }
 }
 else_actions{}
@@ -1521,13 +1513,6 @@ time:r=0
 }
 conditions{}
 actions{
-addAirfield{
-runwayStart:t="RedBase_start02"
-runwayEnd:t="RedBase_end02"
-runwayWidth:r=10
-army:i=0
-spawnPoint:t="RedBase_start02"
-}
 }
 else_actions{}
 }
@@ -1546,13 +1531,6 @@ time:r=0
 }
 conditions{}
 actions{
-addAirfield{
-runwayStart:t="RedBase_start03"
-runwayEnd:t="RedBase_end03"
-runwayWidth:r=10
-army:i=0
-spawnPoint:t="RedBase_start03"
-}
 }
 else_actions{}
 }
@@ -1571,13 +1549,6 @@ time:r=0
 }
 conditions{}
 actions{
-addAirfield{
-runwayStart:t="RedBase_start04"
-runwayEnd:t="RedBase_end04"
-runwayWidth:r=10
-army:i=0
-spawnPoint:t="RedBase_start04"
-}
 }
 else_actions{}
 }
@@ -1596,13 +1567,6 @@ time:r=0
 }
 conditions{}
 actions{
-addAirfield{
-runwayStart:t="RedBase_start05"
-runwayEnd:t="RedBase_end05"
-runwayWidth:r=10
-army:i=0
-spawnPoint:t="RedBase_start05"
-}
 }
 else_actions{}
 }
@@ -1621,13 +1585,6 @@ time:r=0
 }
 conditions{}
 actions{
-addAirfield{
-runwayStart:t="RedBase_start06"
-runwayEnd:t="RedBase_end06"
-runwayWidth:r=10
-army:i=0
-spawnPoint:t="RedBase_start06"
-}
 }
 else_actions{}
 }
@@ -1646,13 +1603,6 @@ time:r=0
 }
 conditions{}
 actions{
-addAirfield{
-runwayStart:t="RedBase_start07"
-runwayEnd:t="RedBase_end07"
-runwayWidth:r=10
-army:i=0
-spawnPoint:t="RedBase_start07"
-}
 }
 else_actions{}
 }
@@ -1671,13 +1621,6 @@ time:r=0
 }
 conditions{}
 actions{
-addAirfield{
-runwayStart:t="RedBase_start08"
-runwayEnd:t="RedBase_end08"
-runwayWidth:r=10
-army:i=0
-spawnPoint:t="RedBase_start08"
-}
 }
 else_actions{}
 }
@@ -1696,13 +1639,6 @@ time:r=0
 }
 conditions{}
 actions{
-addAirfield{
-runwayStart:t="RedBase_start09"
-runwayEnd:t="RedBase_end09"
-runwayWidth:r=10
-army:i=0
-spawnPoint:t="RedBase_start09"
-}
 }
 else_actions{}
 }
@@ -1722,11 +1658,16 @@ time:r=0
 conditions{}
 actions{
 addAirfield{
-runwayStart:t="RedBase_start10"
-runwayEnd:t="RedBase_end10"
+runwayStart:t="RedBase_rw10"
+runwayEnd:t="RedBase_re10"
 runwayWidth:r=10
 army:i=0
 spawnPoint:t="RedBase_start10"
+spawnPoint:t="RedBase_start11"
+spawnPoint:t="RedBase_start12"
+spawnPoint:t="RedBase_start13"
+spawnPoint:t="RedBase_start14"
+spawnPoint:t="RedBase_start15"
 }
 }
 else_actions{}
@@ -1746,13 +1687,6 @@ time:r=0
 }
 conditions{}
 actions{
-addAirfield{
-runwayStart:t="RedBase_start11"
-runwayEnd:t="RedBase_end11"
-runwayWidth:r=10
-army:i=0
-spawnPoint:t="RedBase_start11"
-}
 }
 else_actions{}
 }
@@ -1771,13 +1705,6 @@ time:r=0
 }
 conditions{}
 actions{
-addAirfield{
-runwayStart:t="RedBase_start12"
-runwayEnd:t="RedBase_end12"
-runwayWidth:r=10
-army:i=0
-spawnPoint:t="RedBase_start12"
-}
 }
 else_actions{}
 }
@@ -1796,13 +1723,6 @@ time:r=0
 }
 conditions{}
 actions{
-addAirfield{
-runwayStart:t="RedBase_start13"
-runwayEnd:t="RedBase_end13"
-runwayWidth:r=10
-army:i=0
-spawnPoint:t="RedBase_start13"
-}
 }
 else_actions{}
 }
@@ -1821,13 +1741,6 @@ time:r=0
 }
 conditions{}
 actions{
-addAirfield{
-runwayStart:t="RedBase_start14"
-runwayEnd:t="RedBase_end14"
-runwayWidth:r=10
-army:i=0
-spawnPoint:t="RedBase_start14"
-}
 }
 else_actions{}
 }
@@ -1846,13 +1759,6 @@ time:r=0
 }
 conditions{}
 actions{
-addAirfield{
-runwayStart:t="RedBase_start15"
-runwayEnd:t="RedBase_end15"
-runwayWidth:r=10
-army:i=0
-spawnPoint:t="RedBase_start15"
-}
 }
 else_actions{}
 }
@@ -1902,6 +1808,7 @@ runwayEnd:t="RedBase_end17"
 runwayWidth:r=10
 army:i=0
 spawnPoint:t="RedBase_start17"
+spawnPoint:t="RedBase_start18"
 }
 }
 else_actions{}
@@ -1921,13 +1828,6 @@ time:r=0
 }
 conditions{}
 actions{
-addAirfield{
-runwayStart:t="RedBase_start18"
-runwayEnd:t="RedBase_end18"
-runwayWidth:r=10
-army:i=0
-spawnPoint:t="RedBase_start18"
-}
 }
 else_actions{}
 }
@@ -1947,11 +1847,12 @@ time:r=0
 conditions{}
 actions{
 addAirfield{
-runwayStart:t="RedBase_start19"
-runwayEnd:t="RedBase_end19"
+runwayStart:t="RedBase_rw19"
+runwayEnd:t="RedBase_re19"
 runwayWidth:r=10
 army:i=0
 spawnPoint:t="RedBase_start19"
+spawnPoint:t="RedBase_start20"
 }
 }
 else_actions{}
@@ -1971,13 +1872,6 @@ time:r=0
 }
 conditions{}
 actions{
-addAirfield{
-runwayStart:t="RedBase_start20"
-runwayEnd:t="RedBase_end20"
-runwayWidth:r=10
-army:i=0
-spawnPoint:t="RedBase_start20"
-}
 }
 else_actions{}
 }
@@ -2310,11 +2204,15 @@ time:r=0
 conditions{}
 actions{
 addAirfield{
-runwayStart:t="B_start01"
-runwayEnd:t="B_end01"
+runwayStart:t="B_rw01"
+runwayEnd:t="B_re01"
 runwayWidth:r=10
 army:i=0
 spawnPoint:t="B_start01"
+spawnPoint:t="B_start02"
+spawnPoint:t="B_start03"
+spawnPoint:t="B_start04"
+spawnPoint:t="B_start05"
 }
 }
 else_actions{}
@@ -2334,13 +2232,6 @@ time:r=0
 }
 conditions{}
 actions{
-addAirfield{
-runwayStart:t="B_start02"
-runwayEnd:t="B_end02"
-runwayWidth:r=10
-army:i=0
-spawnPoint:t="B_start02"
-}
 }
 else_actions{}
 }
@@ -2359,13 +2250,6 @@ time:r=0
 }
 conditions{}
 actions{
-addAirfield{
-runwayStart:t="B_start03"
-runwayEnd:t="B_end03"
-runwayWidth:r=10
-army:i=0
-spawnPoint:t="B_start03"
-}
 }
 else_actions{}
 }
@@ -2384,13 +2268,6 @@ time:r=0
 }
 conditions{}
 actions{
-addAirfield{
-runwayStart:t="B_start04"
-runwayEnd:t="B_end04"
-runwayWidth:r=10
-army:i=0
-spawnPoint:t="B_start04"
-}
 }
 else_actions{}
 }
@@ -2409,13 +2286,6 @@ time:r=0
 }
 conditions{}
 actions{
-addAirfield{
-runwayStart:t="B_start05"
-runwayEnd:t="B_end05"
-runwayWidth:r=10
-army:i=0
-spawnPoint:t="B_start05"
-}
 }
 else_actions{}
 }
@@ -2439,11 +2309,7 @@ missionMarkAsRespawnPoint{
 loc_name:t="DRL"
 spawnEffect:b=no
 radius:r=-1
-target:t="B_start01"
-target:t="B_start02"
-target:t="B_start03"
-target:t="B_start04"
-target:t="B_start05"
+target:t="B_rw01"
 team:t="A"
 isStrictSpawn:b=no
 resetStrictSpawnIndex:b=no
@@ -2537,11 +2403,7 @@ missionMarkAsRespawnPoint{
 loc_name:t="DRL"
 spawnEffect:b=no
 radius:r=-1
-target:t="B_start01"
-target:t="B_start02"
-target:t="B_start03"
-target:t="B_start04"
-target:t="B_start05"
+target:t="B_rw01"
 team:t="B"
 isStrictSpawn:b=no
 resetStrictSpawnIndex:b=no
@@ -4006,11 +3868,14 @@ time:r=0
 conditions{}
 actions{
 addAirfield{
-runwayStart:t="B2_start01"
-runwayEnd:t="B2_end01"
+runwayStart:t="B2_rw01"
+runwayEnd:t="B2_re01"
 runwayWidth:r=10
 army:i=0
 spawnPoint:t="B2_start01"
+spawnPoint:t="B2_start02"
+spawnPoint:t="B2_start03"
+spawnPoint:t="B2_start04"
 }
 }
 else_actions{}
@@ -4030,13 +3895,6 @@ time:r=0
 }
 conditions{}
 actions{
-addAirfield{
-runwayStart:t="B2_start02"
-runwayEnd:t="B2_end02"
-runwayWidth:r=10
-army:i=0
-spawnPoint:t="B2_start02"
-}
 }
 else_actions{}
 }
@@ -4055,13 +3913,6 @@ time:r=0
 }
 conditions{}
 actions{
-addAirfield{
-runwayStart:t="B2_start03"
-runwayEnd:t="B2_end03"
-runwayWidth:r=10
-army:i=0
-spawnPoint:t="B2_start03"
-}
 }
 else_actions{}
 }
@@ -4080,13 +3931,6 @@ time:r=0
 }
 conditions{}
 actions{
-addAirfield{
-runwayStart:t="B2_start04"
-runwayEnd:t="B2_end04"
-runwayWidth:r=10
-army:i=0
-spawnPoint:t="B2_start04"
-}
 }
 else_actions{}
 }
@@ -4110,10 +3954,7 @@ missionMarkAsRespawnPoint{
 loc_name:t="STP"
 spawnEffect:b=no
 radius:r=-1
-target:t="B2_start01"
-target:t="B2_start02"
-target:t="B2_start03"
-target:t="B2_start04"
+target:t="B2_rw01"
 team:t="A"
 isStrictSpawn:b=no
 resetStrictSpawnIndex:b=no
@@ -4191,10 +4032,7 @@ missionMarkAsRespawnPoint{
 loc_name:t="STP"
 spawnEffect:b=no
 radius:r=-1
-target:t="B2_start01"
-target:t="B2_start02"
-target:t="B2_start03"
-target:t="B2_start04"
+target:t="B2_rw01"
 team:t="B"
 isStrictSpawn:b=no
 resetStrictSpawnIndex:b=no
@@ -5451,11 +5289,14 @@ time:r=0
 conditions{}
 actions{
 addAirfield{
-runwayStart:t="C_start01"
-runwayEnd:t="C_end01"
+runwayStart:t="C_rw01"
+runwayEnd:t="C_re01"
 runwayWidth:r=10
 army:i=0
 spawnPoint:t="C_start01"
+spawnPoint:t="C_start02"
+spawnPoint:t="C_start05"
+spawnPoint:t="C_start06"
 }
 }
 else_actions{}
@@ -5475,13 +5316,6 @@ time:r=0
 }
 conditions{}
 actions{
-addAirfield{
-runwayStart:t="C_start02"
-runwayEnd:t="C_end02"
-runwayWidth:r=10
-army:i=0
-spawnPoint:t="C_start02"
-}
 }
 else_actions{}
 }
@@ -5501,11 +5335,12 @@ time:r=0
 conditions{}
 actions{
 addAirfield{
-runwayStart:t="C_start03"
-runwayEnd:t="C_end03"
+runwayStart:t="C_rw03"
+runwayEnd:t="C_re03"
 runwayWidth:r=10
 army:i=0
 spawnPoint:t="C_start03"
+spawnPoint:t="C_start04"
 }
 }
 else_actions{}
@@ -5525,13 +5360,6 @@ time:r=0
 }
 conditions{}
 actions{
-addAirfield{
-runwayStart:t="C_start04"
-runwayEnd:t="C_end04"
-runwayWidth:r=10
-army:i=0
-spawnPoint:t="C_start04"
-}
 }
 else_actions{}
 }
@@ -5550,13 +5378,6 @@ time:r=0
 }
 conditions{}
 actions{
-addAirfield{
-runwayStart:t="C_start05"
-runwayEnd:t="C_end05"
-runwayWidth:r=10
-army:i=0
-spawnPoint:t="C_start05"
-}
 }
 else_actions{}
 }
@@ -5575,13 +5396,6 @@ time:r=0
 }
 conditions{}
 actions{
-addAirfield{
-runwayStart:t="C_start06"
-runwayEnd:t="C_end06"
-runwayWidth:r=10
-army:i=0
-spawnPoint:t="C_start06"
-}
 }
 else_actions{}
 }
@@ -5602,15 +5416,36 @@ time:r=0.11
 conditions{}
 actions{
 missionMarkAsRespawnPoint{
-loc_name:t="SUO"
+loc_name:t="SUO 01・02・05・06"
 spawnEffect:b=no
 radius:r=-1
-target:t="C_start01"
-target:t="C_start02"
-target:t="C_start03"
-target:t="C_start04"
-target:t="C_start05"
-target:t="C_start06"
+target:t="C_rw01"
+team:t="A"
+isStrictSpawn:b=no
+resetStrictSpawnIndex:b=no
+isAirfield:b=yes
+isUnit:b=no
+forceCreate:b=no
+useExisting:b=no
+ignoreTeamsOnReuse:b=no
+isIndividual:b=no
+onlyOnePlayerPerSpawnPoint:b=no
+removeAreas:b=no
+replaceAreas:b=no
+canSpawnOnNeutral:b=no
+showOnMap:b=yes
+tags{
+air:b=yes
+airfield_take_off:b=yes
+airfield_take_off_air_rb:b=yes
+helicopter:b=no
+}
+}
+missionMarkAsRespawnPoint{
+loc_name:t="SUO 03〜04"
+spawnEffect:b=no
+radius:r=-1
+target:t="C_rw03"
 team:t="A"
 isStrictSpawn:b=no
 resetStrictSpawnIndex:b=no
@@ -5685,15 +5520,36 @@ time:r=0.11
 conditions{}
 actions{
 missionMarkAsRespawnPoint{
-loc_name:t="SUO"
+loc_name:t="SUO 01・02・05・06"
 spawnEffect:b=no
 radius:r=-1
-target:t="C_start01"
-target:t="C_start02"
-target:t="C_start03"
-target:t="C_start04"
-target:t="C_start05"
-target:t="C_start06"
+target:t="C_rw01"
+team:t="B"
+isStrictSpawn:b=no
+resetStrictSpawnIndex:b=no
+isAirfield:b=yes
+isUnit:b=no
+forceCreate:b=no
+useExisting:b=no
+ignoreTeamsOnReuse:b=no
+isIndividual:b=no
+onlyOnePlayerPerSpawnPoint:b=no
+removeAreas:b=no
+replaceAreas:b=no
+canSpawnOnNeutral:b=no
+showOnMap:b=yes
+tags{
+air:b=yes
+airfield_take_off:b=yes
+airfield_take_off_air_rb:b=yes
+helicopter:b=no
+}
+}
+missionMarkAsRespawnPoint{
+loc_name:t="SUO 03〜04"
+spawnEffect:b=no
+radius:r=-1
+target:t="C_rw03"
 team:t="B"
 isStrictSpawn:b=no
 resetStrictSpawnIndex:b=no
@@ -7198,11 +7054,14 @@ time:r=0
 conditions{}
 actions{
 addAirfield{
-runwayStart:t="C2_start01"
-runwayEnd:t="C2_end01"
+runwayStart:t="C2_rw01"
+runwayEnd:t="C2_re01"
 runwayWidth:r=10
 army:i=0
 spawnPoint:t="C2_start01"
+spawnPoint:t="C2_start02"
+spawnPoint:t="C2_start03"
+spawnPoint:t="C2_start04"
 }
 }
 else_actions{}
@@ -7222,13 +7081,6 @@ time:r=0
 }
 conditions{}
 actions{
-addAirfield{
-runwayStart:t="C2_start02"
-runwayEnd:t="C2_end02"
-runwayWidth:r=10
-army:i=0
-spawnPoint:t="C2_start02"
-}
 }
 else_actions{}
 }
@@ -7247,13 +7099,6 @@ time:r=0
 }
 conditions{}
 actions{
-addAirfield{
-runwayStart:t="C2_start03"
-runwayEnd:t="C2_end03"
-runwayWidth:r=10
-army:i=0
-spawnPoint:t="C2_start03"
-}
 }
 else_actions{}
 }
@@ -7272,13 +7117,6 @@ time:r=0
 }
 conditions{}
 actions{
-addAirfield{
-runwayStart:t="C2_start04"
-runwayEnd:t="C2_end04"
-runwayWidth:r=10
-army:i=0
-spawnPoint:t="C2_start04"
-}
 }
 else_actions{}
 }
@@ -7302,10 +7140,7 @@ missionMarkAsRespawnPoint{
 loc_name:t="RVH"
 spawnEffect:b=no
 radius:r=-1
-target:t="C2_start01"
-target:t="C2_start02"
-target:t="C2_start03"
-target:t="C2_start04"
+target:t="C2_rw01"
 team:t="A"
 isStrictSpawn:b=no
 resetStrictSpawnIndex:b=no
@@ -7431,10 +7266,7 @@ missionMarkAsRespawnPoint{
 loc_name:t="RVH"
 spawnEffect:b=no
 radius:r=-1
-target:t="C2_start01"
-target:t="C2_start02"
-target:t="C2_start03"
-target:t="C2_start04"
+target:t="C2_rw01"
 team:t="B"
 isStrictSpawn:b=no
 resetStrictSpawnIndex:b=no
@@ -19805,7 +19637,19 @@ props{}
 }
 B_start01{
 type:t="Sphere"
-tm:m=[[17.4039, 0, 9.85399] [0, 20, 0] [-9.85399, 0, 17.4039] [43903, 354.541, -55076.4]]
+tm:m=[[5.5111, 0, 19.2256] [0, 20, 0] [-19.2256, 0, 5.5111] [43903, 354.541, -55076.4]]
+objLayer:i=0
+props{}
+}
+B_rw01{
+type:t="Sphere"
+tm:m=[[20, 0, 0] [0, 20, 0] [0, 0, 20] [44562.6, 354.541, -54261.0]]
+objLayer:i=0
+props{}
+}
+B_re01{
+type:t="Sphere"
+tm:m=[[20, 0, 0] [0, 20, 0] [0, 0, 20] [46087.7, 354.541, -56609.2]]
 objLayer:i=0
 props{}
 }
@@ -19817,7 +19661,7 @@ props{}
 }
 B_start02{
 type:t="Sphere"
-tm:m=[[17.4039, 0, 9.85399] [0, 20, 0] [-9.85399, 0, 17.4039] [43866.6, 359.479, -55062]]
+tm:m=[[5.5113, 0, 19.2256] [0, 20, 0] [-19.2256, 0, 5.5113] [43866.6, 359.479, -55062]]
 objLayer:i=0
 props{}
 }
@@ -19829,7 +19673,7 @@ props{}
 }
 B_start03{
 type:t="Sphere"
-tm:m=[[17.4039, 0, 9.85399] [0, 20, 0] [-9.85399, 0, 17.4039] [43917.4, 353.466, -54939.3]]
+tm:m=[[5.5122, 0, 19.2253] [0, 20, 0] [-19.2253, 0, 5.5122] [43917.4, 353.466, -54939.3]]
 objLayer:i=0
 props{}
 }
@@ -19841,7 +19685,7 @@ props{}
 }
 B_start04{
 type:t="Sphere"
-tm:m=[[17.4039, 0, 9.85399] [0, 20, 0] [-9.85399, 0, 17.4039] [43880.9, 356.823, -54928.6]]
+tm:m=[[5.5122, 0, 19.2253] [0, 20, 0] [-19.2253, 0, 5.5122] [43880.9, 356.823, -54928.6]]
 objLayer:i=0
 props{}
 }
@@ -19853,7 +19697,7 @@ props{}
 }
 B_start05{
 type:t="Sphere"
-tm:m=[[16.0207, 0, -11.9724] [0, 20, 0] [11.9724, 0, 16.0207] [43844.5, 356.066, -54918.1]]
+tm:m=[[5.5111, 0, 19.2257] [0, 20, 0] [-19.2257, 0, 5.5111] [43844.5, 356.066, -54918.1]]
 objLayer:i=0
 props{}
 }
@@ -19901,7 +19745,19 @@ props{}
 }
 B2_start01{
 type:t="Sphere"
-tm:m=[[14.2283, 0, -14.0553] [0, 20, 0] [14.0553, 0, 14.2283] [-27196.4, 601.902, -3915.5]]
+tm:m=[[12.5256, 0, -15.5918] [0, 20, 0] [15.5918, 0, 12.5256] [-27196.4, 601.902, -3915.5]]
+objLayer:i=0
+props{}
+}
+B2_rw01{
+type:t="Sphere"
+tm:m=[[20, 0, 0] [0, 20, 0] [0, 0, 20] [-26992.2, 601.902, -4871.6]]
+objLayer:i=0
+props{}
+}
+B2_re01{
+type:t="Sphere"
+tm:m=[[20, 0, 0] [0, 20, 0] [0, 0, 20] [-29790.0, 601.902, -4759.4]]
 objLayer:i=0
 props{}
 }
@@ -19913,7 +19769,7 @@ props{}
 }
 B2_start02{
 type:t="Sphere"
-tm:m=[[14.2283, 0, -14.0553] [0, 20, 0] [14.0553, 0, 14.2283] [-27163.4, 601.902, -3890.2]]
+tm:m=[[12.4404, 0, -15.6599] [0, 20, 0] [15.6599, 0, 12.4404] [-27163.4, 601.902, -3890.2]]
 objLayer:i=0
 props{}
 }
@@ -19925,7 +19781,7 @@ props{}
 }
 B2_start03{
 type:t="Sphere"
-tm:m=[[14.2283, 0, -14.0553] [0, 20, 0] [14.0553, 0, 14.2283] [-27136.9, 601.902, -3868.7]]
+tm:m=[[12.5055, 0, -15.6079] [0, 20, 0] [15.6079, 0, 12.5055] [-27136.9, 601.902, -3868.7]]
 objLayer:i=0
 props{}
 }
@@ -19937,7 +19793,7 @@ props{}
 }
 B2_start04{
 type:t="Sphere"
-tm:m=[[13.0597, 0, -15.1473] [0, 20, 0] [15.1473, 0, 13.0597] [-27111.2, 601.902, -3846]]
+tm:m=[[12.4348, 0, -15.6644] [0, 20, 0] [15.6644, 0, 12.4348] [-27111.2, 601.902, -3846]]
 objLayer:i=0
 props{}
 }
@@ -19985,7 +19841,19 @@ props{}
 }
 C_start01{
 type:t="Sphere"
-tm:m=[[6.87233, 0, 18.7821] [0, 20, 0] [-18.7821, 0, 6.87233] [74467.2, 301.902, -6785.5]]
+tm:m=[[-18.0361, 0, 8.6426] [0, 20, 0] [-8.6426, 0, -18.0361] [74467.2, 301.902, -6785.5]]
+objLayer:i=0
+props{}
+}
+C_rw01{
+type:t="Sphere"
+tm:m=[[20, 0, 0] [0, 20, 0] [0, 0, 20] [73915.3, 301.902, -5912.9]]
+objLayer:i=0
+props{}
+}
+C_re01{
+type:t="Sphere"
+tm:m=[[20, 0, 0] [0, 20, 0] [0, 0, 20] [76485.1, 301.902, -4801.0]]
 objLayer:i=0
 props{}
 }
@@ -19997,7 +19865,7 @@ props{}
 }
 C_start02{
 type:t="Sphere"
-tm:m=[[6.87233, 0, 18.7821] [0, 20, 0] [-18.7821, 0, 6.87233] [74493.6, 301.902, -6730.5]]
+tm:m=[[-18.0361, 0, 8.6426] [0, 20, 0] [-8.6426, 0, -18.0361] [74493.6, 301.902, -6730.5]]
 objLayer:i=0
 props{}
 }
@@ -20009,7 +19877,19 @@ props{}
 }
 C_start03{
 type:t="Sphere"
-tm:m=[[6.87233, 0, 18.7821] [0, 20, 0] [-18.7821, 0, 6.87233] [74374.2, 301.902, -6742.3]]
+tm:m=[[18.0365, 0, -8.6419] [0, 20, 0] [8.6419, 0, 18.0365] [74374.2, 301.902, -6742.3]]
+objLayer:i=0
+props{}
+}
+C_rw03{
+type:t="Sphere"
+tm:m=[[20, 0, 0] [0, 20, 0] [0, 0, 20] [74955.4, 301.902, -7553.8]]
+objLayer:i=0
+props{}
+}
+C_re03{
+type:t="Sphere"
+tm:m=[[20, 0, 0] [0, 20, 0] [0, 0, 20] [72385.6, 301.902, -8665.7]]
 objLayer:i=0
 props{}
 }
@@ -20021,7 +19901,7 @@ props{}
 }
 C_start04{
 type:t="Sphere"
-tm:m=[[6.87233, 0, 18.7821] [0, 20, 0] [-18.7821, 0, 6.87233] [74403.5, 301.902, -6681.2]]
+tm:m=[[18.0361, 0, -8.6426] [0, 20, 0] [8.6426, 0, 18.0361] [74403.5, 301.902, -6681.2]]
 objLayer:i=0
 props{}
 }
@@ -20033,7 +19913,7 @@ props{}
 }
 C_start05{
 type:t="Sphere"
-tm:m=[[19.9603, 0, 1.26036] [0, 20, 0] [-1.26036, 0, 19.9603] [74529, 300.266, -6693.7]]
+tm:m=[[-18.0362, 0, 8.6427] [0, 20, 0] [-8.6427, 0, -18.0362] [74529, 300.266, -6693.7]]
 objLayer:i=0
 props{}
 }
@@ -20045,7 +19925,7 @@ props{}
 }
 C_start06{
 type:t="Sphere"
-tm:m=[[19.9603, 0, 1.26036] [0, 20, 0] [-1.26036, 0, 19.9603] [74552.9, 300.849, -6643.6]]
+tm:m=[[-18.0366, 0, 8.6419] [0, 20, 0] [-8.6419, 0, -18.0366] [74552.9, 300.849, -6643.6]]
 objLayer:i=0
 props{}
 }
@@ -20093,7 +19973,19 @@ props{}
 }
 C2_start01{
 type:t="Sphere"
-tm:m=[[14.2283, 0, -14.0553] [0, 20, 0] [14.0553, 0, 14.2283] [31992.8, 630.006, 32250.2]]
+tm:m=[[-12.8144, 0, 15.3553] [0, 20, 0] [-15.3553, 0, -12.8144] [31992.8, 630.006, 32250.2]]
+objLayer:i=0
+props{}
+}
+C2_rw01{
+type:t="Sphere"
+tm:m=[[20, 0, 0] [0, 20, 0] [0, 0, 20] [31853.4, 630.006, 33273.2]]
+objLayer:i=0
+props{}
+}
+C2_re01{
+type:t="Sphere"
+tm:m=[[20, 0, 0] [0, 20, 0] [0, 0, 20] [34652.8, 630.006, 33216.8]]
 objLayer:i=0
 props{}
 }
@@ -20105,7 +19997,7 @@ props{}
 }
 C2_start02{
 type:t="Sphere"
-tm:m=[[14.2283, 0, -14.0553] [0, 20, 0] [14.0553, 0, 14.2283] [32035, 630.006, 32285.4]]
+tm:m=[[-12.8144, 0, 15.3553] [0, 20, 0] [-15.3553, 0, -12.8144] [32035, 630.006, 32285.4]]
 objLayer:i=0
 props{}
 }
@@ -20117,7 +20009,7 @@ props{}
 }
 C2_start03{
 type:t="Sphere"
-tm:m=[[14.2283, 0, -14.0553] [0, 20, 0] [14.0553, 0, 14.2283] [32077.2, 630.006, 32320.7]]
+tm:m=[[-12.8144, 0, 15.3553] [0, 20, 0] [-15.3553, 0, -12.8144] [32077.2, 630.006, 32320.7]]
 objLayer:i=0
 props{}
 }
@@ -20129,7 +20021,7 @@ props{}
 }
 C2_start04{
 type:t="Sphere"
-tm:m=[[13.0597, 0, -15.1473] [0, 20, 0] [15.1473, 0, 13.0597] [32119.5, 630.006, 32355.9]]
+tm:m=[[-12.8144, 0, 15.3553] [0, 20, 0] [-15.3553, 0, -12.8144] [32119.5, 630.006, 32355.9]]
 objLayer:i=0
 props{}
 }
@@ -20375,61 +20267,73 @@ props{}
 }
 BlueBase_APRON_start01{
 type:t="Sphere"
-tm:m=[[40, 0, 0] [0, 40, 0] [0, 0, 40] [-107746, 198.069, -110122]]
+tm:m=[[-24.1249, 0, 31.9059] [0, 40, 0] [-31.9059, 0, -24.1249] [-107746, 198.069, -110122]]
+objLayer:i=0
+props{}
+}
+BlueBase_APRON_rw01{
+type:t="Sphere"
+tm:m=[[20, 0, 0] [0, 20, 0] [0, 0, 20] [-107830.9, 198.069, -109016.6]]
+objLayer:i=0
+props{}
+}
+BlueBase_APRON_re01{
+type:t="Sphere"
+tm:m=[[20, 0, 0] [0, 20, 0] [0, 0, 20] [-105037.4, 198.069, -109207.4]]
 objLayer:i=0
 props{}
 }
 BlueBase_APRON_start02{
 type:t="Sphere"
-tm:m=[[40, 0, 0] [0, 40, 0] [0, 0, 40] [-107679, 198.069, -110071]]
+tm:m=[[-24.1249, 0, 31.9059] [0, 40, 0] [-31.9059, 0, -24.1249] [-107679, 198.069, -110071]]
 objLayer:i=0
 props{}
 }
 BlueBase_APRON_start03{
 type:t="Sphere"
-tm:m=[[40, 0, 0] [0, 40, 0] [0, 0, 40] [-107611, 198.069, -110020]]
+tm:m=[[-24.1249, 0, 31.9059] [0, 40, 0] [-31.9059, 0, -24.1249] [-107611, 198.069, -110020]]
 objLayer:i=0
 props{}
 }
 BlueBase_APRON_start04{
 type:t="Sphere"
-tm:m=[[40, 0, 0] [0, 40, 0] [0, 0, 40] [-107543, 198.069, -109969]]
+tm:m=[[-24.1249, 0, 31.9059] [0, 40, 0] [-31.9059, 0, -24.1249] [-107543, 198.069, -109969]]
 objLayer:i=0
 props{}
 }
 BlueBase_APRON_start05{
 type:t="Sphere"
-tm:m=[[40, 0, 0] [0, 40, 0] [0, 0, 40] [-107476, 198.069, -109918]]
+tm:m=[[-24.1249, 0, 31.9059] [0, 40, 0] [-31.9059, 0, -24.1249] [-107476, 198.069, -109918]]
 objLayer:i=0
 props{}
 }
 BlueBase_APRON_start06{
 type:t="Sphere"
-tm:m=[[40, 0, 0] [0, 40, 0] [0, 0, 40] [-107408, 198.069, -109867]]
+tm:m=[[-24.1249, 0, 31.9059] [0, 40, 0] [-31.9059, 0, -24.1249] [-107408, 198.069, -109867]]
 objLayer:i=0
 props{}
 }
 BlueBase_APRON_start07{
 type:t="Sphere"
-tm:m=[[40, 0, 0] [0, 40, 0] [0, 0, 40] [-107340, 198.069, -109816]]
+tm:m=[[-24.1365, 0, 31.8972] [0, 40, 0] [-31.8972, 0, -24.1365] [-107340, 198.069, -109816]]
 objLayer:i=0
 props{}
 }
 BlueBase_APRON_start08{
 type:t="Sphere"
-tm:m=[[40, 0, 0] [0, 40, 0] [0, 0, 40] [-107273, 198.07, -109764]]
+tm:m=[[-24.1336, 0, 31.8993] [0, 40, 0] [-31.8993, 0, -24.1336] [-107273, 198.07, -109764]]
 objLayer:i=0
 props{}
 }
 BlueBase_APRON_start09{
 type:t="Sphere"
-tm:m=[[40, 0, 0] [0, 40, 0] [0, 0, 40] [-107205, 198.069, -109714]]
+tm:m=[[-24.1249, 0, 31.9059] [0, 40, 0] [-31.9059, 0, -24.1249] [-107205, 198.069, -109714]]
 objLayer:i=0
 props{}
 }
 BlueBase_APRON_start10{
 type:t="Sphere"
-tm:m=[[40, 0, 0] [0, 40, 0] [0, 0, 40] [-107138, 198.069, -109662]]
+tm:m=[[-24.1336, 0, 31.8993] [0, 40, 0] [-31.8993, 0, -24.1336] [-107138, 198.069, -109662]]
 objLayer:i=0
 props{}
 }
@@ -20495,37 +20399,49 @@ props{}
 }
 RedBase_start01{
 type:t="Sphere"
-tm:m=[[-12.0397, 0, -15.9701] [0, 20, 0] [15.9701, 0, -12.0397] [102268.40, 433, 77472.80]]
+tm:m=[[3.4728, 0, 19.6961] [0, 20, 0] [-19.6961, 0, 3.4728] [102268.40, 433, 77472.80]]
+objLayer:i=0
+props{}
+}
+RedBase_rw01{
+type:t="Sphere"
+tm:m=[[20, 0, 0] [0, 20, 0] [0, 0, 20] [102823.3, 433, 78408.4]]
+objLayer:i=0
+props{}
+}
+RedBase_re01{
+type:t="Sphere"
+tm:m=[[20, 0, 0] [0, 20, 0] [0, 0, 20] [104585.4, 433, 76232.4]]
 objLayer:i=0
 props{}
 }
 RedBase_start02{
 type:t="Sphere"
-tm:m=[[-12.0397, 0, -15.9701] [0, 20, 0] [15.9701, 0, -12.0397] [102331.40, 433, 77461.60]]
+tm:m=[[3.4727, 0, 19.6962] [0, 20, 0] [-19.6962, 0, 3.4727] [102331.40, 433, 77461.60]]
 objLayer:i=0
 props{}
 }
 RedBase_start03{
 type:t="Sphere"
-tm:m=[[-12.0397, 0, -15.9701] [0, 20, 0] [15.9701, 0, -12.0397] [102404.40, 433, 77448.80]]
+tm:m=[[3.4727, 0, 19.6962] [0, 20, 0] [-19.6962, 0, 3.4727] [102404.40, 433, 77448.80]]
 objLayer:i=0
 props{}
 }
 RedBase_start04{
 type:t="Sphere"
-tm:m=[[-12.0397, 0, -15.9701] [0, 20, 0] [15.9701, 0, -12.0397] [102267.40, 433, 77617.70]]
+tm:m=[[3.4727, 0, 19.6962] [0, 20, 0] [-19.6962, 0, 3.4727] [102267.40, 433, 77617.70]]
 objLayer:i=0
 props{}
 }
 RedBase_start05{
 type:t="Sphere"
-tm:m=[[-12.0397, 0, -15.9701] [0, 20, 0] [15.9701, 0, -12.0397] [102346.40, 433, 77603.70]]
+tm:m=[[3.4727, 0, 19.6962] [0, 20, 0] [-19.6962, 0, 3.4727] [102346.40, 433, 77603.70]]
 objLayer:i=0
 props{}
 }
 RedBase_start06{
 type:t="Sphere"
-tm:m=[[-12.0397, 0, -15.9701] [0, 20, 0] [15.9701, 0, -12.0397] [102428.40, 433, 77589.20]]
+tm:m=[[3.4815, 0, 19.6946] [0, 20, 0] [-19.6946, 0, 3.4815] [102428.40, 433, 77589.20]]
 objLayer:i=0
 props{}
 }
@@ -20867,7 +20783,7 @@ props{}
 }
 BlueBase_APRON_start11{
 type:t="Sphere"
-tm:m=[[40, 0, 0] [0, 40, 0] [0, 0, 40] [-107070, 198.069, -109611]]
+tm:m=[[-24.1336, 0, 31.8993] [0, 40, 0] [-31.8993, 0, -24.1336] [-107070, 198.069, -109611]]
 objLayer:i=0
 props{}
 }
@@ -20879,7 +20795,19 @@ props{}
 }
 BlueBase_APRON_start12{
 type:t="Sphere"
-tm:m=[[40, 0, 0] [0, 40, 0] [0, 0, 40] [-106892, 198.069, -109787]]
+tm:m=[[-39.9213, 0, -2.5087] [0, 40, 0] [2.5087, 0, -39.9213] [-106892, 198.069, -109787]]
+objLayer:i=0
+props{}
+}
+BlueBase_APRON_rw12{
+type:t="Sphere"
+tm:m=[[20, 0, 0] [0, 20, 0] [0, 0, 20] [-107417.5, 198.069, -109840.3]]
+objLayer:i=0
+props{}
+}
+BlueBase_APRON_re12{
+type:t="Sphere"
+tm:m=[[20, 0, 0] [0, 20, 0] [0, 0, 20] [-105787.5, 198.069, -107563.7]]
 objLayer:i=0
 props{}
 }
@@ -20891,7 +20819,7 @@ props{}
 }
 BlueBase_APRON_start13{
 type:t="Sphere"
-tm:m=[[40, 0, 0] [0, 40, 0] [0, 0, 40] [-106841, 198.069, -109854]]
+tm:m=[[-39.9031, 0, -2.7827] [0, 40, 0] [2.7827, 0, -39.9031] [-106841, 198.069, -109854]]
 objLayer:i=0
 props{}
 }
@@ -20903,7 +20831,7 @@ props{}
 }
 BlueBase_APRON_start14{
 type:t="Sphere"
-tm:m=[[40, 0, 0] [0, 40, 0] [0, 0, 40] [-106791, 198.069, -109920]]
+tm:m=[[-39.8775, 0, -3.1276] [0, 40, 0] [3.1276, 0, -39.8775] [-106791, 198.069, -109920]]
 objLayer:i=0
 props{}
 }
@@ -20915,7 +20843,7 @@ props{}
 }
 BlueBase_APRON_start15{
 type:t="Sphere"
-tm:m=[[40, 0, 0] [0, 40, 0] [0, 0, 40] [-106741, 198.069, -109986]]
+tm:m=[[-39.8537, 0, -3.4181] [0, 40, 0] [3.4181, 0, -39.8537] [-106741, 198.069, -109986]]
 objLayer:i=0
 props{}
 }
@@ -20927,7 +20855,7 @@ props{}
 }
 BlueBase_APRON_start16{
 type:t="Sphere"
-tm:m=[[40, 0, 0] [0, 40, 0] [0, 0, 40] [-106691, 198.069, -110051]]
+tm:m=[[-39.8225, 0, -3.7640] [0, 40, 0] [3.7640, 0, -39.8225] [-106691, 198.069, -110051]]
 objLayer:i=0
 props{}
 }
@@ -20939,7 +20867,7 @@ props{}
 }
 BlueBase_APRON_start17{
 type:t="Sphere"
-tm:m=[[40, 0, 0] [0, 40, 0] [0, 0, 40] [-106641, 198.069, -110115]]
+tm:m=[[-39.7957, 0, -4.0378] [0, 40, 0] [4.0378, 0, -39.7957] [-106641, 198.069, -110115]]
 objLayer:i=0
 props{}
 }
@@ -20951,7 +20879,7 @@ props{}
 }
 BlueBase_APRON_start18{
 type:t="Sphere"
-tm:m=[[40, 0, 0] [0, 40, 0] [0, 0, 40] [-106592, 198.069, -110179]]
+tm:m=[[-39.7571, 0, -4.4013] [0, 40, 0] [4.4013, 0, -39.7571] [-106592, 198.069, -110179]]
 objLayer:i=0
 props{}
 }
@@ -20963,7 +20891,7 @@ props{}
 }
 BlueBase_APRON_start19{
 type:t="Sphere"
-tm:m=[[40, 0, 0] [0, 40, 0] [0, 0, 40] [-106543, 198.069, -110242]]
+tm:m=[[-39.7261, 0, -4.6726] [0, 40, 0] [4.6726, 0, -39.7261] [-106543, 198.069, -110242]]
 objLayer:i=0
 props{}
 }
@@ -20975,7 +20903,7 @@ props{}
 }
 BlueBase_APRON_start20{
 type:t="Sphere"
-tm:m=[[40, 0, 0] [0, 40, 0] [0, 0, 40] [-106495, 198.069, -110304]]
+tm:m=[[-39.6841, 0, -5.0173] [0, 40, 0] [5.0173, 0, -39.6841] [-106495, 198.069, -110304]]
 objLayer:i=0
 props{}
 }
@@ -20999,7 +20927,7 @@ props{}
 }
 RedBase_start07{
 type:t="Sphere"
-tm:m=[[-12.0397, 0, -15.9701] [0, 20, 0] [15.9701, 0, -12.0397] [102294.40, 433, 77774.20]]
+tm:m=[[3.4727, 0, 19.6962] [0, 20, 0] [-19.6962, 0, 3.4727] [102294.40, 433, 77774.20]]
 objLayer:i=0
 props{}
 }
@@ -21011,7 +20939,7 @@ props{}
 }
 RedBase_start08{
 type:t="Sphere"
-tm:m=[[-12.0397, 0, -15.9701] [0, 20, 0] [15.9701, 0, -12.0397] [102374.40, 433, 77760.20]]
+tm:m=[[3.4728, 0, 19.6961] [0, 20, 0] [-19.6961, 0, 3.4728] [102374.40, 433, 77760.20]]
 objLayer:i=0
 props{}
 }
@@ -21023,7 +20951,7 @@ props{}
 }
 RedBase_start09{
 type:t="Sphere"
-tm:m=[[-12.0397, 0, -15.9701] [0, 20, 0] [15.9701, 0, -12.0397] [102456.40, 433, 77745.70]]
+tm:m=[[3.4727, 0, 19.6962] [0, 20, 0] [-19.6962, 0, 3.4727] [102456.40, 433, 77745.70]]
 objLayer:i=0
 props{}
 }
@@ -21035,7 +20963,19 @@ props{}
 }
 RedBase_start10{
 type:t="Sphere"
-tm:m=[[-12.0397, 0, -15.9701] [0, 20, 0] [15.9701, 0, -12.0397] [102331.40, 433, 77982.60]]
+tm:m=[[3.4728, 0, 19.6961] [0, 20, 0] [-19.6961, 0, 3.4728] [102331.40, 433, 77982.60]]
+objLayer:i=0
+props{}
+}
+RedBase_rw10{
+type:t="Sphere"
+tm:m=[[20, 0, 0] [0, 20, 0] [0, 0, 20] [102839.9, 433, 79504.6]]
+objLayer:i=0
+props{}
+}
+RedBase_re10{
+type:t="Sphere"
+tm:m=[[20, 0, 0] [0, 20, 0] [0, 0, 20] [104602.0, 433, 77328.6]]
 objLayer:i=0
 props{}
 }
@@ -21047,7 +20987,7 @@ props{}
 }
 RedBase_start11{
 type:t="Sphere"
-tm:m=[[-12.0397, 0, -15.9701] [0, 20, 0] [15.9701, 0, -12.0397] [102354.40, 433, 78112.60]]
+tm:m=[[3.4727, 0, 19.6962] [0, 20, 0] [-19.6962, 0, 3.4727] [102354.40, 433, 78112.60]]
 objLayer:i=0
 props{}
 }
@@ -21059,7 +20999,7 @@ props{}
 }
 RedBase_start12{
 type:t="Sphere"
-tm:m=[[-12.0397, 0, -15.9701] [0, 20, 0] [15.9701, 0, -12.0397] [102377.40, 433, 78244.00]]
+tm:m=[[3.4728, 0, 19.6961] [0, 20, 0] [-19.6961, 0, 3.4728] [102377.40, 433, 78244.00]]
 objLayer:i=0
 props{}
 }
@@ -21071,7 +21011,7 @@ props{}
 }
 RedBase_start13{
 type:t="Sphere"
-tm:m=[[20, 0, 0] [0, 20, 0] [0, 0, 20] [102475.3, 477, 78676.3]]
+tm:m=[[3.4727, 0, 19.6962] [0, 20, 0] [-19.6962, 0, 3.4727] [102475.3, 477, 78676.3]]
 objLayer:i=0
 props{}
 }
@@ -21083,7 +21023,7 @@ props{}
 }
 RedBase_start14{
 type:t="Sphere"
-tm:m=[[20, 0, 0] [0, 20, 0] [0, 0, 20] [102519.6, 477, 78668.5]]
+tm:m=[[3.4727, 0, 19.6962] [0, 20, 0] [-19.6962, 0, 3.4727] [102519.6, 477, 78668.5]]
 objLayer:i=0
 props{}
 }
@@ -21095,7 +21035,7 @@ props{}
 }
 RedBase_start15{
 type:t="Sphere"
-tm:m=[[20, 0, 0] [0, 20, 0] [0, 0, 20] [102548.9, 477, 79063.0]]
+tm:m=[[3.4727, 0, 19.6962] [0, 20, 0] [-19.6962, 0, 3.4727] [102548.9, 477, 79063.0]]
 objLayer:i=0
 props{}
 }
@@ -21143,7 +21083,19 @@ props{}
 }
 RedBase_start19{
 type:t="Sphere"
-tm:m=[[20, 0, 0] [0, 20, 0] [0, 0, 20] [102736.5, 477, 79333.3]]
+tm:m=[[-16.3828, 0, -11.4719] [0, 20, 0] [11.4719, 0, -16.3828] [102736.5, 477, 79333.3]]
+objLayer:i=0
+props{}
+}
+RedBase_rw19{
+type:t="Sphere"
+tm:m=[[20, 0, 0] [0, 20, 0] [0, 0, 20] [101705.4, 477, 79280.8]]
+objLayer:i=0
+props{}
+}
+RedBase_re19{
+type:t="Sphere"
+tm:m=[[20, 0, 0] [0, 20, 0] [0, 0, 20] [101998.0, 477, 82065.4]]
 objLayer:i=0
 props{}
 }
@@ -21155,7 +21107,7 @@ props{}
 }
 RedBase_start20{
 type:t="Sphere"
-tm:m=[[20, 0, 0] [0, 20, 0] [0, 0, 20] [102714.9, 477, 79361.8]]
+tm:m=[[-16.3828, 0, -11.4719] [0, 20, 0] [11.4719, 0, -16.3828] [102714.9, 477, 79361.8]]
 objLayer:i=0
 props{}
 }
